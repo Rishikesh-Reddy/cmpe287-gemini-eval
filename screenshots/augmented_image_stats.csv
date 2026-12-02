@@ -1,0 +1,11 @@
+section,name,count,mean_absolute_pixel_difference
+method,rotate,28,10.4427
+method,blur,28,3.0611
+method,noise,28,9.4026
+method,brightness,28,14.2115
+method,lowres,28,2.4897
+method,jpeg,28,1.2322
+source_type,COD,7,
+source_type,DIA,7,
+source_type,EQU,7,
+source_type,TAB,7,
