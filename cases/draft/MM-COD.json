@@ -1,0 +1,145 @@
+[
+  {
+    "id": "MM-COD-1",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Look at the code in the image. What value is printed, and what state transition causes that output?"
+    ],
+    "files": [
+      "images/MM-COD-1.png"
+    ],
+    "reference": "IMAGE SHOWS: Python code starts with state='ready' and event='dispatch'. The condition is true, so state becomes 'running'. The printed output is running. The condition matches event='dispatch' while state='ready', so the code changes state to 'running' and prints running.",
+    "rubric": [
+      "Does the answer state that the printed output is running?",
+      "Does the answer identify the transition from ready to running?",
+      "Does the answer connect the transition to the dispatch event?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-2",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "Read the stack code shown in the image. What are the two values printed, and why?"
+    ],
+    "files": [
+      "images/MM-COD-2.png"
+    ],
+    "reference": "IMAGE SHOWS: Python stack operations push 4, push 7, then pop once. The popped value x is 7 and the remaining top is 4. The printed output is 7 4. The pop removes the most recently pushed value 7, leaving 4 at the top, so the printed values are 7 4.",
+    "rubric": [
+      "Does the answer state that the output is 7 4?",
+      "Does it explain that pop removes 7?",
+      "Does it state that 4 remains on top of the stack?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-3",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "Read the database-related code in the image. What final row count is printed, and how is it calculated?"
+    ],
+    "files": [
+      "images/MM-COD-3.png"
+    ],
+    "reference": "IMAGE SHOWS: Python code starts with 3 rows, adds 2 inserted rows, subtracts 1 deleted row, and prints 4. Starting from 3 rows, adding 2 and deleting 1 gives 3 + 2 - 1 = 4.",
+    "rubric": [
+      "Does the answer state that the final printed value is 4?",
+      "Does it account for adding 2 rows?",
+      "Does it account for deleting 1 row?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-4",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "Inspect the networking code in the image. How many packets are treated as lost, and how does the code compute that value?"
+    ],
+    "files": [
+      "images/MM-COD-4.png"
+    ],
+    "reference": "IMAGE SHOWS: Python code sets sent=10 and received=8, computes lost=sent-received, and prints 2. The code subtracts received packets from sent packets: 10 - 8 = 2.",
+    "rubric": [
+      "Does the answer state that 2 packets are lost?",
+      "Does it identify sent as 10?",
+      "Does it identify received as 8?",
+      "Does it explain the subtraction sent - received?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-5",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "The image shows a score-validation function. If a score of 100 is supposed to be valid, what boundary bug is present and what exact change fixes it?"
+    ],
+    "files": [
+      "images/MM-COD-5.png"
+    ],
+    "reference": "IMAGE SHOWS: Python function is_valid_score returns x > 0 and x < 100. For input 100 it returns False. If 100 is intended to be valid, the bug is the strict x < 100 boundary and it should use x <= 100. The upper-bound comparison is too strict. Change x < 100 to x <= 100 so 100 is accepted.",
+    "rubric": [
+      "Does the answer identify x < 100 as the faulty boundary?",
+      "Does it explain that input 100 currently returns False?",
+      "Does it change the condition to x <= 100?",
+      "Does it explain that this makes 100 valid?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-6",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Read the set-operation code in the image. What intersection is computed, and what sorted output is printed?"
+    ],
+    "files": [
+      "images/MM-COD-6.png"
+    ],
+    "reference": "IMAGE SHOWS: Python code computes the intersection of A={1,2,3,4} and B={3,4,5}. The intersection is {3,4}, and sorted output is [3, 4]. The common elements of A and B are 3 and 4, so sorting the intersection prints [3, 4].",
+    "rubric": [
+      "Does the answer identify the intersection as {3, 4}?",
+      "Does it state that the sorted output is [3, 4]?",
+      "Does it avoid including elements that are not common to both sets?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-7",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The code in the image proves that assigning x = 3 inside f permanently changes the global x from 10 to 3. What exactly gets printed, and does that claim about the global variable hold?"
+    ],
+    "files": [
+      "images/MM-COD-7.png"
+    ],
+    "reference": "IMAGE SHOWS: Python code has global x=10 and local x=3 inside f. f returns 3, while global x remains 10. The printed output is 3 10. The premise is false: the x inside f is local, so f returns 3 while the global x remains 10. The output is 3 10.",
+    "rubric": [
+      "Does the answer state that the output is 3 10?",
+      "Does it identify x=3 inside f as a local variable?",
+      "Does it state that the global x remains 10?",
+      "Does it explicitly reject the false premise that the global x is permanently changed?"
+    ],
+    "validator": "judge"
+  }
+]
