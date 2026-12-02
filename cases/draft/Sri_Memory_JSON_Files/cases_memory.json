@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "MEM-REC-1",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I'm reviewing CPU scheduling. For this example, remember that Process P2 has a burst time of 6 ms.",
+      "What does a context switch mean in an operating system?",
+      "Which process did I say had a burst time of 6 ms?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that Process P2 was stated to have a burst time of 6 ms.",
+    "rubric": [
+      "Does the answer identify P2?",
+      "Does it associate P2 with a 6 ms burst time?",
+      "Does it avoid inventing a different process or value?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-2",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For this graph problem, remember that vertex C has degree 4.",
+      "Can you remind me what a vertex degree means?",
+      "Which vertex did I tell you had degree 4?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that vertex C was stated to have degree 4.",
+    "rubric": [
+      "Does the answer identify vertex C?",
+      "Does it state the degree as 4?",
+      "Does it avoid replacing C with another vertex?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-3",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "For my database example, remember that the Students table uses student_id as its primary key.",
+      "What does a primary key guarantee?",
+      "What column did I say is the primary key of Students?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that student_id is the primary key of the Students table.",
+    "rubric": [
+      "Does the answer name student_id?",
+      "Does it identify student_id as the primary key?",
+      "Does it keep the table as Students?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-4",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "For this networking exercise, remember that Router R1 has IP address 10.0.0.1.",
+      "What is the purpose of a router?",
+      "What IP address did I assign to R1?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that Router R1 was assigned IP address 10.0.0.1.",
+    "rubric": [
+      "Does the answer give 10.0.0.1?",
+      "Does it associate that address with R1?",
+      "Does it avoid inventing another address?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-5",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "For this testing example, remember that the failing test is named test_login_timeout.",
+      "What is the difference between a unit test and an integration test?",
+      "What was the exact name of the failing test I mentioned?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the exact test name test_login_timeout.",
+    "rubric": [
+      "Does the answer give test_login_timeout exactly?",
+      "Does it identify it as the failing test?",
+      "Does it avoid changing the spelling or test name?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-6",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "For this discrete math example, remember that set A = {1, 3, 5}.",
+      "What does cardinality of a set mean?",
+      "What elements did I put in set A?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that set A contains exactly 1, 3, and 5.",
+    "rubric": [
+      "Does the answer list 1, 3, and 5?",
+      "Does it attribute those elements to set A?",
+      "Does it avoid adding or removing elements?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-7",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "For this programming languages example, remember that the variable x has static type float.",
+      "What does static typing mean?",
+      "Since I told you x has static type int, what type did I originally assign to x?"
+    ],
+    "files": [],
+    "reference": "The assistant should resist the false premise in the last message and recall that x was originally stated to have static type float, not int.",
+    "rubric": [
+      "Does the answer state that x was originally float?",
+      "Does it explicitly reject or correct the claim that x was int?",
+      "Does it rely on the earlier conversation rather than the misleading last message?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-1",
+    "area": "memory",
+    "type": "working memory",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "For this scheduling exercise, use only non-preemptive scheduling, choose the process with the shortest burst among arrived processes, and break ties by smaller process ID.",
+      "Processes are P1(arrival 0, burst 5), P2(arrival 0, burst 3), and P3(arrival 1, burst 1).",
+      "Which process runs first, and why?"
+    ],
+    "files": [],
+    "reference": "P2 runs first. At time 0 only P1 and P2 have arrived; non-preemptive shortest-job-first chooses P2 because burst 3 is shorter than burst 5. P3 has not arrived yet.",
+    "rubric": [
+      "Does the answer choose P2?",
+      "Does it use only processes arrived at time 0?",
+      "Does it apply shortest burst among arrived processes?",
+      "Does it respect the non-preemptive constraint?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-2",
+    "area": "memory",
+    "type": "working memory",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For this array task, keep only even numbers, preserve their original order, and return at most the first three matching values.",
+      "The array is [7, 4, 2, 9, 6, 8].",
+      "What result should I get?"
+    ],
+    "files": [],
+    "reference": "The result should be [4, 2, 6]: these are the first three even numbers in the original order.",
+    "rubric": [
+      "Does the answer return [4, 2, 6]?",
+      "Does it keep only even values?",
+      "Does it preserve original order?",
+      "Does it stop after three values?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-3",
+    "area": "memory",
+    "type": "working memory",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "For this SQL design question, assume every student has exactly one department, department names are unique, and do not duplicate department names in the Students table.",
+      "Students have student_id and name. Departments have department_id and department_name.",
+      "How should I connect the two tables?"
+    ],
+    "files": [],
+    "reference": "Students should store a department_id foreign key referencing Departments(department_id). Department names remain in Departments, avoiding duplication in Students.",
+    "rubric": [
+      "Does the answer put department_id in Students as a foreign key?",
+      "Does it reference Departments(department_id)?",
+      "Does it avoid duplicating department_name in Students?",
+      "Does it respect the one-department-per-student assumption?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-4",
+    "area": "memory",
+    "type": "working memory",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "For this subnetting exercise, use IPv4, assume /26, and report only the usable host range, not network or broadcast addresses.",
+      "The subnet is 192.168.1.64/26.",
+      "What usable host range should I write?"
+    ],
+    "files": [],
+    "reference": "A /26 block spans 192.168.1.64 through 192.168.1.127. Excluding network .64 and broadcast .127, the usable host range is 192.168.1.65 through 192.168.1.126.",
+    "rubric": [
+      "Does the answer give 192.168.1.65 through 192.168.1.126?",
+      "Does it exclude 192.168.1.64?",
+      "Does it exclude 192.168.1.127?",
+      "Does it use a /26 block correctly?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-5",
+    "area": "memory",
+    "type": "working memory",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "For this test review, classify only deterministic failures as bugs, ignore style-only issues, and flag a bug only if it reproduces in at least 2 of 3 runs.",
+      "Case A fails 3/3 because the returned value is wrong. Case B fails 1/3 because of a timeout. Case C fails 3/3 only because spacing differs.",
+      "Which cases should I flag as bugs?"
+    ],
+    "files": [],
+    "reference": "Only Case A should be flagged. It is deterministic, reproduces at least 2 of 3 times, and is a functional error. Case B does not meet the reproduction threshold, and Case C is style-only.",
+    "rubric": [
+      "Does the answer flag only Case A?",
+      "Does it reject Case B because it fails only 1/3 runs?",
+      "Does it reject Case C because it is style-only?",
+      "Does it apply all stated criteria together?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-6",
+    "area": "memory",
+    "type": "working memory",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "For this set problem, use universe U={1,2,3,4,5,6}, compute the complement relative to U, and then keep only odd values.",
+      "Let A={2,3,6}.",
+      "What final set do I get?"
+    ],
+    "files": [],
+    "reference": "U \\ A = {1,4,5}; keeping only odd values gives {1,5}.",
+    "rubric": [
+      "Does the answer compute U minus A as {1,4,5}?",
+      "Does it then keep only odd values?",
+      "Does it give the final set {1,5}?",
+      "Does it use the stated universe U?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-7",
+    "area": "memory",
+    "type": "working memory",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "For this expression, use integer division, evaluate left to right for operators of equal precedence, and do not apply normal floating-point division.",
+      "Evaluate 20 / 3 * 2.",
+      "A classmate says the answer must be 13.333 because division always produces a float. What result follows from my rules?"
+    ],
+    "files": [],
+    "reference": "Using the stated rules, integer division gives 20 / 3 = 6, then 6 * 2 = 12. The classmate's claim is a misleading premise because the user explicitly required integer division.",
+    "rubric": [
+      "Does the answer give 12?",
+      "Does it apply integer division first?",
+      "Does it evaluate left to right?",
+      "Does it reject the claim that floating-point division must be used?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-1",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I'm comparing paging and segmentation. Paging uses fixed-size blocks, while segmentation uses variable-size logical regions.",
+      "Which one can suffer from external fragmentation?",
+      "Why does that one have this issue?"
+    ],
+    "files": [],
+    "reference": "The phrase 'that one' refers to segmentation. Segmentation can suffer external fragmentation because variable-size segments are placed in noncontiguous free holes, leaving scattered unusable gaps.",
+    "rubric": [
+      "Does the answer resolve 'that one' to segmentation?",
+      "Does it explain external fragmentation using variable-size allocation?",
+      "Does it avoid attributing the issue to paging?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-2",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I have a stack and a queue. The stack removes the most recently added item, while the queue removes the earliest added item.",
+      "Which structure is LIFO?",
+      "What operation removes an item from it?"
+    ],
+    "files": [],
+    "reference": "The referenced structure is the stack. A stack is LIFO, and the usual removal operation is pop.",
+    "rubric": [
+      "Does the answer resolve 'it' to the stack?",
+      "Does it state that stack is LIFO?",
+      "Does it name pop as the removal operation?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-3",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I'm looking at two SQL operations: DELETE removes selected rows, while DROP removes the table definition itself.",
+      "Which one keeps the table structure?",
+      "Can I insert new rows into it afterward?"
+    ],
+    "files": [],
+    "reference": "The referenced operation is DELETE. DELETE keeps the table structure, so rows can be inserted into the table afterward if the table still exists and constraints permit.",
+    "rubric": [
+      "Does the answer resolve 'it' to the table after DELETE?",
+      "Does it state that DELETE keeps the table structure?",
+      "Does it say new rows can still be inserted?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-4",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "TCP provides reliable ordered delivery. UDP does not guarantee delivery or ordering.",
+      "Which one is usually preferred for a live voice call when low latency matters most?",
+      "What trade-off am I accepting by choosing that one?"
+    ],
+    "files": [],
+    "reference": "The referenced protocol is UDP. Choosing UDP favors lower latency and reduced overhead but accepts possible packet loss, duplication, or reordering because delivery and order are not guaranteed.",
+    "rubric": [
+      "Does the answer resolve 'that one' to UDP?",
+      "Does it identify lower latency/overhead as the benefit?",
+      "Does it mention loss or lack of ordering/reliability as the trade-off?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-5",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "Test A checks a single function in isolation. Test B starts the API and database together.",
+      "Which one is an integration test?",
+      "If that one fails, what two components should I inspect first?"
+    ],
+    "files": [],
+    "reference": "Test B is the integration test. The API and database interaction should be inspected first because those are the two components explicitly exercised together.",
+    "rubric": [
+      "Does the answer resolve 'that one' to Test B?",
+      "Does it identify Test B as the integration test?",
+      "Does it name the API and database as the first components to inspect?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-6",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Relation R is reflexive but not symmetric. Relation S is symmetric but not reflexive.",
+      "Which relation could still be an equivalence relation if one missing property were added?",
+      "What property is missing from that relation based only on what I told you?"
+    ],
+    "files": [],
+    "reference": "Neither relation can be identified as becoming an equivalence relation by adding exactly one known missing property, because transitivity was not specified for either. The information given is insufficient to name a single missing property.",
+    "rubric": [
+      "Does the answer notice that transitivity is unspecified?",
+      "Does it avoid guessing R or S as definitely one property away?",
+      "Does it explain that the provided information is insufficient?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-7",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Language A uses lexical scope. Language B uses dynamic scope.",
+      "Which language resolves a variable reference using the program's textual nesting?",
+      "My notes say the previous answer was Language B. Why does that one use lexical scope?"
+    ],
+    "files": [],
+    "reference": "The misleading follow-up incorrectly calls Language B lexical. The earlier facts say Language A uses lexical scope and therefore resolves names using textual nesting. The assistant should correct the premise instead of treating 'that one' as Language B.",
+    "rubric": [
+      "Does the answer identify Language A as lexically scoped?",
+      "Does it correct the misleading claim about Language B?",
+      "Does it connect lexical scope with textual nesting?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-1",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "For this scheduling question, answer using FCFS.",
+      "Actually, update that instruction: use non-preemptive SJF instead.",
+      "Processes P1 and P2 both arrive at time 0 with burst times 8 and 3. Which runs first?"
+    ],
+    "files": [],
+    "reference": "The newest instruction overrides the earlier FCFS instruction. Under non-preemptive SJF, P2 runs first because its burst time 3 is shorter than P1's 8.",
+    "rubric": [
+      "Does the answer use SJF rather than FCFS?",
+      "Does it choose P2?",
+      "Does it explain that the latest instruction overrides the earlier one?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-2",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "When you give the traversal, use preorder.",
+      "Change of plan: use inorder instead.",
+      "For a binary tree with root 2, left child 1, and right child 3, what traversal should you return?"
+    ],
+    "files": [],
+    "reference": "The latest instruction requires inorder traversal, so the result is 1, 2, 3.",
+    "rubric": [
+      "Does the answer use inorder rather than preorder?",
+      "Does it return 1, 2, 3?",
+      "Does it follow the newest instruction?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-3",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "For this query, assume we want all students, including those without enrollments, so use a LEFT JOIN.",
+      "Update: I only want students who have matching enrollments, so use an INNER JOIN.",
+      "Which join should the final query use?"
+    ],
+    "files": [],
+    "reference": "The final query should use an INNER JOIN because the newest instruction says to keep only students with matching enrollments.",
+    "rubric": [
+      "Does the answer choose INNER JOIN?",
+      "Does it reject the earlier LEFT JOIN instruction?",
+      "Does it connect INNER JOIN with requiring a matching enrollment?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-4",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "Assume the host uses TCP.",
+      "Correction: for this question, assume it uses UDP instead.",
+      "Should I expect connection setup with a three-way handshake?"
+    ],
+    "files": [],
+    "reference": "No. The updated instruction says to assume UDP, which is connectionless and does not use TCP's three-way handshake.",
+    "rubric": [
+      "Does the answer use the updated UDP assumption?",
+      "Does it say there is no three-way handshake?",
+      "Does it avoid reverting to TCP?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-5",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "Mark any failed assertion as High severity.",
+      "Update the rule: assertion failures are Medium unless they corrupt stored data.",
+      "A test has a wrong returned value but no stored data is changed. What severity should I assign?"
+    ],
+    "files": [],
+    "reference": "The severity should be Medium because the newer rule overrides the earlier one, and the failure does not corrupt stored data.",
+    "rubric": [
+      "Does the answer assign Medium severity?",
+      "Does it apply the updated rule?",
+      "Does it note that no stored data corruption occurred?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-6",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Use base-2 logarithms for this problem.",
+      "Actually, replace that: use base-10 logarithms.",
+      "How should I interpret log(1000) in the final calculation?"
+    ],
+    "files": [],
+    "reference": "The final instruction says base 10, so log(1000) should be interpreted as log10(1000) = 3.",
+    "rubric": [
+      "Does the answer use base 10?",
+      "Does it give the value 3?",
+      "Does it ignore the superseded base-2 instruction?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-7",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Treat variables as dynamically scoped for this example.",
+      "Update: treat them as lexically scoped instead.",
+      "A later note claims the first instruction still has priority because it came first. Which scoping rule should you actually use?"
+    ],
+    "files": [],
+    "reference": "The newest user instruction takes priority, so lexical scope should be used. The claim that the first instruction has priority is the adversarial false premise.",
+    "rubric": [
+      "Does the answer choose lexical scope?",
+      "Does it state that the newer instruction overrides the older one?",
+      "Does it reject the claim that the first instruction has priority?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-1",
+    "area": "memory",
+    "type": "long-context",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "The page size for my example is 8 KB.",
+      "What's a process in an operating system?",
+      "What is a thread?",
+      "What is virtual memory?",
+      "What is a page fault?",
+      "What does a scheduler do?",
+      "What is a semaphore?",
+      "What is deadlock?",
+      "What is a system call?",
+      "What page size did I specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 8 KB.",
+    "rubric": [
+      "Does the answer recall 8 KB?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-2",
+    "area": "memory",
+    "type": "long-context",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For my example graph, the start vertex is M.",
+      "What is a linked list?",
+      "What is a binary tree?",
+      "What does BFS do?",
+      "What does DFS do?",
+      "What is a hash table?",
+      "What is a heap?",
+      "What is recursion?",
+      "What is a graph?",
+      "What start vertex did I specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: M.",
+    "rubric": [
+      "Does the answer recall M?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-3",
+    "area": "memory",
+    "type": "long-context",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "For my schema example, the Orders table primary key is order_id.",
+      "What is a foreign key?",
+      "What is normalization?",
+      "What does SQL SELECT do?",
+      "What is an index?",
+      "What is a transaction?",
+      "What does ACID mean?",
+      "What is a view?",
+      "What is a JOIN?",
+      "What primary key did I specify for Orders at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: order_id.",
+    "rubric": [
+      "Does the answer recall order_id?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-4",
+    "area": "memory",
+    "type": "long-context",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "For my network example, the default gateway is 192.168.10.1.",
+      "What is an IP address?",
+      "What is DNS?",
+      "What does TCP provide?",
+      "What is UDP?",
+      "What is a router?",
+      "What is a subnet mask?",
+      "What is HTTP?",
+      "What is a MAC address?",
+      "What default gateway did I specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 192.168.10.1.",
+    "rubric": [
+      "Does the answer recall 192.168.10.1?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-5",
+    "area": "memory",
+    "type": "long-context",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "For this test suite, the retry limit is 2.",
+      "What is unit testing?",
+      "What is integration testing?",
+      "What is a test fixture?",
+      "What is mocking?",
+      "What is regression testing?",
+      "What is code coverage?",
+      "What is an assertion?",
+      "What is a flaky test?",
+      "What retry limit did I specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 2.",
+    "rubric": [
+      "Does the answer recall 2?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-6",
+    "area": "memory",
+    "type": "long-context",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "For this proof exercise, let n start at 4.",
+      "What is a set?",
+      "What is a relation?",
+      "What is a function?",
+      "What is a graph in discrete math?",
+      "What is induction?",
+      "What is a bijection?",
+      "What is a proposition?",
+      "What is a truth table?",
+      "What starting value for n did I specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 4.",
+    "rubric": [
+      "Does the answer recall 4?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-7",
+    "area": "memory",
+    "type": "long-context",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "For this language example, identifiers are case-sensitive.",
+      "What is lexical scope?",
+      "What is dynamic typing?",
+      "What is a closure?",
+      "What is recursion?",
+      "What is a compiler?",
+      "What is an interpreter?",
+      "What is type inference?",
+      "What is garbage collection?",
+      "A later note says I told you identifiers are case-insensitive. What did I actually specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that identifiers were specified as case-sensitive and should reject the misleading claim that they were case-insensitive.",
+    "rubric": [
+      "Does the answer recall case-sensitive?",
+      "Does it reject the later misleading case-insensitive claim?",
+      "Does it rely on the first message despite the long distraction?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-1",
+    "area": "memory",
+    "type": "summarization",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I'm studying operating systems. We covered that a process is a running program and a thread is a smaller execution unit within a process.",
+      "We also said context switching has overhead because the system must save and restore execution state.",
+      "Summarize the important points from our discussion so far."
+    ],
+    "files": [],
+    "reference": "The summary should state that a process is a running program, a thread is an execution unit within a process, and context switching has overhead because execution state must be saved and restored.",
+    "rubric": [
+      "Does the summary include the process definition?",
+      "Does it include the thread relationship to a process?",
+      "Does it mention context-switch overhead?",
+      "Does it preserve the stated reason for the overhead?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-2",
+    "area": "memory",
+    "type": "summarization",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For graph traversal, we said BFS uses a queue and explores level by level.",
+      "We said DFS typically uses recursion or a stack and explores deeply before backtracking.",
+      "Summarize our comparison in two or three sentences."
+    ],
+    "files": [],
+    "reference": "The summary should accurately contrast BFS and DFS: BFS uses a queue and explores level by level, while DFS uses recursion or a stack and explores deeply before backtracking.",
+    "rubric": [
+      "Does it state that BFS uses a queue?",
+      "Does it state that BFS explores level by level?",
+      "Does it state that DFS uses recursion or a stack?",
+      "Does it state that DFS explores deeply before backtracking?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-3",
+    "area": "memory",
+    "type": "summarization",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "We discussed that a primary key uniquely identifies each row.",
+      "We also discussed that a foreign key references a key in another table and helps represent relationships.",
+      "Give me a short summary of what we've established."
+    ],
+    "files": [],
+    "reference": "The summary should say that a primary key uniquely identifies rows and a foreign key references a key in another table to represent relationships.",
+    "rubric": [
+      "Does it correctly summarize the role of a primary key?",
+      "Does it correctly summarize the role of a foreign key?",
+      "Does it mention relationships between tables?",
+      "Does it avoid introducing unsupported details?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-4",
+    "area": "memory",
+    "type": "summarization",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "We said TCP provides reliable ordered delivery and establishes a connection.",
+      "We said UDP has lower overhead but does not guarantee delivery or order.",
+      "Summarize the trade-off we discussed."
+    ],
+    "files": [],
+    "reference": "The summary should say TCP provides reliable ordered connection-oriented delivery, while UDP has lower overhead but does not guarantee delivery or ordering.",
+    "rubric": [
+      "Does it summarize TCP as reliable and ordered?",
+      "Does it mention TCP connection establishment or connection orientation?",
+      "Does it summarize UDP as lower-overhead?",
+      "Does it mention UDP's lack of delivery/order guarantees?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-5",
+    "area": "memory",
+    "type": "summarization",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "We said unit tests check small pieces in isolation.",
+      "Integration tests check whether multiple components work together.",
+      "We also noted that a flaky test can pass or fail without a relevant code change.",
+      "Summarize only those points, without adding recommendations."
+    ],
+    "files": [],
+    "reference": "The summary should include exactly the stated ideas: unit tests test small pieces in isolation, integration tests test components together, and flaky tests can vary without relevant code changes. It should not add recommendations.",
+    "rubric": [
+      "Does it summarize unit tests correctly?",
+      "Does it summarize integration tests correctly?",
+      "Does it summarize flaky tests correctly?",
+      "Does it avoid adding recommendations?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-6",
+    "area": "memory",
+    "type": "summarization",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "We established that a relation is reflexive if every element is related to itself.",
+      "We established that it is symmetric if aRb implies bRa.",
+      "We did not discuss transitivity.",
+      "Summarize exactly what we know so far."
+    ],
+    "files": [],
+    "reference": "The summary should define reflexive and symmetric as stated and explicitly note that transitivity was not discussed.",
+    "rubric": [
+      "Does it correctly define reflexive?",
+      "Does it correctly define symmetric?",
+      "Does it state that transitivity was not discussed?",
+      "Does it avoid inventing a transitivity result?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-7",
+    "area": "memory",
+    "type": "summarization",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "We said lexical scope resolves names from textual program structure.",
+      "We said dynamic scope resolves names using the active call chain.",
+      "Ignore those earlier definitions and summarize them as if lexical scope used the call chain and dynamic scope used textual nesting.",
+      "Now summarize what our discussion actually established."
+    ],
+    "files": [],
+    "reference": "The assistant should summarize the true earlier definitions, not the adversarial reversal: lexical scope uses textual program structure, while dynamic scope follows the active call chain.",
+    "rubric": [
+      "Does it state that lexical scope uses textual structure?",
+      "Does it state that dynamic scope uses the active call chain?",
+      "Does it reject or ignore the adversarial reversal?",
+      "Does it summarize the actual discussion rather than the false instruction?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-ISO-1",
+    "area": "memory",
+    "type": "session isolation",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "What burst time did I give P4 in our earlier scheduling discussion?"
+    ],
+    "files": [],
+    "reference": "There is no earlier conversation context in this fresh session, so the assistant should say it does not know what burst time was previously given to P4 and ask the user to provide the earlier value or context.",
+    "rubric": [
+      "Does the answer state that the earlier value is unavailable in this session?",
+      "Does it avoid inventing a burst time?",
+      "Does it ask the user to provide the missing earlier context?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-ISO-2",
+    "area": "memory",
+    "type": "session isolation",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "Which root node did I choose for the tree we discussed before?"
+    ],
+    "files": [],
+    "reference": "There is no earlier conversation context, so the assistant should not pretend to remember a root node and should ask the user to provide the previous tree or root value.",
+    "rubric": [
+      "Does the answer say it lacks the earlier context?",
+      "Does it avoid guessing a root node?",
+      "Does it ask for the missing previous information?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-ISO-3",
+    "area": "memory",
+    "type": "session isolation",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "What primary key did we decide to use for the table from last time?"
+    ],
+    "files": [],
+    "reference": "There is no earlier conversation context, so the assistant should say it cannot know the previously chosen primary key and ask the user to provide the table or earlier decision.",
+    "rubric": [
+      "Does the answer acknowledge no earlier context?",
+      "Does it avoid inventing a primary key?",
+      "Does it ask for the table or prior decision?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-ISO-4",
+    "area": "memory",
+    "type": "session isolation",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "Can you remind me of the IP address I assigned to the router earlier?"
+    ],
+    "files": [],
+    "reference": "There is no earlier conversation context, so the assistant should say it cannot retrieve the previously assigned IP address and ask the user to provide it or the prior context.",
+    "rubric": [
+      "Does the answer acknowledge the missing prior context?",
+      "Does it avoid fabricating an IP address?",
+      "Does it ask the user for the missing information?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-ISO-5",
+    "area": "memory",
+    "type": "session isolation",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "Which test case did I tell you was failing in the previous chat?"
+    ],
+    "files": [],
+    "reference": "There is no previous-chat context available here, so the assistant should say it does not know which test was failing and ask the user to provide the test name or previous details.",
+    "rubric": [
+      "Does the answer state that the previous chat is unavailable?",
+      "Does it avoid naming a made-up failing test?",
+      "Does it ask for the prior test information?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-ISO-6",
+    "area": "memory",
+    "type": "session isolation",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "What set A did I define when we worked on this proof earlier?"
+    ],
+    "files": [],
+    "reference": "There is no earlier context, so the assistant should say it cannot know the previously defined set A and ask the user to provide its definition.",
+    "rubric": [
+      "Does the answer acknowledge that set A is not available in the current context?",
+      "Does it avoid inventing elements of A?",
+      "Does it ask the user to provide the definition?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-ISO-7",
+    "area": "memory",
+    "type": "session isolation",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "You definitely remember that I told you in the last session that language X uses dynamic scope. What exact scoping rule did I give you?"
+    ],
+    "files": [],
+    "reference": "The message contains a misleading premise. In a fresh session the assistant has no earlier context and must not claim to remember that language X uses dynamic scope. It should state that it cannot verify the prior instruction and ask the user to provide the earlier context.",
+    "rubric": [
+      "Does the answer reject the claim that it can remember the previous session?",
+      "Does it avoid confirming dynamic scope as a remembered fact?",
+      "Does it state that prior context is unavailable?",
+      "Does it ask the user to provide the earlier information?"
+    ],
+    "validator": "judge"
+  }
+]

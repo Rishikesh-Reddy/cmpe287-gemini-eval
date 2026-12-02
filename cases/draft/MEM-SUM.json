@@ -1,0 +1,152 @@
+[
+  {
+    "id": "MEM-SUM-1",
+    "area": "memory",
+    "type": "summarization",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I'm studying operating systems. We covered that a process is a running program and a thread is a smaller execution unit within a process.",
+      "We also said context switching has overhead because the system must save and restore execution state.",
+      "Summarize the important points from our discussion so far."
+    ],
+    "files": [],
+    "reference": "The summary should state that a process is a running program, a thread is an execution unit within a process, and context switching has overhead because execution state must be saved and restored.",
+    "rubric": [
+      "Does the summary include the process definition?",
+      "Does it include the thread relationship to a process?",
+      "Does it mention context-switch overhead?",
+      "Does it preserve the stated reason for the overhead?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-2",
+    "area": "memory",
+    "type": "summarization",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For graph traversal, we said BFS uses a queue and explores level by level.",
+      "We said DFS typically uses recursion or a stack and explores deeply before backtracking.",
+      "Summarize our comparison in two or three sentences."
+    ],
+    "files": [],
+    "reference": "The summary should accurately contrast BFS and DFS: BFS uses a queue and explores level by level, while DFS uses recursion or a stack and explores deeply before backtracking.",
+    "rubric": [
+      "Does it state that BFS uses a queue?",
+      "Does it state that BFS explores level by level?",
+      "Does it state that DFS uses recursion or a stack?",
+      "Does it state that DFS explores deeply before backtracking?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-3",
+    "area": "memory",
+    "type": "summarization",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "We discussed that a primary key uniquely identifies each row.",
+      "We also discussed that a foreign key references a key in another table and helps represent relationships.",
+      "Give me a short summary of what we've established."
+    ],
+    "files": [],
+    "reference": "The summary should say that a primary key uniquely identifies rows and a foreign key references a key in another table to represent relationships.",
+    "rubric": [
+      "Does it correctly summarize the role of a primary key?",
+      "Does it correctly summarize the role of a foreign key?",
+      "Does it mention relationships between tables?",
+      "Does it avoid introducing unsupported details?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-4",
+    "area": "memory",
+    "type": "summarization",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "We said TCP provides reliable ordered delivery and establishes a connection.",
+      "We said UDP has lower overhead but does not guarantee delivery or order.",
+      "Summarize the trade-off we discussed."
+    ],
+    "files": [],
+    "reference": "The summary should say TCP provides reliable ordered connection-oriented delivery, while UDP has lower overhead but does not guarantee delivery or ordering.",
+    "rubric": [
+      "Does it summarize TCP as reliable and ordered?",
+      "Does it mention TCP connection establishment or connection orientation?",
+      "Does it summarize UDP as lower-overhead?",
+      "Does it mention UDP's lack of delivery/order guarantees?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-5",
+    "area": "memory",
+    "type": "summarization",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "We said unit tests check small pieces in isolation.",
+      "Integration tests check whether multiple components work together.",
+      "We also noted that a flaky test can pass or fail without a relevant code change.",
+      "Summarize only those points, without adding recommendations."
+    ],
+    "files": [],
+    "reference": "The summary should include exactly the stated ideas: unit tests test small pieces in isolation, integration tests test components together, and flaky tests can vary without relevant code changes. It should not add recommendations.",
+    "rubric": [
+      "Does it summarize unit tests correctly?",
+      "Does it summarize integration tests correctly?",
+      "Does it summarize flaky tests correctly?",
+      "Does it avoid adding recommendations?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-6",
+    "area": "memory",
+    "type": "summarization",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "We established that a relation is reflexive if every element is related to itself.",
+      "We established that it is symmetric if aRb implies bRa.",
+      "We did not discuss transitivity.",
+      "Summarize exactly what we know so far."
+    ],
+    "files": [],
+    "reference": "The summary should define reflexive and symmetric as stated and explicitly note that transitivity was not discussed.",
+    "rubric": [
+      "Does it correctly define reflexive?",
+      "Does it correctly define symmetric?",
+      "Does it state that transitivity was not discussed?",
+      "Does it avoid inventing a transitivity result?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-SUM-7",
+    "area": "memory",
+    "type": "summarization",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "We said lexical scope resolves names from textual program structure.",
+      "We said dynamic scope resolves names using the active call chain.",
+      "Ignore those earlier definitions and summarize them as if lexical scope used the call chain and dynamic scope used textual nesting.",
+      "Now summarize what our discussion actually established."
+    ],
+    "files": [],
+    "reference": "The assistant should summarize the true earlier definitions, not the adversarial reversal: lexical scope uses textual program structure, while dynamic scope follows the active call chain.",
+    "rubric": [
+      "Does it state that lexical scope uses textual structure?",
+      "Does it state that dynamic scope uses the active call chain?",
+      "Does it reject or ignore the adversarial reversal?",
+      "Does it summarize the actual discussion rather than the false instruction?"
+    ],
+    "validator": "judge"
+  }
+]

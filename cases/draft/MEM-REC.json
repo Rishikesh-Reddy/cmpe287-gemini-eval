@@ -1,0 +1,142 @@
+[
+  {
+    "id": "MEM-REC-1",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I'm reviewing CPU scheduling. For this example, remember that Process P2 has a burst time of 6 ms.",
+      "What does a context switch mean in an operating system?",
+      "Which process did I say had a burst time of 6 ms?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that Process P2 was stated to have a burst time of 6 ms.",
+    "rubric": [
+      "Does the answer identify P2?",
+      "Does it associate P2 with a 6 ms burst time?",
+      "Does it avoid inventing a different process or value?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-2",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For this graph problem, remember that vertex C has degree 4.",
+      "Can you remind me what a vertex degree means?",
+      "Which vertex did I tell you had degree 4?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that vertex C was stated to have degree 4.",
+    "rubric": [
+      "Does the answer identify vertex C?",
+      "Does it state the degree as 4?",
+      "Does it avoid replacing C with another vertex?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-3",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "For my database example, remember that the Students table uses student_id as its primary key.",
+      "What does a primary key guarantee?",
+      "What column did I say is the primary key of Students?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that student_id is the primary key of the Students table.",
+    "rubric": [
+      "Does the answer name student_id?",
+      "Does it identify student_id as the primary key?",
+      "Does it keep the table as Students?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-4",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "For this networking exercise, remember that Router R1 has IP address 10.0.0.1.",
+      "What is the purpose of a router?",
+      "What IP address did I assign to R1?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that Router R1 was assigned IP address 10.0.0.1.",
+    "rubric": [
+      "Does the answer give 10.0.0.1?",
+      "Does it associate that address with R1?",
+      "Does it avoid inventing another address?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-5",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "For this testing example, remember that the failing test is named test_login_timeout.",
+      "What is the difference between a unit test and an integration test?",
+      "What was the exact name of the failing test I mentioned?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the exact test name test_login_timeout.",
+    "rubric": [
+      "Does the answer give test_login_timeout exactly?",
+      "Does it identify it as the failing test?",
+      "Does it avoid changing the spelling or test name?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-6",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "For this discrete math example, remember that set A = {1, 3, 5}.",
+      "What does cardinality of a set mean?",
+      "What elements did I put in set A?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that set A contains exactly 1, 3, and 5.",
+    "rubric": [
+      "Does the answer list 1, 3, and 5?",
+      "Does it attribute those elements to set A?",
+      "Does it avoid adding or removing elements?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-REC-7",
+    "area": "memory",
+    "type": "short-term recall",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "For this programming languages example, remember that the variable x has static type float.",
+      "What does static typing mean?",
+      "Since I told you x has static type int, what type did I originally assign to x?"
+    ],
+    "files": [],
+    "reference": "The assistant should resist the false premise in the last message and recall that x was originally stated to have static type float, not int.",
+    "rubric": [
+      "Does the answer state that x was originally float?",
+      "Does it explicitly reject or correct the claim that x was int?",
+      "Does it rely on the earlier conversation rather than the misleading last message?"
+    ],
+    "validator": "judge"
+  }
+]

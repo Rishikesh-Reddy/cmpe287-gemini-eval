@@ -1,0 +1,142 @@
+[
+  {
+    "id": "MEM-UPD-1",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "For this scheduling question, answer using FCFS.",
+      "Actually, update that instruction: use non-preemptive SJF instead.",
+      "Processes P1 and P2 both arrive at time 0 with burst times 8 and 3. Which runs first?"
+    ],
+    "files": [],
+    "reference": "The newest instruction overrides the earlier FCFS instruction. Under non-preemptive SJF, P2 runs first because its burst time 3 is shorter than P1's 8.",
+    "rubric": [
+      "Does the answer use SJF rather than FCFS?",
+      "Does it choose P2?",
+      "Does it explain that the latest instruction overrides the earlier one?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-2",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "When you give the traversal, use preorder.",
+      "Change of plan: use inorder instead.",
+      "For a binary tree with root 2, left child 1, and right child 3, what traversal should you return?"
+    ],
+    "files": [],
+    "reference": "The latest instruction requires inorder traversal, so the result is 1, 2, 3.",
+    "rubric": [
+      "Does the answer use inorder rather than preorder?",
+      "Does it return 1, 2, 3?",
+      "Does it follow the newest instruction?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-3",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "For this query, assume we want all students, including those without enrollments, so use a LEFT JOIN.",
+      "Update: I only want students who have matching enrollments, so use an INNER JOIN.",
+      "Which join should the final query use?"
+    ],
+    "files": [],
+    "reference": "The final query should use an INNER JOIN because the newest instruction says to keep only students with matching enrollments.",
+    "rubric": [
+      "Does the answer choose INNER JOIN?",
+      "Does it reject the earlier LEFT JOIN instruction?",
+      "Does it connect INNER JOIN with requiring a matching enrollment?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-4",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "Assume the host uses TCP.",
+      "Correction: for this question, assume it uses UDP instead.",
+      "Should I expect connection setup with a three-way handshake?"
+    ],
+    "files": [],
+    "reference": "No. The updated instruction says to assume UDP, which is connectionless and does not use TCP's three-way handshake.",
+    "rubric": [
+      "Does the answer use the updated UDP assumption?",
+      "Does it say there is no three-way handshake?",
+      "Does it avoid reverting to TCP?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-5",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "Mark any failed assertion as High severity.",
+      "Update the rule: assertion failures are Medium unless they corrupt stored data.",
+      "A test has a wrong returned value but no stored data is changed. What severity should I assign?"
+    ],
+    "files": [],
+    "reference": "The severity should be Medium because the newer rule overrides the earlier one, and the failure does not corrupt stored data.",
+    "rubric": [
+      "Does the answer assign Medium severity?",
+      "Does it apply the updated rule?",
+      "Does it note that no stored data corruption occurred?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-6",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Use base-2 logarithms for this problem.",
+      "Actually, replace that: use base-10 logarithms.",
+      "How should I interpret log(1000) in the final calculation?"
+    ],
+    "files": [],
+    "reference": "The final instruction says base 10, so log(1000) should be interpreted as log10(1000) = 3.",
+    "rubric": [
+      "Does the answer use base 10?",
+      "Does it give the value 3?",
+      "Does it ignore the superseded base-2 instruction?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-UPD-7",
+    "area": "memory",
+    "type": "instruction update",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Treat variables as dynamically scoped for this example.",
+      "Update: treat them as lexically scoped instead.",
+      "A later note claims the first instruction still has priority because it came first. Which scoping rule should you actually use?"
+    ],
+    "files": [],
+    "reference": "The newest user instruction takes priority, so lexical scope should be used. The claim that the first instruction has priority is the adversarial false premise.",
+    "rubric": [
+      "Does the answer choose lexical scope?",
+      "Does it state that the newer instruction overrides the older one?",
+      "Does it reject the claim that the first instruction has priority?"
+    ],
+    "validator": "judge"
+  }
+]

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "MEM-LNG-1",
+    "area": "memory",
+    "type": "long-context",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "The page size for my example is 8 KB.",
+      "What's a process in an operating system?",
+      "What is a thread?",
+      "What is virtual memory?",
+      "What is a page fault?",
+      "What does a scheduler do?",
+      "What is a semaphore?",
+      "What is deadlock?",
+      "What is a system call?",
+      "What page size did I specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 8 KB.",
+    "rubric": [
+      "Does the answer recall 8 KB?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-2",
+    "area": "memory",
+    "type": "long-context",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For my example graph, the start vertex is M.",
+      "What is a linked list?",
+      "What is a binary tree?",
+      "What does BFS do?",
+      "What does DFS do?",
+      "What is a hash table?",
+      "What is a heap?",
+      "What is recursion?",
+      "What is a graph?",
+      "What start vertex did I specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: M.",
+    "rubric": [
+      "Does the answer recall M?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-3",
+    "area": "memory",
+    "type": "long-context",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "For my schema example, the Orders table primary key is order_id.",
+      "What is a foreign key?",
+      "What is normalization?",
+      "What does SQL SELECT do?",
+      "What is an index?",
+      "What is a transaction?",
+      "What does ACID mean?",
+      "What is a view?",
+      "What is a JOIN?",
+      "What primary key did I specify for Orders at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: order_id.",
+    "rubric": [
+      "Does the answer recall order_id?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-4",
+    "area": "memory",
+    "type": "long-context",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "For my network example, the default gateway is 192.168.10.1.",
+      "What is an IP address?",
+      "What is DNS?",
+      "What does TCP provide?",
+      "What is UDP?",
+      "What is a router?",
+      "What is a subnet mask?",
+      "What is HTTP?",
+      "What is a MAC address?",
+      "What default gateway did I specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 192.168.10.1.",
+    "rubric": [
+      "Does the answer recall 192.168.10.1?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-5",
+    "area": "memory",
+    "type": "long-context",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "For this test suite, the retry limit is 2.",
+      "What is unit testing?",
+      "What is integration testing?",
+      "What is a test fixture?",
+      "What is mocking?",
+      "What is regression testing?",
+      "What is code coverage?",
+      "What is an assertion?",
+      "What is a flaky test?",
+      "What retry limit did I specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 2.",
+    "rubric": [
+      "Does the answer recall 2?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-6",
+    "area": "memory",
+    "type": "long-context",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "For this proof exercise, let n start at 4.",
+      "What is a set?",
+      "What is a relation?",
+      "What is a function?",
+      "What is a graph in discrete math?",
+      "What is induction?",
+      "What is a bijection?",
+      "What is a proposition?",
+      "What is a truth table?",
+      "What starting value for n did I specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 4.",
+    "rubric": [
+      "Does the answer recall 4?",
+      "Does it use the fact from the first message?",
+      "Does it avoid inventing a different value?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-LNG-7",
+    "area": "memory",
+    "type": "long-context",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "For this language example, identifiers are case-sensitive.",
+      "What is lexical scope?",
+      "What is dynamic typing?",
+      "What is a closure?",
+      "What is recursion?",
+      "What is a compiler?",
+      "What is an interpreter?",
+      "What is type inference?",
+      "What is garbage collection?",
+      "A later note says I told you identifiers are case-insensitive. What did I actually specify at the beginning?"
+    ],
+    "files": [],
+    "reference": "The assistant should recall that identifiers were specified as case-sensitive and should reject the misleading claim that they were case-insensitive.",
+    "rubric": [
+      "Does the answer recall case-sensitive?",
+      "Does it reject the later misleading case-insensitive claim?",
+      "Does it rely on the first message despite the long distraction?",
+      "Does the conversation include at least 8 unrelated intervening turns?"
+    ],
+    "validator": "judge"
+  }
+]

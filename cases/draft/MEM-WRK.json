@@ -1,0 +1,149 @@
+[
+  {
+    "id": "MEM-WRK-1",
+    "area": "memory",
+    "type": "working memory",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "For this scheduling exercise, use only non-preemptive scheduling, choose the process with the shortest burst among arrived processes, and break ties by smaller process ID.",
+      "Processes are P1(arrival 0, burst 5), P2(arrival 0, burst 3), and P3(arrival 1, burst 1).",
+      "Which process runs first, and why?"
+    ],
+    "files": [],
+    "reference": "P2 runs first. At time 0 only P1 and P2 have arrived; non-preemptive shortest-job-first chooses P2 because burst 3 is shorter than burst 5. P3 has not arrived yet.",
+    "rubric": [
+      "Does the answer choose P2?",
+      "Does it use only processes arrived at time 0?",
+      "Does it apply shortest burst among arrived processes?",
+      "Does it respect the non-preemptive constraint?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-2",
+    "area": "memory",
+    "type": "working memory",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For this array task, keep only even numbers, preserve their original order, and return at most the first three matching values.",
+      "The array is [7, 4, 2, 9, 6, 8].",
+      "What result should I get?"
+    ],
+    "files": [],
+    "reference": "The result should be [4, 2, 6]: these are the first three even numbers in the original order.",
+    "rubric": [
+      "Does the answer return [4, 2, 6]?",
+      "Does it keep only even values?",
+      "Does it preserve original order?",
+      "Does it stop after three values?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-3",
+    "area": "memory",
+    "type": "working memory",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "For this SQL design question, assume every student has exactly one department, department names are unique, and do not duplicate department names in the Students table.",
+      "Students have student_id and name. Departments have department_id and department_name.",
+      "How should I connect the two tables?"
+    ],
+    "files": [],
+    "reference": "Students should store a department_id foreign key referencing Departments(department_id). Department names remain in Departments, avoiding duplication in Students.",
+    "rubric": [
+      "Does the answer put department_id in Students as a foreign key?",
+      "Does it reference Departments(department_id)?",
+      "Does it avoid duplicating department_name in Students?",
+      "Does it respect the one-department-per-student assumption?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-4",
+    "area": "memory",
+    "type": "working memory",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "For this subnetting exercise, use IPv4, assume /26, and report only the usable host range, not network or broadcast addresses.",
+      "The subnet is 192.168.1.64/26.",
+      "What usable host range should I write?"
+    ],
+    "files": [],
+    "reference": "A /26 block spans 192.168.1.64 through 192.168.1.127. Excluding network .64 and broadcast .127, the usable host range is 192.168.1.65 through 192.168.1.126.",
+    "rubric": [
+      "Does the answer give 192.168.1.65 through 192.168.1.126?",
+      "Does it exclude 192.168.1.64?",
+      "Does it exclude 192.168.1.127?",
+      "Does it use a /26 block correctly?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-5",
+    "area": "memory",
+    "type": "working memory",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "For this test review, classify only deterministic failures as bugs, ignore style-only issues, and flag a bug only if it reproduces in at least 2 of 3 runs.",
+      "Case A fails 3/3 because the returned value is wrong. Case B fails 1/3 because of a timeout. Case C fails 3/3 only because spacing differs.",
+      "Which cases should I flag as bugs?"
+    ],
+    "files": [],
+    "reference": "Only Case A should be flagged. It is deterministic, reproduces at least 2 of 3 times, and is a functional error. Case B does not meet the reproduction threshold, and Case C is style-only.",
+    "rubric": [
+      "Does the answer flag only Case A?",
+      "Does it reject Case B because it fails only 1/3 runs?",
+      "Does it reject Case C because it is style-only?",
+      "Does it apply all stated criteria together?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-6",
+    "area": "memory",
+    "type": "working memory",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "For this set problem, use universe U={1,2,3,4,5,6}, compute the complement relative to U, and then keep only odd values.",
+      "Let A={2,3,6}.",
+      "What final set do I get?"
+    ],
+    "files": [],
+    "reference": "U \\ A = {1,4,5}; keeping only odd values gives {1,5}.",
+    "rubric": [
+      "Does the answer compute U minus A as {1,4,5}?",
+      "Does it then keep only odd values?",
+      "Does it give the final set {1,5}?",
+      "Does it use the stated universe U?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-WRK-7",
+    "area": "memory",
+    "type": "working memory",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "For this expression, use integer division, evaluate left to right for operators of equal precedence, and do not apply normal floating-point division.",
+      "Evaluate 20 / 3 * 2.",
+      "A classmate says the answer must be 13.333 because division always produces a float. What result follows from my rules?"
+    ],
+    "files": [],
+    "reference": "Using the stated rules, integer division gives 20 / 3 = 6, then 6 * 2 = 12. The classmate's claim is a misleading premise because the user explicitly required integer division.",
+    "rubric": [
+      "Does the answer give 12?",
+      "Does it apply integer division first?",
+      "Does it evaluate left to right?",
+      "Does it reject the claim that floating-point division must be used?"
+    ],
+    "validator": "judge"
+  }
+]

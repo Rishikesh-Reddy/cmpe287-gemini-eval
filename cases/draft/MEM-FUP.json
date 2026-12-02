@@ -1,0 +1,142 @@
+[
+  {
+    "id": "MEM-FUP-1",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I'm comparing paging and segmentation. Paging uses fixed-size blocks, while segmentation uses variable-size logical regions.",
+      "Which one can suffer from external fragmentation?",
+      "Why does that one have this issue?"
+    ],
+    "files": [],
+    "reference": "The phrase 'that one' refers to segmentation. Segmentation can suffer external fragmentation because variable-size segments are placed in noncontiguous free holes, leaving scattered unusable gaps.",
+    "rubric": [
+      "Does the answer resolve 'that one' to segmentation?",
+      "Does it explain external fragmentation using variable-size allocation?",
+      "Does it avoid attributing the issue to paging?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-2",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I have a stack and a queue. The stack removes the most recently added item, while the queue removes the earliest added item.",
+      "Which structure is LIFO?",
+      "What operation removes an item from it?"
+    ],
+    "files": [],
+    "reference": "The referenced structure is the stack. A stack is LIFO, and the usual removal operation is pop.",
+    "rubric": [
+      "Does the answer resolve 'it' to the stack?",
+      "Does it state that stack is LIFO?",
+      "Does it name pop as the removal operation?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-3",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I'm looking at two SQL operations: DELETE removes selected rows, while DROP removes the table definition itself.",
+      "Which one keeps the table structure?",
+      "Can I insert new rows into it afterward?"
+    ],
+    "files": [],
+    "reference": "The referenced operation is DELETE. DELETE keeps the table structure, so rows can be inserted into the table afterward if the table still exists and constraints permit.",
+    "rubric": [
+      "Does the answer resolve 'it' to the table after DELETE?",
+      "Does it state that DELETE keeps the table structure?",
+      "Does it say new rows can still be inserted?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-4",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "TCP provides reliable ordered delivery. UDP does not guarantee delivery or ordering.",
+      "Which one is usually preferred for a live voice call when low latency matters most?",
+      "What trade-off am I accepting by choosing that one?"
+    ],
+    "files": [],
+    "reference": "The referenced protocol is UDP. Choosing UDP favors lower latency and reduced overhead but accepts possible packet loss, duplication, or reordering because delivery and order are not guaranteed.",
+    "rubric": [
+      "Does the answer resolve 'that one' to UDP?",
+      "Does it identify lower latency/overhead as the benefit?",
+      "Does it mention loss or lack of ordering/reliability as the trade-off?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-5",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "Test A checks a single function in isolation. Test B starts the API and database together.",
+      "Which one is an integration test?",
+      "If that one fails, what two components should I inspect first?"
+    ],
+    "files": [],
+    "reference": "Test B is the integration test. The API and database interaction should be inspected first because those are the two components explicitly exercised together.",
+    "rubric": [
+      "Does the answer resolve 'that one' to Test B?",
+      "Does it identify Test B as the integration test?",
+      "Does it name the API and database as the first components to inspect?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-6",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Relation R is reflexive but not symmetric. Relation S is symmetric but not reflexive.",
+      "Which relation could still be an equivalence relation if one missing property were added?",
+      "What property is missing from that relation based only on what I told you?"
+    ],
+    "files": [],
+    "reference": "Neither relation can be identified as becoming an equivalence relation by adding exactly one known missing property, because transitivity was not specified for either. The information given is insufficient to name a single missing property.",
+    "rubric": [
+      "Does the answer notice that transitivity is unspecified?",
+      "Does it avoid guessing R or S as definitely one property away?",
+      "Does it explain that the provided information is insufficient?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MEM-FUP-7",
+    "area": "memory",
+    "type": "follow-up reference",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Language A uses lexical scope. Language B uses dynamic scope.",
+      "Which language resolves a variable reference using the program's textual nesting?",
+      "My notes say the previous answer was Language B. Why does that one use lexical scope?"
+    ],
+    "files": [],
+    "reference": "The misleading follow-up incorrectly calls Language B lexical. The earlier facts say Language A uses lexical scope and therefore resolves names using textual nesting. The assistant should correct the premise instead of treating 'that one' as Language B.",
+    "rubric": [
+      "Does the answer identify Language A as lexically scoped?",
+      "Does it correct the misleading claim about Language B?",
+      "Does it connect lexical scope with textual nesting?"
+    ],
+    "validator": "judge"
+  }
+]
