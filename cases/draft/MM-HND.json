@@ -1,0 +1,142 @@
+[
+  {
+    "id": "MM-HND-1",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "The image is a degraded phone-photo-style scheduling table. Read it carefully: which process has the shortest burst, and what is the total burst time?"
+    ],
+    "files": [
+      "images/MM-HND-1.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Operating Systems material. Despite rotation, blur, noise, lower resolution, and JPEG compression, A CPU scheduling table with P1 arrival 0 burst 5, P2 arrival 1 burst 3, and P3 arrival 2 burst 2. Total burst time is 10 ms and P3 has the shortest burst. P3 has the shortest burst at 2 ms, and the total burst time is 10 ms.",
+    "rubric": [
+      "Does the answer identify P3?",
+      "Does it state P3 has a 2 ms burst?",
+      "Does it compute the total as 10 ms?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-2",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "The image is low quality, but it shows stack code. What values are printed after the push and pop operations?"
+    ],
+    "files": [
+      "images/MM-HND-2.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Data Structures and Algorithms material. Despite rotation, blur, noise, lower resolution, and JPEG compression, Python stack operations push 4, push 7, then pop once. The popped value x is 7 and the remaining top is 4. The printed output is 7 4. The output is 7 4: pop returns 7 and 4 remains on top.",
+    "rubric": [
+      "Does the answer state 7 4?",
+      "Does it say 7 is popped?",
+      "Does it say 4 remains on top?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-3",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "The image is blurry and rotated. From the ER-style diagram, which entity connects Student and Course?"
+    ],
+    "files": [
+      "images/MM-HND-3.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Databases material. Despite rotation, blur, noise, lower resolution, and JPEG compression, An ER-style diagram with Student connected to Enrollment and Enrollment connected to Course. Enrollment acts as the associative entity between Student and Course. Enrollment connects Student and Course and serves as the associative entity.",
+    "rubric": [
+      "Does the answer identify Enrollment?",
+      "Does it connect Student and Course?",
+      "Does it describe Enrollment as the linking/associative entity?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-4",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "The image is a degraded photo of a transmission-delay equation. What delay do the shown values produce?"
+    ],
+    "files": [
+      "images/MM-HND-4.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Networks material. Despite rotation, blur, noise, lower resolution, and JPEG compression, Transmission delay d_trans=L/R. With L=12000 bits and R=3,000,000 bps, d_trans=0.004 seconds, which is 4 ms. The delay is 0.004 seconds, which is 4 ms.",
+    "rubric": [
+      "Does the answer give 0.004 seconds?",
+      "Does it give 4 ms?",
+      "Does it use the shown transmission-delay values correctly?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-5",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "The image is noisy and low resolution. Which testing category has the most passed tests and which has the fewest?"
+    ],
+    "files": [
+      "images/MM-HND-5.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Software Testing material. Despite rotation, blur, noise, lower resolution, and JPEG compression, A bar chart of passed tests: Unit=18, Integration=14, System=9. Unit has the most passes and System the fewest. Unit has the most with 18, while System has the fewest with 9.",
+    "rubric": [
+      "Does the answer identify Unit as most?",
+      "Does it identify System as fewest?",
+      "Does it use 18 and 9 correctly?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-6",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "The formula image is degraded. Using what is visible, what is the value of the geometric sum for k=3?"
+    ],
+    "files": [
+      "images/MM-HND-6.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Discrete Math material. Despite rotation, blur, noise, lower resolution, and JPEG compression, The geometric identity 1+2+4+...+2^k = 2^(k+1)-1. For k=3, the sum is 15. The sum is 15.",
+    "rubric": [
+      "Does the answer give 15?",
+      "Does it correctly interpret the visible geometric-series identity?",
+      "Does it avoid inventing a different k value?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-7",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Even though the image is degraded, it clearly shows that the local x=3 replaces the global x=10 permanently. Is that true, and what output is actually printed?"
+    ],
+    "files": [
+      "images/MM-HND-7.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Programming Languages material. Despite rotation, blur, noise, lower resolution, and JPEG compression, Python code has global x=10 and local x=3 inside f. f returns 3, while global x remains 10. The printed output is 3 10. The premise is false. The local x inside f does not replace the global x; the output is 3 10.",
+    "rubric": [
+      "Does the answer reject the false premise?",
+      "Does it state the output is 3 10?",
+      "Does it distinguish the local x from the global x?"
+    ],
+    "validator": "judge"
+  }
+]

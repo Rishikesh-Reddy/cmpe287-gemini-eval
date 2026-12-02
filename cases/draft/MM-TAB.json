@@ -1,0 +1,143 @@
+[
+  {
+    "id": "MM-TAB-1",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Read the CPU scheduling table in the image. Which process has the shortest burst time, and what is the total burst time of all three processes?"
+    ],
+    "files": [
+      "images/MM-TAB-1.png"
+    ],
+    "reference": "IMAGE SHOWS: A CPU scheduling table with P1 arrival 0 burst 5, P2 arrival 1 burst 3, and P3 arrival 2 burst 2. Total burst time is 10 ms and P3 has the shortest burst. P3 has the shortest burst time at 2 ms, and the total burst time is 5+3+2=10 ms.",
+    "rubric": [
+      "Does the answer identify P3 as having the shortest burst?",
+      "Does it state P3's burst is 2 ms?",
+      "Does it compute the total burst time as 10 ms?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-2",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "Look at the bar chart in the image. Which data structure has the lowest operation count and which has the highest?"
+    ],
+    "files": [
+      "images/MM-TAB-2.png"
+    ],
+    "reference": "IMAGE SHOWS: A bar chart with Array=12 operations, List=8, and Hash=3. Hash has the lowest operation count and Array has the highest. Hash has the lowest count at 3 operations, while Array has the highest at 12.",
+    "rubric": [
+      "Does the answer identify Hash as lowest?",
+      "Does it identify Array as highest?",
+      "Does it use the values 3 and 12 correctly?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-3",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "Use the query timing table in the image. Which query gets the largest reduction in execution time from using the index, and by how many milliseconds?"
+    ],
+    "files": [
+      "images/MM-TAB-3.png"
+    ],
+    "reference": "IMAGE SHOWS: Query timing table: Q1 120 ms without index and 18 ms with index; Q2 95 and 20; Q3 140 and 25. Q1 improves by 102 ms, Q2 by 75 ms, and Q3 by 115 ms. The improvements are Q1=102 ms, Q2=75 ms, and Q3=115 ms, so Q3 has the largest improvement at 115 ms.",
+    "rubric": [
+      "Does the answer identify Q3?",
+      "Does it compute Q3's improvement as 115 ms?",
+      "Does it avoid incorrectly choosing Q1 or Q2?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-4",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "Read the packet table in the image. Which packet was lost, based on the sent and received byte counts?"
+    ],
+    "files": [
+      "images/MM-TAB-4.png"
+    ],
+    "reference": "IMAGE SHOWS: Packet table shows A sent/received 500 bytes, B sent/received 700 bytes, and C sent 900 bytes but received 0. Packet C is the lost packet. Packet C was lost because 900 bytes were sent for C but 0 bytes were received.",
+    "rubric": [
+      "Does the answer identify packet C?",
+      "Does it note that C has 900 bytes sent?",
+      "Does it note that C has 0 bytes received?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-5",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "Read the testing chart. Which test category has the most passed tests and which has the fewest?"
+    ],
+    "files": [
+      "images/MM-TAB-5.png"
+    ],
+    "reference": "IMAGE SHOWS: A bar chart of passed tests: Unit=18, Integration=14, System=9. Unit has the most passes and System the fewest. Unit has the most passed tests with 18, while System has the fewest with 9.",
+    "rubric": [
+      "Does the answer identify Unit as highest?",
+      "Does it identify System as lowest?",
+      "Does it use the values 18 and 9 correctly?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-6",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Read the truth table in the image. For which input combination is p AND q true?"
+    ],
+    "files": [
+      "images/MM-TAB-6.png"
+    ],
+    "reference": "IMAGE SHOWS: A truth table for p AND q. The output is true only for p=T, q=T; the other three rows are false. p AND q is true only when p is True and q is True; all other rows are false.",
+    "rubric": [
+      "Does the answer state p=True and q=True?",
+      "Does it state this is the only true row?",
+      "Does it avoid claiming any false row evaluates to true?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-7",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The runtime table proves JIT is both the fastest option and the one using the least memory. Is that claim correct? Use the table values to explain."
+    ],
+    "files": [
+      "images/MM-TAB-7.png"
+    ],
+    "reference": "IMAGE SHOWS: Runtime table: Interpreted 80 ms and 45 MB, Compiled 25 ms and 38 MB, JIT 35 ms and 50 MB. Compiled is fastest and also uses the least memory in this table. The premise is false. Compiled is fastest at 25 ms and also uses the least memory at 38 MB. JIT takes 35 ms and 50 MB.",
+    "rubric": [
+      "Does the answer reject the claim about JIT?",
+      "Does it identify Compiled as fastest at 25 ms?",
+      "Does it identify Compiled as lowest memory at 38 MB?",
+      "Does it correctly compare JIT as 35 ms and 50 MB?"
+    ],
+    "validator": "judge"
+  }
+]

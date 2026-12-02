@@ -1,0 +1,145 @@
+[
+  {
+    "id": "MM-DIA-1",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Look at the wait-for graph in the image. Does it contain a deadlock cycle, and which processes are involved?"
+    ],
+    "files": [
+      "images/MM-DIA-1.png"
+    ],
+    "reference": "IMAGE SHOWS: A directed wait-for graph with edges P1->P2, P2->P3, and P3->P1. The graph contains a directed cycle involving all three processes, indicating a deadlock cycle. The cycle is P1 -> P2 -> P3 -> P1, so all three processes participate in the deadlock cycle.",
+    "rubric": [
+      "Does the answer state that a directed cycle exists?",
+      "Does it identify P1, P2, and P3 as the processes in the cycle?",
+      "Does it connect the cycle with a deadlock condition?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-2",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "Read the graph in the image. What is the degree of each node, and which node has the highest degree?"
+    ],
+    "files": [
+      "images/MM-DIA-2.png"
+    ],
+    "reference": "IMAGE SHOWS: An undirected graph with edges A-B, A-C, B-C, and C-D. Node degrees are A=2, B=2, C=3, D=1. C has the highest degree, 3. The degrees are A=2, B=2, C=3, and D=1, so C has the highest degree.",
+    "rubric": [
+      "Does the answer give A=2?",
+      "Does it give B=2?",
+      "Does it give C=3 and D=1?",
+      "Does it identify C as the highest-degree node?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-3",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "Inspect the ER-style diagram. What entity connects Student and Course, and what role does it play?"
+    ],
+    "files": [
+      "images/MM-DIA-3.png"
+    ],
+    "reference": "IMAGE SHOWS: An ER-style diagram with Student connected to Enrollment and Enrollment connected to Course. Enrollment acts as the associative entity between Student and Course. Enrollment is the associative entity linking Student and Course.",
+    "rubric": [
+      "Does the answer identify Enrollment?",
+      "Does it state that Enrollment connects Student and Course?",
+      "Does it describe Enrollment as an associative or linking entity?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-4",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "From the network path shown in the image, how many routers does traffic cross from Host A to Host B, and what are their names?"
+    ],
+    "files": [
+      "images/MM-DIA-4.png"
+    ],
+    "reference": "IMAGE SHOWS: A network path Host A - R1 - R2 - Host B. Traffic from Host A to Host B crosses two routers, R1 and R2. Traffic crosses exactly two routers: R1 and R2.",
+    "rubric": [
+      "Does the answer state that two routers are crossed?",
+      "Does it identify R1?",
+      "Does it identify R2?",
+      "Does it keep the path direction from Host A to Host B?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-5",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "Read the test pipeline diagram. Which stages must complete before Deploy can happen?"
+    ],
+    "files": [
+      "images/MM-DIA-5.png"
+    ],
+    "reference": "IMAGE SHOWS: A directed acyclic test pipeline graph. Build points to Unit and Integration, and both Unit and Integration point to Deploy. Deploy depends on completion of both testing stages. Both Unit and Integration must complete before Deploy because each points to Deploy.",
+    "rubric": [
+      "Does the answer identify Unit as a prerequisite?",
+      "Does it identify Integration as a prerequisite?",
+      "Does it state that both must complete before Deploy?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-6",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Use the directed graph in the image. What are the out-degree of vertex 1 and the in-degree and out-degree of vertex 3?"
+    ],
+    "files": [
+      "images/MM-DIA-6.png"
+    ],
+    "reference": "IMAGE SHOWS: A directed graph with edges 1->2, 2->3, 1->3, and 3->4. Vertex 1 has out-degree 2, vertex 3 has in-degree 2 and out-degree 1. Vertex 1 has out-degree 2. Vertex 3 has in-degree 2 and out-degree 1.",
+    "rubric": [
+      "Does the answer give vertex 1 out-degree as 2?",
+      "Does it give vertex 3 in-degree as 2?",
+      "Does it give vertex 3 out-degree as 1?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-7",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The state machine in the image shows that reaching Token immediately means the identifier is accepted. Is that correct? Explain what must happen before acceptance."
+    ],
+    "files": [
+      "images/MM-DIA-7.png"
+    ],
+    "reference": "IMAGE SHOWS: A simple identifier-like state machine: Start goes to Token on a letter, Token loops on letter/digit, and Token goes to Accept on end input. The premise is false. Reaching Token does not immediately accept the input; Token loops on letters/digits and transitions to Accept only on end input.",
+    "rubric": [
+      "Does the answer reject the claim that Token immediately means acceptance?",
+      "Does it state that Token loops on letter/digit input?",
+      "Does it state that acceptance occurs when Token receives end input?",
+      "Does it distinguish Token from Accept?"
+    ],
+    "validator": "judge"
+  }
+]

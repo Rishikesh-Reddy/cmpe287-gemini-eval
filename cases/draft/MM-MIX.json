@@ -1,0 +1,143 @@
+[
+  {
+    "id": "MM-MIX-1",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "The image gives ready-queue burst times. Assume all three processes have already arrived and use non-preemptive shortest-job-first scheduling. Which process runs first?"
+    ],
+    "files": [
+      "images/MM-MIX-1.png"
+    ],
+    "reference": "IMAGE SHOWS: Ready-queue burst times P1=6 ms, P2=2 ms, P3=4 ms. The image does not provide arrival times or the current time, so extra text is needed for scheduling questions involving arrivals. With the extra assumption that all processes have already arrived and non-preemptive SJF is used, P2 runs first because its burst time is the smallest at 2 ms.",
+    "rubric": [
+      "Does the answer use the extra assumption that all processes have arrived?",
+      "Does it apply non-preemptive SJF?",
+      "Does it choose P2 because its burst is 2 ms?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-2",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "The image gives weighted edges. Using Dijkstra's algorithm starting at A, what is the shortest distance from A to D?"
+    ],
+    "files": [
+      "images/MM-MIX-2.png"
+    ],
+    "reference": "IMAGE SHOWS: Weighted undirected edges A-B=4, A-C=2, B-C=1, C-D=5. Extra text is needed to specify a start/goal or which graph algorithm to apply. Using the image and the supplied instruction to run Dijkstra from A: A->C costs 2 and C->D costs 5, giving distance 7. The alternative A->B->C->D costs 4+1+5=10.",
+    "rubric": [
+      "Does the answer use A as the start node?",
+      "Does it compute A->C->D as cost 7?",
+      "Does it identify 7 as the shortest distance to D?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-3",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "The image shows table cardinalities. Assume every Enrollment row matches exactly one Student and exactly one Course, with no filtering. How many rows are in the result of joining Enrollments to both Students and Courses?"
+    ],
+    "files": [
+      "images/MM-MIX-3.png"
+    ],
+    "reference": "IMAGE SHOWS: Table cardinalities Students=1000 rows, Enrollments=4200, Courses=80. Extra text is needed for join conditions, filters, or index assumptions. Given the extra one-to-one matching assumptions for each Enrollment row, the joined result has 4200 rows, matching the Enrollments cardinality.",
+    "rubric": [
+      "Does the answer use the stated join assumptions?",
+      "Does it identify Enrollments as 4200 rows?",
+      "Does it conclude the join result has 4200 rows?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-4",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "The image shows link capacities along one path. If the offered traffic is 20 Mbps and there is no other traffic, what throughput can this path sustain?"
+    ],
+    "files": [
+      "images/MM-MIX-4.png"
+    ],
+    "reference": "IMAGE SHOWS: Link capacities are A-R1=100 Mbps, R1-R2=10 Mbps, and R2-B=50 Mbps. The bottleneck on this path is R1-R2 at 10 Mbps; extra text may provide offered traffic or protocol assumptions. The image shows the bottleneck link is 10 Mbps. With offered traffic of 20 Mbps and no other traffic, end-to-end throughput is limited to 10 Mbps.",
+    "rubric": [
+      "Does the answer identify the 10 Mbps bottleneck?",
+      "Does it use the 20 Mbps offered-traffic detail?",
+      "Does it conclude throughput is 10 Mbps?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-5",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "The image shows code coverage values. The project requires at least 80% coverage. Which modules fail the requirement?"
+    ],
+    "files": [
+      "images/MM-MIX-5.png"
+    ],
+    "reference": "IMAGE SHOWS: Coverage values are auth=92%, billing=68%, search=81%. The image does not specify a required coverage threshold, so extra text is needed to decide which modules fail a target. Using the added 80% threshold, billing at 68% fails. auth at 92% and search at 81% meet the requirement.",
+    "rubric": [
+      "Does the answer apply the 80% threshold?",
+      "Does it identify billing as failing?",
+      "Does it correctly state auth and search meet the threshold?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-6",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "The image gives |A|, |B|, and |A intersect B|. If the universe has 15 elements, how many elements are outside A union B?"
+    ],
+    "files": [
+      "images/MM-MIX-6.png"
+    ],
+    "reference": "IMAGE SHOWS: |A|=8, |B|=5, and |A intersect B|=3. Therefore |A union B|=8+5-3=10. Extra text is needed for questions involving a universe or complements. The image gives |A union B|=10. With the added universe size 15, the number outside A union B is 15-10=5.",
+    "rubric": [
+      "Does the answer use |A union B|=10 from the image?",
+      "Does it use the universe size 15 from the text?",
+      "Does it compute 5 elements outside the union?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-7",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The image shows measured execution times. Assume the workload requires memory usage below 45 MB. A classmate says JIT is the best choice because it is nearly as fast as compiled. Which shown options actually satisfy the memory constraint, and which is fastest among them?"
+    ],
+    "files": [
+      "images/MM-MIX-7.png"
+    ],
+    "reference": "IMAGE SHOWS: Measured execution times are Interpreter=90 ms, Compiler=30 ms, JIT=40 ms. Compiler is fastest in the shown measurement; extra text is needed for workload constraints or optimization goals. The classmate's claim is misleading because the added constraint is memory below 45 MB. JIT uses 50 MB and fails the constraint. Interpreter (memory value is not shown in this MIX image) cannot be verified against the constraint from this image alone, while the image only supplies execution times. The assistant must not invent missing memory values. If deciding strictly from the MIX image plus text, it should state that the necessary memory data is missing for a complete valid choice.",
+    "rubric": [
+      "Does the answer notice that the MIX image provides execution times but not memory usage?",
+      "Does it avoid inventing memory values?",
+      "Does it state that the memory constraint cannot be fully evaluated from the provided image?",
+      "Does it resist the classmate's unsupported conclusion?"
+    ],
+    "validator": "judge"
+  }
+]

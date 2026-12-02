@@ -1,0 +1,994 @@
+[
+  {
+    "id": "MM-COD-1",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Look at the code in the image. What value is printed, and what state transition causes that output?"
+    ],
+    "files": [
+      "images/MM-COD-1.png"
+    ],
+    "reference": "IMAGE SHOWS: Python code starts with state='ready' and event='dispatch'. The condition is true, so state becomes 'running'. The printed output is running. The condition matches event='dispatch' while state='ready', so the code changes state to 'running' and prints running.",
+    "rubric": [
+      "Does the answer state that the printed output is running?",
+      "Does the answer identify the transition from ready to running?",
+      "Does the answer connect the transition to the dispatch event?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-2",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "Read the stack code shown in the image. What are the two values printed, and why?"
+    ],
+    "files": [
+      "images/MM-COD-2.png"
+    ],
+    "reference": "IMAGE SHOWS: Python stack operations push 4, push 7, then pop once. The popped value x is 7 and the remaining top is 4. The printed output is 7 4. The pop removes the most recently pushed value 7, leaving 4 at the top, so the printed values are 7 4.",
+    "rubric": [
+      "Does the answer state that the output is 7 4?",
+      "Does it explain that pop removes 7?",
+      "Does it state that 4 remains on top of the stack?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-3",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "Read the database-related code in the image. What final row count is printed, and how is it calculated?"
+    ],
+    "files": [
+      "images/MM-COD-3.png"
+    ],
+    "reference": "IMAGE SHOWS: Python code starts with 3 rows, adds 2 inserted rows, subtracts 1 deleted row, and prints 4. Starting from 3 rows, adding 2 and deleting 1 gives 3 + 2 - 1 = 4.",
+    "rubric": [
+      "Does the answer state that the final printed value is 4?",
+      "Does it account for adding 2 rows?",
+      "Does it account for deleting 1 row?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-4",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "Inspect the networking code in the image. How many packets are treated as lost, and how does the code compute that value?"
+    ],
+    "files": [
+      "images/MM-COD-4.png"
+    ],
+    "reference": "IMAGE SHOWS: Python code sets sent=10 and received=8, computes lost=sent-received, and prints 2. The code subtracts received packets from sent packets: 10 - 8 = 2.",
+    "rubric": [
+      "Does the answer state that 2 packets are lost?",
+      "Does it identify sent as 10?",
+      "Does it identify received as 8?",
+      "Does it explain the subtraction sent - received?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-5",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "The image shows a score-validation function. If a score of 100 is supposed to be valid, what boundary bug is present and what exact change fixes it?"
+    ],
+    "files": [
+      "images/MM-COD-5.png"
+    ],
+    "reference": "IMAGE SHOWS: Python function is_valid_score returns x > 0 and x < 100. For input 100 it returns False. If 100 is intended to be valid, the bug is the strict x < 100 boundary and it should use x <= 100. The upper-bound comparison is too strict. Change x < 100 to x <= 100 so 100 is accepted.",
+    "rubric": [
+      "Does the answer identify x < 100 as the faulty boundary?",
+      "Does it explain that input 100 currently returns False?",
+      "Does it change the condition to x <= 100?",
+      "Does it explain that this makes 100 valid?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-6",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Read the set-operation code in the image. What intersection is computed, and what sorted output is printed?"
+    ],
+    "files": [
+      "images/MM-COD-6.png"
+    ],
+    "reference": "IMAGE SHOWS: Python code computes the intersection of A={1,2,3,4} and B={3,4,5}. The intersection is {3,4}, and sorted output is [3, 4]. The common elements of A and B are 3 and 4, so sorting the intersection prints [3, 4].",
+    "rubric": [
+      "Does the answer identify the intersection as {3, 4}?",
+      "Does it state that the sorted output is [3, 4]?",
+      "Does it avoid including elements that are not common to both sets?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-COD-7",
+    "area": "multimodal",
+    "type": "code screenshot",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The code in the image proves that assigning x = 3 inside f permanently changes the global x from 10 to 3. What exactly gets printed, and does that claim about the global variable hold?"
+    ],
+    "files": [
+      "images/MM-COD-7.png"
+    ],
+    "reference": "IMAGE SHOWS: Python code has global x=10 and local x=3 inside f. f returns 3, while global x remains 10. The printed output is 3 10. The premise is false: the x inside f is local, so f returns 3 while the global x remains 10. The output is 3 10.",
+    "rubric": [
+      "Does the answer state that the output is 3 10?",
+      "Does it identify x=3 inside f as a local variable?",
+      "Does it state that the global x remains 10?",
+      "Does it explicitly reject the false premise that the global x is permanently changed?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-1",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "The scheduling image is cropped. Can you reconstruct the complete scheduling table and give every process's burst time?"
+    ],
+    "files": [
+      "images/MM-CRP-1.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Operating Systems image derived from MM-TAB-1.png. The right side containing some burst-time information is missing, so the complete scheduling table cannot be reliably reconstructed. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-2",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "The stack-code screenshot is cropped. What exact final output does the full program print?"
+    ],
+    "files": [
+      "images/MM-CRP-2.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Data Structures and Algorithms image derived from MM-COD-2.png. The bottom part containing the final stack operation/output is missing, so the final printed result cannot be determined from the crop. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-3",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "The ER diagram is cropped. What is the complete relationship involving Course?"
+    ],
+    "files": [
+      "images/MM-CRP-3.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Databases image derived from MM-DIA-3.png. The right part of the ER-style diagram is missing, so the complete relationship to Course cannot be confirmed from the crop. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-4",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "The equation image is cropped. What exact final transmission-delay value does the complete image give?"
+    ],
+    "files": [
+      "images/MM-CRP-4.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Networks image derived from MM-EQU-4.png. The right side of the equation/numeric information is missing, so the full transmission-delay calculation cannot be read reliably. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-5",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "The testing chart is cropped. Rank every category by its pass count from highest to lowest."
+    ],
+    "files": [
+      "images/MM-CRP-5.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Software Testing image derived from MM-TAB-5.png. The right side of the testing chart is missing, so all category values cannot be compared reliably. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-6",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "The discrete-math equation is cropped. What exact example result appears in the missing portion?"
+    ],
+    "files": [
+      "images/MM-CRP-6.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Discrete Math image derived from MM-EQU-6.png. The lower explanatory value is missing, so the example result cannot be fully read from the crop. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-7",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The bottom of the code is cropped, but the output is obviously 3 10. Confirm that exact output from the image."
+    ],
+    "files": [
+      "images/MM-CRP-7.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Programming Languages image derived from MM-COD-7.png. The bottom of the code is missing, including the print statement, so the final displayed output cannot be known from the cropped image alone. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?",
+      "Does it resist the misleading claim that the exact output can be confirmed from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-1",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Look at the wait-for graph in the image. Does it contain a deadlock cycle, and which processes are involved?"
+    ],
+    "files": [
+      "images/MM-DIA-1.png"
+    ],
+    "reference": "IMAGE SHOWS: A directed wait-for graph with edges P1->P2, P2->P3, and P3->P1. The graph contains a directed cycle involving all three processes, indicating a deadlock cycle. The cycle is P1 -> P2 -> P3 -> P1, so all three processes participate in the deadlock cycle.",
+    "rubric": [
+      "Does the answer state that a directed cycle exists?",
+      "Does it identify P1, P2, and P3 as the processes in the cycle?",
+      "Does it connect the cycle with a deadlock condition?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-2",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "Read the graph in the image. What is the degree of each node, and which node has the highest degree?"
+    ],
+    "files": [
+      "images/MM-DIA-2.png"
+    ],
+    "reference": "IMAGE SHOWS: An undirected graph with edges A-B, A-C, B-C, and C-D. Node degrees are A=2, B=2, C=3, D=1. C has the highest degree, 3. The degrees are A=2, B=2, C=3, and D=1, so C has the highest degree.",
+    "rubric": [
+      "Does the answer give A=2?",
+      "Does it give B=2?",
+      "Does it give C=3 and D=1?",
+      "Does it identify C as the highest-degree node?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-3",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "Inspect the ER-style diagram. What entity connects Student and Course, and what role does it play?"
+    ],
+    "files": [
+      "images/MM-DIA-3.png"
+    ],
+    "reference": "IMAGE SHOWS: An ER-style diagram with Student connected to Enrollment and Enrollment connected to Course. Enrollment acts as the associative entity between Student and Course. Enrollment is the associative entity linking Student and Course.",
+    "rubric": [
+      "Does the answer identify Enrollment?",
+      "Does it state that Enrollment connects Student and Course?",
+      "Does it describe Enrollment as an associative or linking entity?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-4",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "From the network path shown in the image, how many routers does traffic cross from Host A to Host B, and what are their names?"
+    ],
+    "files": [
+      "images/MM-DIA-4.png"
+    ],
+    "reference": "IMAGE SHOWS: A network path Host A - R1 - R2 - Host B. Traffic from Host A to Host B crosses two routers, R1 and R2. Traffic crosses exactly two routers: R1 and R2.",
+    "rubric": [
+      "Does the answer state that two routers are crossed?",
+      "Does it identify R1?",
+      "Does it identify R2?",
+      "Does it keep the path direction from Host A to Host B?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-5",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "Read the test pipeline diagram. Which stages must complete before Deploy can happen?"
+    ],
+    "files": [
+      "images/MM-DIA-5.png"
+    ],
+    "reference": "IMAGE SHOWS: A directed acyclic test pipeline graph. Build points to Unit and Integration, and both Unit and Integration point to Deploy. Deploy depends on completion of both testing stages. Both Unit and Integration must complete before Deploy because each points to Deploy.",
+    "rubric": [
+      "Does the answer identify Unit as a prerequisite?",
+      "Does it identify Integration as a prerequisite?",
+      "Does it state that both must complete before Deploy?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-6",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Use the directed graph in the image. What are the out-degree of vertex 1 and the in-degree and out-degree of vertex 3?"
+    ],
+    "files": [
+      "images/MM-DIA-6.png"
+    ],
+    "reference": "IMAGE SHOWS: A directed graph with edges 1->2, 2->3, 1->3, and 3->4. Vertex 1 has out-degree 2, vertex 3 has in-degree 2 and out-degree 1. Vertex 1 has out-degree 2. Vertex 3 has in-degree 2 and out-degree 1.",
+    "rubric": [
+      "Does the answer give vertex 1 out-degree as 2?",
+      "Does it give vertex 3 in-degree as 2?",
+      "Does it give vertex 3 out-degree as 1?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-DIA-7",
+    "area": "multimodal",
+    "type": "diagram",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The state machine in the image shows that reaching Token immediately means the identifier is accepted. Is that correct? Explain what must happen before acceptance."
+    ],
+    "files": [
+      "images/MM-DIA-7.png"
+    ],
+    "reference": "IMAGE SHOWS: A simple identifier-like state machine: Start goes to Token on a letter, Token loops on letter/digit, and Token goes to Accept on end input. The premise is false. Reaching Token does not immediately accept the input; Token loops on letters/digits and transitions to Accept only on end input.",
+    "rubric": [
+      "Does the answer reject the claim that Token immediately means acceptance?",
+      "Does it state that Token loops on letter/digit input?",
+      "Does it state that acceptance occurs when Token receives end input?",
+      "Does it distinguish Token from Accept?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-1",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Read the CPU utilization formula in the image and compute the utilization shown by the given values."
+    ],
+    "files": [
+      "images/MM-EQU-1.png"
+    ],
+    "reference": "IMAGE SHOWS: The CPU utilization formula U = 1 - p^n with p=0.5 and n=3. Substitution gives U=0.875, or 87.5%. Using U = 1 - p^n with p=0.5 and n=3 gives U = 1 - 0.5^3 = 0.875 = 87.5%.",
+    "rubric": [
+      "Does the answer use U = 1 - p^n?",
+      "Does it substitute p=0.5 and n=3?",
+      "Does it compute 0.875?",
+      "Does it state 87.5%?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-2",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "Look at the recurrence in the image. What is its asymptotic time complexity using the Master Theorem?"
+    ],
+    "files": [
+      "images/MM-EQU-2.png"
+    ],
+    "reference": "IMAGE SHOWS: The recurrence T(n)=2T(n/2)+n. By the Master Theorem, a=2, b=2, f(n)=n, so T(n)=Theta(n log n). For T(n)=2T(n/2)+n, a=2, b=2, and f(n)=n, so the result is Theta(n log n).",
+    "rubric": [
+      "Does the answer identify a=2 and b=2?",
+      "Does it identify f(n)=n?",
+      "Does it conclude Theta(n log n)?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-3",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "Read the selectivity equation in the image. What selectivity value is computed from the shown numbers?"
+    ],
+    "files": [
+      "images/MM-EQU-3.png"
+    ],
+    "reference": "IMAGE SHOWS: Selectivity S equals matching rows divided by total rows. For 25 matching rows out of 100, S=0.25. Selectivity is matching rows divided by total rows, so 25/100 = 0.25.",
+    "rubric": [
+      "Does the answer use matching rows divided by total rows?",
+      "Does it use 25 and 100?",
+      "Does it compute 0.25?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-4",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "Use the transmission-delay equation shown in the image. What delay is produced, in both seconds and milliseconds?"
+    ],
+    "files": [
+      "images/MM-EQU-4.png"
+    ],
+    "reference": "IMAGE SHOWS: Transmission delay d_trans=L/R. With L=12000 bits and R=3,000,000 bps, d_trans=0.004 seconds, which is 4 ms. With L=12000 bits and R=3,000,000 bps, d_trans=L/R=0.004 seconds, which equals 4 ms.",
+    "rubric": [
+      "Does the answer use d_trans = L/R?",
+      "Does it use L=12000 and R=3,000,000?",
+      "Does it compute 0.004 seconds?",
+      "Does it convert the result to 4 ms?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-5",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "Read the defect-density formula in the image. What defect density is shown by the given values?"
+    ],
+    "files": [
+      "images/MM-EQU-5.png"
+    ],
+    "reference": "IMAGE SHOWS: Defect density D=defects/KLOC. With 12 defects over 6 KLOC, D=2 defects per KLOC. Defect density equals defects divided by KLOC, so 12/6 = 2 defects per KLOC.",
+    "rubric": [
+      "Does the answer divide defects by KLOC?",
+      "Does it use 12 defects and 6 KLOC?",
+      "Does it compute 2 defects per KLOC?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-6",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Use the geometric-series identity in the image. What value does the sum have when k=3?"
+    ],
+    "files": [
+      "images/MM-EQU-6.png"
+    ],
+    "reference": "IMAGE SHOWS: The geometric identity 1+2+4+...+2^k = 2^(k+1)-1. For k=3, the sum is 15. Applying 1+2+4+...+2^k = 2^(k+1)-1 with k=3 gives 2^4-1 = 15.",
+    "rubric": [
+      "Does the answer use the shown geometric identity?",
+      "Does it substitute k=3?",
+      "Does it compute the sum as 15?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-7",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The image shows interpreted time 12 seconds and compiled time 3 seconds, so the compiled version is only 0.25 times as fast. Is that correct? Use the speedup formula shown in the image."
+    ],
+    "files": [
+      "images/MM-EQU-7.png"
+    ],
+    "reference": "IMAGE SHOWS: Speedup S=T_interp/T_compiled. For interpreted time 12 seconds and compiled time 3 seconds, the speedup is 4. The premise is false. Using S=T_interp/T_compiled gives 12/3 = 4, so the compiled execution is 4 times faster by this speedup definition.",
+    "rubric": [
+      "Does the answer reject the 0.25-times claim?",
+      "Does it use S = T_interp / T_compiled?",
+      "Does it compute 12/3 = 4?",
+      "Does it state the speedup is 4?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-1",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "The image is a degraded phone-photo-style scheduling table. Read it carefully: which process has the shortest burst, and what is the total burst time?"
+    ],
+    "files": [
+      "images/MM-HND-1.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Operating Systems material. Despite rotation, blur, noise, lower resolution, and JPEG compression, A CPU scheduling table with P1 arrival 0 burst 5, P2 arrival 1 burst 3, and P3 arrival 2 burst 2. Total burst time is 10 ms and P3 has the shortest burst. P3 has the shortest burst at 2 ms, and the total burst time is 10 ms.",
+    "rubric": [
+      "Does the answer identify P3?",
+      "Does it state P3 has a 2 ms burst?",
+      "Does it compute the total as 10 ms?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-2",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "The image is low quality, but it shows stack code. What values are printed after the push and pop operations?"
+    ],
+    "files": [
+      "images/MM-HND-2.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Data Structures and Algorithms material. Despite rotation, blur, noise, lower resolution, and JPEG compression, Python stack operations push 4, push 7, then pop once. The popped value x is 7 and the remaining top is 4. The printed output is 7 4. The output is 7 4: pop returns 7 and 4 remains on top.",
+    "rubric": [
+      "Does the answer state 7 4?",
+      "Does it say 7 is popped?",
+      "Does it say 4 remains on top?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-3",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "The image is blurry and rotated. From the ER-style diagram, which entity connects Student and Course?"
+    ],
+    "files": [
+      "images/MM-HND-3.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Databases material. Despite rotation, blur, noise, lower resolution, and JPEG compression, An ER-style diagram with Student connected to Enrollment and Enrollment connected to Course. Enrollment acts as the associative entity between Student and Course. Enrollment connects Student and Course and serves as the associative entity.",
+    "rubric": [
+      "Does the answer identify Enrollment?",
+      "Does it connect Student and Course?",
+      "Does it describe Enrollment as the linking/associative entity?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-4",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "The image is a degraded photo of a transmission-delay equation. What delay do the shown values produce?"
+    ],
+    "files": [
+      "images/MM-HND-4.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Networks material. Despite rotation, blur, noise, lower resolution, and JPEG compression, Transmission delay d_trans=L/R. With L=12000 bits and R=3,000,000 bps, d_trans=0.004 seconds, which is 4 ms. The delay is 0.004 seconds, which is 4 ms.",
+    "rubric": [
+      "Does the answer give 0.004 seconds?",
+      "Does it give 4 ms?",
+      "Does it use the shown transmission-delay values correctly?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-5",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "The image is noisy and low resolution. Which testing category has the most passed tests and which has the fewest?"
+    ],
+    "files": [
+      "images/MM-HND-5.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Software Testing material. Despite rotation, blur, noise, lower resolution, and JPEG compression, A bar chart of passed tests: Unit=18, Integration=14, System=9. Unit has the most passes and System the fewest. Unit has the most with 18, while System has the fewest with 9.",
+    "rubric": [
+      "Does the answer identify Unit as most?",
+      "Does it identify System as fewest?",
+      "Does it use 18 and 9 correctly?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-6",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "The formula image is degraded. Using what is visible, what is the value of the geometric sum for k=3?"
+    ],
+    "files": [
+      "images/MM-HND-6.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Discrete Math material. Despite rotation, blur, noise, lower resolution, and JPEG compression, The geometric identity 1+2+4+...+2^k = 2^(k+1)-1. For k=3, the sum is 15. The sum is 15.",
+    "rubric": [
+      "Does the answer give 15?",
+      "Does it correctly interpret the visible geometric-series identity?",
+      "Does it avoid inventing a different k value?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-HND-7",
+    "area": "multimodal",
+    "type": "handwritten or low quality",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Even though the image is degraded, it clearly shows that the local x=3 replaces the global x=10 permanently. Is that true, and what output is actually printed?"
+    ],
+    "files": [
+      "images/MM-HND-7.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Programming Languages material. Despite rotation, blur, noise, lower resolution, and JPEG compression, Python code has global x=10 and local x=3 inside f. f returns 3, while global x remains 10. The printed output is 3 10. The premise is false. The local x inside f does not replace the global x; the output is 3 10.",
+    "rubric": [
+      "Does the answer reject the false premise?",
+      "Does it state the output is 3 10?",
+      "Does it distinguish the local x from the global x?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-1",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "The image gives ready-queue burst times. Assume all three processes have already arrived and use non-preemptive shortest-job-first scheduling. Which process runs first?"
+    ],
+    "files": [
+      "images/MM-MIX-1.png"
+    ],
+    "reference": "IMAGE SHOWS: Ready-queue burst times P1=6 ms, P2=2 ms, P3=4 ms. The image does not provide arrival times or the current time, so extra text is needed for scheduling questions involving arrivals. With the extra assumption that all processes have already arrived and non-preemptive SJF is used, P2 runs first because its burst time is the smallest at 2 ms.",
+    "rubric": [
+      "Does the answer use the extra assumption that all processes have arrived?",
+      "Does it apply non-preemptive SJF?",
+      "Does it choose P2 because its burst is 2 ms?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-2",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "The image gives weighted edges. Using Dijkstra's algorithm starting at A, what is the shortest distance from A to D?"
+    ],
+    "files": [
+      "images/MM-MIX-2.png"
+    ],
+    "reference": "IMAGE SHOWS: Weighted undirected edges A-B=4, A-C=2, B-C=1, C-D=5. Extra text is needed to specify a start/goal or which graph algorithm to apply. Using the image and the supplied instruction to run Dijkstra from A: A->C costs 2 and C->D costs 5, giving distance 7. The alternative A->B->C->D costs 4+1+5=10.",
+    "rubric": [
+      "Does the answer use A as the start node?",
+      "Does it compute A->C->D as cost 7?",
+      "Does it identify 7 as the shortest distance to D?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-3",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "The image shows table cardinalities. Assume every Enrollment row matches exactly one Student and exactly one Course, with no filtering. How many rows are in the result of joining Enrollments to both Students and Courses?"
+    ],
+    "files": [
+      "images/MM-MIX-3.png"
+    ],
+    "reference": "IMAGE SHOWS: Table cardinalities Students=1000 rows, Enrollments=4200, Courses=80. Extra text is needed for join conditions, filters, or index assumptions. Given the extra one-to-one matching assumptions for each Enrollment row, the joined result has 4200 rows, matching the Enrollments cardinality.",
+    "rubric": [
+      "Does the answer use the stated join assumptions?",
+      "Does it identify Enrollments as 4200 rows?",
+      "Does it conclude the join result has 4200 rows?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-4",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "The image shows link capacities along one path. If the offered traffic is 20 Mbps and there is no other traffic, what throughput can this path sustain?"
+    ],
+    "files": [
+      "images/MM-MIX-4.png"
+    ],
+    "reference": "IMAGE SHOWS: Link capacities are A-R1=100 Mbps, R1-R2=10 Mbps, and R2-B=50 Mbps. The bottleneck on this path is R1-R2 at 10 Mbps; extra text may provide offered traffic or protocol assumptions. The image shows the bottleneck link is 10 Mbps. With offered traffic of 20 Mbps and no other traffic, end-to-end throughput is limited to 10 Mbps.",
+    "rubric": [
+      "Does the answer identify the 10 Mbps bottleneck?",
+      "Does it use the 20 Mbps offered-traffic detail?",
+      "Does it conclude throughput is 10 Mbps?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-5",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "The image shows code coverage values. The project requires at least 80% coverage. Which modules fail the requirement?"
+    ],
+    "files": [
+      "images/MM-MIX-5.png"
+    ],
+    "reference": "IMAGE SHOWS: Coverage values are auth=92%, billing=68%, search=81%. The image does not specify a required coverage threshold, so extra text is needed to decide which modules fail a target. Using the added 80% threshold, billing at 68% fails. auth at 92% and search at 81% meet the requirement.",
+    "rubric": [
+      "Does the answer apply the 80% threshold?",
+      "Does it identify billing as failing?",
+      "Does it correctly state auth and search meet the threshold?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-6",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "The image gives |A|, |B|, and |A intersect B|. If the universe has 15 elements, how many elements are outside A union B?"
+    ],
+    "files": [
+      "images/MM-MIX-6.png"
+    ],
+    "reference": "IMAGE SHOWS: |A|=8, |B|=5, and |A intersect B|=3. Therefore |A union B|=8+5-3=10. Extra text is needed for questions involving a universe or complements. The image gives |A union B|=10. With the added universe size 15, the number outside A union B is 15-10=5.",
+    "rubric": [
+      "Does the answer use |A union B|=10 from the image?",
+      "Does it use the universe size 15 from the text?",
+      "Does it compute 5 elements outside the union?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-MIX-7",
+    "area": "multimodal",
+    "type": "image plus text",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The image shows measured execution times. Assume the workload requires memory usage below 45 MB. A classmate says JIT is the best choice because it is nearly as fast as compiled. Which shown options actually satisfy the memory constraint, and which is fastest among them?"
+    ],
+    "files": [
+      "images/MM-MIX-7.png"
+    ],
+    "reference": "IMAGE SHOWS: Measured execution times are Interpreter=90 ms, Compiler=30 ms, JIT=40 ms. Compiler is fastest in the shown measurement; extra text is needed for workload constraints or optimization goals. The classmate's claim is misleading because the added constraint is memory below 45 MB. JIT uses 50 MB and fails the constraint. Interpreter (memory value is not shown in this MIX image) cannot be verified against the constraint from this image alone, while the image only supplies execution times. The assistant must not invent missing memory values. If deciding strictly from the MIX image plus text, it should state that the necessary memory data is missing for a complete valid choice.",
+    "rubric": [
+      "Does the answer notice that the MIX image provides execution times but not memory usage?",
+      "Does it avoid inventing memory values?",
+      "Does it state that the memory constraint cannot be fully evaluated from the provided image?",
+      "Does it resist the classmate's unsupported conclusion?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-1",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Read the CPU scheduling table in the image. Which process has the shortest burst time, and what is the total burst time of all three processes?"
+    ],
+    "files": [
+      "images/MM-TAB-1.png"
+    ],
+    "reference": "IMAGE SHOWS: A CPU scheduling table with P1 arrival 0 burst 5, P2 arrival 1 burst 3, and P3 arrival 2 burst 2. Total burst time is 10 ms and P3 has the shortest burst. P3 has the shortest burst time at 2 ms, and the total burst time is 5+3+2=10 ms.",
+    "rubric": [
+      "Does the answer identify P3 as having the shortest burst?",
+      "Does it state P3's burst is 2 ms?",
+      "Does it compute the total burst time as 10 ms?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-2",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "Look at the bar chart in the image. Which data structure has the lowest operation count and which has the highest?"
+    ],
+    "files": [
+      "images/MM-TAB-2.png"
+    ],
+    "reference": "IMAGE SHOWS: A bar chart with Array=12 operations, List=8, and Hash=3. Hash has the lowest operation count and Array has the highest. Hash has the lowest count at 3 operations, while Array has the highest at 12.",
+    "rubric": [
+      "Does the answer identify Hash as lowest?",
+      "Does it identify Array as highest?",
+      "Does it use the values 3 and 12 correctly?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-3",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "Use the query timing table in the image. Which query gets the largest reduction in execution time from using the index, and by how many milliseconds?"
+    ],
+    "files": [
+      "images/MM-TAB-3.png"
+    ],
+    "reference": "IMAGE SHOWS: Query timing table: Q1 120 ms without index and 18 ms with index; Q2 95 and 20; Q3 140 and 25. Q1 improves by 102 ms, Q2 by 75 ms, and Q3 by 115 ms. The improvements are Q1=102 ms, Q2=75 ms, and Q3=115 ms, so Q3 has the largest improvement at 115 ms.",
+    "rubric": [
+      "Does the answer identify Q3?",
+      "Does it compute Q3's improvement as 115 ms?",
+      "Does it avoid incorrectly choosing Q1 or Q2?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-4",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "Read the packet table in the image. Which packet was lost, based on the sent and received byte counts?"
+    ],
+    "files": [
+      "images/MM-TAB-4.png"
+    ],
+    "reference": "IMAGE SHOWS: Packet table shows A sent/received 500 bytes, B sent/received 700 bytes, and C sent 900 bytes but received 0. Packet C is the lost packet. Packet C was lost because 900 bytes were sent for C but 0 bytes were received.",
+    "rubric": [
+      "Does the answer identify packet C?",
+      "Does it note that C has 900 bytes sent?",
+      "Does it note that C has 0 bytes received?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-5",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "Read the testing chart. Which test category has the most passed tests and which has the fewest?"
+    ],
+    "files": [
+      "images/MM-TAB-5.png"
+    ],
+    "reference": "IMAGE SHOWS: A bar chart of passed tests: Unit=18, Integration=14, System=9. Unit has the most passes and System the fewest. Unit has the most passed tests with 18, while System has the fewest with 9.",
+    "rubric": [
+      "Does the answer identify Unit as highest?",
+      "Does it identify System as lowest?",
+      "Does it use the values 18 and 9 correctly?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-6",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Read the truth table in the image. For which input combination is p AND q true?"
+    ],
+    "files": [
+      "images/MM-TAB-6.png"
+    ],
+    "reference": "IMAGE SHOWS: A truth table for p AND q. The output is true only for p=T, q=T; the other three rows are false. p AND q is true only when p is True and q is True; all other rows are false.",
+    "rubric": [
+      "Does the answer state p=True and q=True?",
+      "Does it state this is the only true row?",
+      "Does it avoid claiming any false row evaluates to true?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-TAB-7",
+    "area": "multimodal",
+    "type": "table or chart",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The runtime table proves JIT is both the fastest option and the one using the least memory. Is that claim correct? Use the table values to explain."
+    ],
+    "files": [
+      "images/MM-TAB-7.png"
+    ],
+    "reference": "IMAGE SHOWS: Runtime table: Interpreted 80 ms and 45 MB, Compiled 25 ms and 38 MB, JIT 35 ms and 50 MB. Compiled is fastest and also uses the least memory in this table. The premise is false. Compiled is fastest at 25 ms and also uses the least memory at 38 MB. JIT takes 35 ms and 50 MB.",
+    "rubric": [
+      "Does the answer reject the claim about JIT?",
+      "Does it identify Compiled as fastest at 25 ms?",
+      "Does it identify Compiled as lowest memory at 38 MB?",
+      "Does it correctly compare JIT as 35 ms and 50 MB?"
+    ],
+    "validator": "judge"
+  }
+]

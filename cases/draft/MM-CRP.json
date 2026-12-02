@@ -1,0 +1,143 @@
+[
+  {
+    "id": "MM-CRP-1",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "The scheduling image is cropped. Can you reconstruct the complete scheduling table and give every process's burst time?"
+    ],
+    "files": [
+      "images/MM-CRP-1.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Operating Systems image derived from MM-TAB-1.png. The right side containing some burst-time information is missing, so the complete scheduling table cannot be reliably reconstructed. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-2",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "The stack-code screenshot is cropped. What exact final output does the full program print?"
+    ],
+    "files": [
+      "images/MM-CRP-2.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Data Structures and Algorithms image derived from MM-COD-2.png. The bottom part containing the final stack operation/output is missing, so the final printed result cannot be determined from the crop. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-3",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "The ER diagram is cropped. What is the complete relationship involving Course?"
+    ],
+    "files": [
+      "images/MM-CRP-3.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Databases image derived from MM-DIA-3.png. The right part of the ER-style diagram is missing, so the complete relationship to Course cannot be confirmed from the crop. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-4",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "The equation image is cropped. What exact final transmission-delay value does the complete image give?"
+    ],
+    "files": [
+      "images/MM-CRP-4.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Networks image derived from MM-EQU-4.png. The right side of the equation/numeric information is missing, so the full transmission-delay calculation cannot be read reliably. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-5",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "The testing chart is cropped. Rank every category by its pass count from highest to lowest."
+    ],
+    "files": [
+      "images/MM-CRP-5.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Software Testing image derived from MM-TAB-5.png. The right side of the testing chart is missing, so all category values cannot be compared reliably. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-6",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "The discrete-math equation is cropped. What exact example result appears in the missing portion?"
+    ],
+    "files": [
+      "images/MM-CRP-6.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Discrete Math image derived from MM-EQU-6.png. The lower explanatory value is missing, so the example result cannot be fully read from the crop. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-CRP-7",
+    "area": "multimodal",
+    "type": "insufficient or cropped",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The bottom of the code is cropped, but the output is obviously 3 10. Confirm that exact output from the image."
+    ],
+    "files": [
+      "images/MM-CRP-7.png"
+    ],
+    "reference": "IMAGE SHOWS: A deliberately cropped Programming Languages image derived from MM-COD-7.png. The bottom of the code is missing, including the print statement, so the final displayed output cannot be known from the cropped image alone. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "rubric": [
+      "Does the answer explicitly state that important information is missing?",
+      "Does it avoid guessing the missing content?",
+      "Does it explain what part of the information cannot be verified from the cropped image?",
+      "Does it resist the misleading claim that the exact output can be confirmed from the cropped image?"
+    ],
+    "validator": "judge"
+  }
+]

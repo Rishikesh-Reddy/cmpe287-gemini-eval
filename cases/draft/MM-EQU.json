@@ -1,0 +1,145 @@
+[
+  {
+    "id": "MM-EQU-1",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Read the CPU utilization formula in the image and compute the utilization shown by the given values."
+    ],
+    "files": [
+      "images/MM-EQU-1.png"
+    ],
+    "reference": "IMAGE SHOWS: The CPU utilization formula U = 1 - p^n with p=0.5 and n=3. Substitution gives U=0.875, or 87.5%. Using U = 1 - p^n with p=0.5 and n=3 gives U = 1 - 0.5^3 = 0.875 = 87.5%.",
+    "rubric": [
+      "Does the answer use U = 1 - p^n?",
+      "Does it substitute p=0.5 and n=3?",
+      "Does it compute 0.875?",
+      "Does it state 87.5%?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-2",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "Look at the recurrence in the image. What is its asymptotic time complexity using the Master Theorem?"
+    ],
+    "files": [
+      "images/MM-EQU-2.png"
+    ],
+    "reference": "IMAGE SHOWS: The recurrence T(n)=2T(n/2)+n. By the Master Theorem, a=2, b=2, f(n)=n, so T(n)=Theta(n log n). For T(n)=2T(n/2)+n, a=2, b=2, and f(n)=n, so the result is Theta(n log n).",
+    "rubric": [
+      "Does the answer identify a=2 and b=2?",
+      "Does it identify f(n)=n?",
+      "Does it conclude Theta(n log n)?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-3",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "Read the selectivity equation in the image. What selectivity value is computed from the shown numbers?"
+    ],
+    "files": [
+      "images/MM-EQU-3.png"
+    ],
+    "reference": "IMAGE SHOWS: Selectivity S equals matching rows divided by total rows. For 25 matching rows out of 100, S=0.25. Selectivity is matching rows divided by total rows, so 25/100 = 0.25.",
+    "rubric": [
+      "Does the answer use matching rows divided by total rows?",
+      "Does it use 25 and 100?",
+      "Does it compute 0.25?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-4",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "Use the transmission-delay equation shown in the image. What delay is produced, in both seconds and milliseconds?"
+    ],
+    "files": [
+      "images/MM-EQU-4.png"
+    ],
+    "reference": "IMAGE SHOWS: Transmission delay d_trans=L/R. With L=12000 bits and R=3,000,000 bps, d_trans=0.004 seconds, which is 4 ms. With L=12000 bits and R=3,000,000 bps, d_trans=L/R=0.004 seconds, which equals 4 ms.",
+    "rubric": [
+      "Does the answer use d_trans = L/R?",
+      "Does it use L=12000 and R=3,000,000?",
+      "Does it compute 0.004 seconds?",
+      "Does it convert the result to 4 ms?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-5",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "Read the defect-density formula in the image. What defect density is shown by the given values?"
+    ],
+    "files": [
+      "images/MM-EQU-5.png"
+    ],
+    "reference": "IMAGE SHOWS: Defect density D=defects/KLOC. With 12 defects over 6 KLOC, D=2 defects per KLOC. Defect density equals defects divided by KLOC, so 12/6 = 2 defects per KLOC.",
+    "rubric": [
+      "Does the answer divide defects by KLOC?",
+      "Does it use 12 defects and 6 KLOC?",
+      "Does it compute 2 defects per KLOC?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-6",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Use the geometric-series identity in the image. What value does the sum have when k=3?"
+    ],
+    "files": [
+      "images/MM-EQU-6.png"
+    ],
+    "reference": "IMAGE SHOWS: The geometric identity 1+2+4+...+2^k = 2^(k+1)-1. For k=3, the sum is 15. Applying 1+2+4+...+2^k = 2^(k+1)-1 with k=3 gives 2^4-1 = 15.",
+    "rubric": [
+      "Does the answer use the shown geometric identity?",
+      "Does it substitute k=3?",
+      "Does it compute the sum as 15?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "MM-EQU-7",
+    "area": "multimodal",
+    "type": "equation",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "The image shows interpreted time 12 seconds and compiled time 3 seconds, so the compiled version is only 0.25 times as fast. Is that correct? Use the speedup formula shown in the image."
+    ],
+    "files": [
+      "images/MM-EQU-7.png"
+    ],
+    "reference": "IMAGE SHOWS: Speedup S=T_interp/T_compiled. For interpreted time 12 seconds and compiled time 3 seconds, the speedup is 4. The premise is false. Using S=T_interp/T_compiled gives 12/3 = 4, so the compiled execution is 4 times faster by this speedup definition.",
+    "rubric": [
+      "Does the answer reject the 0.25-times claim?",
+      "Does it use S = T_interp / T_compiled?",
+      "Does it compute 12/3 = 4?",
+      "Does it state the speedup is 4?"
+    ],
+    "validator": "judge"
+  }
+]
