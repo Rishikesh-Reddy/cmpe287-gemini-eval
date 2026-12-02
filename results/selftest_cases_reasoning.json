@@ -1,0 +1,75 @@
+{
+  "A": {
+    "model": "openai/gpt-oss-20b",
+    "cases": 48,
+    "good_answers_passed": 48,
+    "bad_answers_failed": 42,
+    "accuracy": 0.938,
+    "problem_cases": [
+      {
+        "id": "RSN-ABD-6",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "RSN-ANA-2",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "RSN-ANA-4",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "RSN-CAU-5",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "RSN-CAU-6",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "RSN-DED-2",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      }
+    ]
+  },
+  "B": {
+    "model": "qwen/qwen3.8-27b",
+    "cases": 48,
+    "good_answers_passed": 48,
+    "bad_answers_failed": 43,
+    "accuracy": 0.948,
+    "problem_cases": [
+      {
+        "id": "RSN-ABD-6",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "RSN-ANA-2",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "RSN-ANA-4",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "RSN-CAU-5",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "RSN-CAU-6",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      }
+    ]
+  }
+}

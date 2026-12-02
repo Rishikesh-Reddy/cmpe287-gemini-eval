@@ -21,26 +21,36 @@ from datetime import datetime, timezone
 
 from common import ROOT, load_cases, read_jsonl, resolve
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 SLEEP = float(os.environ.get("SLEEP", "0.5"))
 
 
 class GeminiChat:
-    """One fresh chat session (no history from any other case)."""
-
     def __init__(self):
         from google import genai
         from google.genai import types
+
         self.types = types
-        self.chat = genai.Client().chats.create(model=MODEL)
+        self.client = genai.Client()
+        self.chat = self.client.chats.create(model=MODEL)
 
     def send(self, text, image_paths=()):
         parts = []
+
         for p in image_paths:
             mime = "image/png" if str(p).lower().endswith(".png") else "image/jpeg"
-            parts.append(self.types.Part.from_bytes(data=(ROOT / p).read_bytes(), mime_type=mime))
+            parts.append(
+                self.types.Part.from_bytes(
+                    data=(ROOT / p).read_bytes(),
+                    mime_type=mime,
+                )
+            )
+
         parts.append(text)
         return self.chat.send_message(parts).text or ""
+
+    def close(self):
+        self.client.close()
 
 
 class DryChat:
@@ -51,21 +61,51 @@ class DryChat:
 def run_case(case, run_idx, dry):
     """Send all turns of a case in order in ONE fresh chat. Images go with the first turn."""
     last_error = None
+
     for attempt in range(5):
+        chat = None
+
         try:
             chat = DryChat() if dry else GeminiChat()
+
             replies = []
+
             for i, turn in enumerate(case["turns"]):
-                replies.append(chat.send(turn, case["files"] if i == 0 else ()))
+                replies.append(
+                    chat.send(
+                        turn,
+                        case["files"] if i == 0 else ()
+                    )
+                )
                 time.sleep(SLEEP)
-            return {"case_id": case["id"], "run": run_idx, "model": MODEL, "replies": replies,
-                    "final": replies[-1], "error": None,
-                    "time": datetime.now(timezone.utc).isoformat()}
-        except Exception as e:  # noqa: BLE001
+
+            return {
+                "case_id": case["id"],
+                "run": run_idx,
+                "model": MODEL,
+                "replies": replies,
+                "final": replies[-1],
+                "error": None,
+                "time": datetime.now(timezone.utc).isoformat(),
+            }
+
+        except Exception as e:
             last_error = f"{type(e).__name__}: {e}"
             time.sleep(min(60, 2 ** attempt * 3 + random.random()))
-    return {"case_id": case["id"], "run": run_idx, "model": MODEL, "replies": [], "final": "",
-            "error": last_error, "time": datetime.now(timezone.utc).isoformat()}
+
+        finally:
+            if chat is not None and not dry:
+                chat.close()
+
+    return {
+        "case_id": case["id"],
+        "run": run_idx,
+        "model": MODEL,
+        "replies": [],
+        "final": "",
+        "error": last_error,
+        "time": datetime.now(timezone.utc).isoformat(),
+    }
 
 
 def main():
@@ -87,7 +127,12 @@ def main():
         cases = cases[:a.limit]
     out = ROOT / "results" / f"raw_{path.stem}.jsonl"
     out.parent.mkdir(exist_ok=True)
-    done = {(r["case_id"], r["run"]) for r in read_jsonl(out) if not r.get("error")}
+    done = {
+        (r["case_id"], r["run"])
+        for r in read_jsonl(out)
+        if not r.get("error")
+        and not r.get("dry_run", False)
+    }
     tasks = [(c, r) for c in cases for r in range(1, a.runs + 1) if (c["id"], r) not in done]
     print(f"{len(cases)} cases x {a.runs} runs; {len(tasks)} to do, {len(done)} already done. Model: {MODEL}")
 
