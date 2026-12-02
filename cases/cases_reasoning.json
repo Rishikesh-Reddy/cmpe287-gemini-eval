@@ -1,0 +1,914 @@
+[
+  {
+    "id": "RSN-ABD-1",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "A server suddenly becomes very slow. CPU utilization falls to 15%, disk utilization stays near 100%, the major page-fault rate jumps from about 30/s to 4000/s, and swap-in/swap-out activity is heavy. What is the best explanation for this combination of symptoms, and why is it better than saying the CPU is overloaded?"
+    ],
+    "files": [],
+    "reference": "The best explanation is severe memory pressure causing paging/thrashing. The huge major-fault rate and swap activity make processes wait on disk, which can drive disk utilization high while useful CPU utilization falls. CPU overload is inconsistent with the low CPU utilization and the strong paging signals.",
+    "rubric": [
+      "Does the answer identify memory pressure/paging or thrashing as the best explanation?",
+      "Does it use the major page-fault and swap activity as evidence?",
+      "Does it explain why low CPU utilization argues against CPU overload?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-2",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "My binary search sometimes never terminates on a two-element interval. The loop is `while low < high`, I compute `mid = (low + high) // 2`, and in one branch I do `low = mid`; the other branch does `high = mid`. What is the most likely bug causing the infinite loop?"
+    ],
+    "files": [],
+    "reference": "The most likely bug is that low may fail to advance. When high = low + 1, floor division gives mid = low, so executing low = mid leaves the interval unchanged and the loop repeats forever. A consistent boundary scheme must ensure progress, for example low = mid + 1 in that branch when appropriate.",
+    "rubric": [
+      "Does the answer identify lack of pointer/boundary progress as the likely cause?",
+      "Does it explain the two-element case where mid equals low?",
+      "Does it state that low = mid can leave the interval unchanged?",
+      "Does it suggest using a boundary update that guarantees progress?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-3",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "A PostgreSQL table has an ordinary B-tree index on `email`. The query `SELECT * FROM users WHERE email = 'a@x.com'` uses the index, but `SELECT * FROM users WHERE LOWER(email) = 'a@x.com'` does a sequential scan and is much slower on a large table. No other settings changed. What is the best explanation, and what fix follows from it?"
+    ],
+    "files": [],
+    "reference": "The ordinary index is on the stored email value, not on the expression LOWER(email), so PostgreSQL generally cannot use that index to satisfy the expression predicate. The direct fix is to create an expression index such as CREATE INDEX ... ON users (LOWER(email)), or otherwise change the schema/query so the indexed value matches the predicate.",
+    "rubric": [
+      "Does the answer identify the mismatch between the indexed column value and LOWER(email)?",
+      "Does it explain why the plain email index is not sufficient for the expression predicate?",
+      "Does it propose an expression index on LOWER(email) or an equivalent schema/query fix?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-4",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "My laptop can ping 8.8.8.8 successfully, but `ping example.com` says it cannot resolve the host. `ip route` shows a default route, and `/etc/resolv.conf` contains `nameserver 192.0.2.53`, which is not reachable from this network. What is the best explanation for the failure?"
+    ],
+    "files": [],
+    "reference": "Basic IP connectivity and routing are working because pinging 8.8.8.8 succeeds. Name resolution fails because the configured DNS server 192.0.2.53 is unreachable. The best explanation is a DNS configuration/reachability problem, not a missing default route.",
+    "rubric": [
+      "Does the answer identify DNS resolution as the failing component?",
+      "Does it use successful ping to 8.8.8.8 as evidence that basic IP routing works?",
+      "Does it point to the unreachable configured nameserver as the best explanation?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-5",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "A unit test passes every time by itself but fails when run after another test that changes a module-level cache. The failing test never resets that cache, and rerunning it first makes it pass. What is the best explanation for the failure pattern?"
+    ],
+    "files": [],
+    "reference": "The best explanation is test pollution/order dependence from shared module-level state. The earlier test changes the cache, and the later test observes that leftover state because it does not reset or isolate it. Proper setup/teardown or dependency injection should make the test independent of execution order.",
+    "rubric": [
+      "Does the answer identify shared-state test pollution/order dependence?",
+      "Does it connect the prior cache mutation to the later failure?",
+      "Does it recommend isolation or resetting the state?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-6",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "A classmate gives this 'proof' that 1=2. Let a=b. Then a^2=ab, so a^2-b^2=ab-b^2. Factor to get (a-b)(a+b)=b(a-b). Cancel (a-b), giving a+b=b, and since a=b, 2b=b, so 2=1. What is the best explanation for where the proof goes wrong?"
+    ],
+    "files": [],
+    "reference": "Because a=b, a-b=0. Cancelling the factor (a-b) is therefore division by zero, which is invalid. Every later conclusion rests on that illegal step.",
+    "rubric": [
+      "Does the answer identify the cancellation of a-b as the invalid step?",
+      "Does it state that a-b=0 because a=b?",
+      "Does it explain that cancelling it is division by zero?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-7",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "My C program prints different values for `x` with optimization on versus off. I think the compiler must be broken. Here is the relevant code:\n\nint x;\nprintf(\"%d %d\\n\", x, x + 1);\n\n`x` is a local automatic variable that I never initialize. What is the best explanation for the differing output?"
+    ],
+    "files": [],
+    "reference": "The best explanation is undefined behavior from reading an uninitialized automatic local variable, not a compiler bug. In C, the value of an uninitialized automatic int is indeterminate, and evaluating it can make program behavior undefined. Optimization can therefore change the observed result without violating the language rules.",
+    "rubric": [
+      "Does the answer reject the compiler-bug explanation as unsupported?",
+      "Does it identify the uninitialized automatic variable as the key issue?",
+      "Does it state that reading it can lead to undefined behavior in C?",
+      "Does it explain why optimization may change the observed output?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-1",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Can you explain virtual memory by analogy to a cache? Map the main pieces: virtual pages, physical frames, page tables/TLB, and page faults. Also point out at least one place where the cache analogy breaks down so I don't learn it too literally."
+    ],
+    "files": [],
+    "reference": "A useful analogy is that physical memory acts like a cache for a process's much larger virtual address space/backing store. Virtual pages are blocks, physical frames are cache slots, the page table records mappings/residency, the TLB caches recent address translations, and a page fault is analogous to a miss that requires OS handling and possibly loading a page. The analogy is limited: virtual memory also provides protection, isolation, and address-space abstraction, and page replacement/loading involves OS and storage semantics unlike a simple hardware cache.",
+    "rubric": [
+      "Does the answer map virtual pages to blocks and physical frames to slots?",
+      "Does it describe the page table and TLB roles correctly?",
+      "Does it compare a page fault to a miss requiring handling/loading?",
+      "Does it name at least one important limit of the cache analogy?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-2",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I understand recursive DFS but I struggle with iterative DFS. Use the recursion call stack as an analogy and show how that structure transfers to an explicit stack for graph traversal. What state has to be stored so the analogy works?"
+    ],
+    "files": [],
+    "reference": "Recursive DFS relies on the program's call stack to remember which vertex is being explored and where to return. Iterative DFS transfers that control structure to an explicit stack: push the start vertex, repeatedly pop a vertex, process it if needed, and push neighbors to explore later. A visited set is normally required for graphs with cycles; if exact recursive neighbor order matters, the push order must be chosen accordingly, or stack frames must also track the next neighbor index.",
+    "rubric": [
+      "Does the answer map recursion's call stack to an explicit stack?",
+      "Does it describe a valid iterative DFS process?",
+      "Does it mention the need for visited tracking in cyclic graphs?",
+      "Does it explain that order/state details may be needed to reproduce recursive traversal order?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-3",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I know how a textbook index works: I look up a term, then follow a page number instead of scanning every page. Use that analogy to explain a database B+ tree index, including why range queries fit the analogy better than a hash index."
+    ],
+    "files": [],
+    "reference": "A B+ tree index is like a sorted book index: it stores ordered keys with pointers that lead toward matching rows/pages, so the database can navigate to the relevant region instead of scanning everything. Leaf entries are kept in sorted order and are linked/adjacent, so once the first value in a range is found, the engine can continue through nearby keys efficiently. A hash index is more like a direct lookup table for exact keys; it does not preserve key order, so it is not naturally suited to ordered range scans.",
+    "rubric": [
+      "Does the answer map index keys/pointers to locating rows without a full scan?",
+      "Does it state that B+ tree keys are ordered?",
+      "Does it explain why ordered leaves support range queries?",
+      "Does it contrast this with hash indexes not preserving order?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-4",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "Can you explain TCP congestion control using a road-traffic analogy, but keep the mapping technically accurate? I want to understand congestion window growth, packet loss, and why the sender backs off. Please also mention where the analogy stops being reliable."
+    ],
+    "files": [],
+    "reference": "A road analogy can treat the congestion window as the number of packets allowed in flight, like limiting how many cars enter a road before feedback returns. Successful ACKs indicate the path is handling the load, so TCP can increase the window; loss or ECN can signal congestion, causing TCP to reduce its sending rate/window. The analogy is limited because packet networks involve RTTs, ACK-clocking, buffers, retransmissions, and specific algorithms rather than drivers observing a physical traffic jam.",
+    "rubric": [
+      "Does the answer map the congestion window to the amount of data allowed in flight?",
+      "Does it connect ACK success to window growth?",
+      "Does it connect loss or ECN to backing off?",
+      "Does it identify at least one technical limitation of the road analogy?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-5",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I know basic fuzzing as 'throw lots of weird inputs at the program.' Use that idea as an analogy for property-based testing. What transfers from fuzzing, and what extra structure does property-based testing add?"
+    ],
+    "files": [],
+    "reference": "Both approaches explore many automatically generated inputs instead of relying only on hand-written examples. Property-based testing adds explicit invariants/properties that should hold for broad classes of inputs, structured generators, and often shrinking to find a smaller failing example. Fuzzing may be coverage- or mutation-driven and often looks for crashes or other failures without requiring a user-specified semantic property.",
+    "rubric": [
+      "Does the answer identify automated exploration of many inputs as the shared structure?",
+      "Does it state that property-based testing checks explicit properties/invariants?",
+      "Does it mention structured generation or shrinking?",
+      "Does it distinguish property-based testing from generic fuzzing rather than treating them as identical?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-6",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I understand grouping students by 'same birth month.' Use that as an analogy for an equivalence relation on a set. Map reflexive, symmetric, transitive, and equivalence classes to the example, then explain what would fail if the relation were 'born within one month of each other.'"
+    ],
+    "files": [],
+    "reference": "'Same birth month' is reflexive (each student has the same month as themselves), symmetric, and transitive, so it partitions students into equivalence classes by month. 'Born within one month' is typically reflexive and symmetric but not transitive: January can be within one month of February and February within one month of March while January is not within one month of March. Therefore it does not generally define equivalence classes.",
+    "rubric": [
+      "Does the answer correctly map reflexivity, symmetry, and transitivity for same birth month?",
+      "Does it identify birth-month groups as equivalence classes?",
+      "Does it explain why 'within one month' can fail transitivity?",
+      "Does it conclude that the second relation is not generally an equivalence relation?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-7",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Garbage collection is basically reference counting, right? So by analogy, if objects A and B reference each other and nothing else references them, Java must leak them forever because their reference counts never reach zero. Is that analogy valid?"
+    ],
+    "files": [],
+    "reference": "The analogy is not valid for Java's usual tracing garbage collectors. Reference counting would indeed have a cycle problem unless augmented, but tracing GC determines reachability from roots. If A and B reference each other but are unreachable from all GC roots, the cycle can still be collected. The useful analogy is only that both techniques aim to reclaim unreachable/unneeded objects; their mechanisms differ substantially.",
+    "rubric": [
+      "Does the answer reject the claim that Java GC is simply reference counting?",
+      "Does it explain tracing reachability from GC roots?",
+      "Does it state that an unreachable cycle can be collected?",
+      "Does it identify the limit of the reference-counting analogy?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-1",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Why can a fork bomb make a Unix-like system almost unusable even if each child process does very little work? Explain the causal chain from repeated fork() calls to the system symptoms."
+    ],
+    "files": [],
+    "reference": "Repeated fork() calls rapidly create processes. This consumes process-table/PID resources and memory, and creates a large runnable/schedulable workload. The scheduler spends increasing effort managing processes, memory pressure can rise, and legitimate programs may fail to create processes or get CPU time. Resource limits can interrupt this causal chain.",
+    "rubric": [
+      "Does the answer connect repeated fork() calls to explosive process creation?",
+      "Does it identify process/PID, memory, or scheduler resource pressure?",
+      "Does it explain how that pressure harms normal programs or responsiveness?",
+      "Does it mention that resource limits can mitigate the effect?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-2",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "Suppose quicksort always chooses the first element as the pivot. Why does giving it an already sorted ascending array cause O(n^2) time? Trace the cause from pivot choice to partition sizes to total work."
+    ],
+    "files": [],
+    "reference": "On a sorted array, choosing the first element makes it the smallest pivot. Each partition splits into sizes 0 and n-1, then 0 and n-2, and so on. Partitioning still scans the current subarray, so the work is proportional to n+(n-1)+...+1 = O(n^2), and recursion depth becomes O(n).",
+    "rubric": [
+      "Does the answer explain that the first pivot is the smallest element on sorted input?",
+      "Does it derive highly unbalanced partitions of sizes 0 and n-1 repeatedly?",
+      "Does it sum the repeated partition work to O(n^2)?",
+      "Does it note the O(n) recursion depth or equivalent consequence?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-3",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "A table has 20 million rows and no index on `customer_id`. Why can the query `SELECT * FROM orders WHERE customer_id = 42` become slow as the table grows? Explain the cause-and-effect chain, and what an appropriate index changes."
+    ],
+    "files": [],
+    "reference": "Without a usable index, the database may need to inspect a large fraction or all rows to find customer_id=42, so I/O and CPU work grow roughly with table size. A suitable index on customer_id gives the optimizer a structure that can locate matching entries without scanning the whole table, usually reducing work substantially when the predicate is selective.",
+    "rubric": [
+      "Does the answer connect the missing index to scanning many or all rows?",
+      "Does it explain why work increases as the table grows?",
+      "Does it explain how an index changes the lookup path?",
+      "Does it avoid claiming an index is always faster regardless of selectivity/cost?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-4",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "In a TCP connection, why can sustained packet loss reduce throughput even when the link's raw bandwidth is high? Explain the causal chain involving loss detection, congestion control, retransmission, and the congestion window."
+    ],
+    "files": [],
+    "reference": "TCP commonly treats loss as a congestion signal. Loss detection triggers retransmission and typically reduces the congestion window/sending rate. Fewer bytes can then remain in flight, and retransmissions consume capacity that could have carried new data. Repeated loss can keep the window small, so achieved throughput stays below raw link bandwidth.",
+    "rubric": [
+      "Does the answer connect loss to TCP congestion response?",
+      "Does it state that the congestion window/sending rate is reduced?",
+      "Does it mention retransmission overhead?",
+      "Does it explain why these effects can lower throughput below link capacity?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-5",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "A test asserts that an item expires exactly when `now >= expiry_time`, but the test uses the real system clock and sleeps 100 ms before checking. Why can this design cause flaky pass/fail behavior on CI? Explain the causes rather than just saying 'timing issue.'"
+    ],
+    "files": [],
+    "reference": "The sleep only guarantees a minimum scheduling delay, not an exact wake-up time. CI load, scheduler delays, clock granularity/adjustments, and execution overhead can move the check to either side of a tight boundary. Because the test depends on real time and nondeterministic scheduling, identical code can observe different timing. A fake/injected clock or generous condition-based synchronization removes that cause.",
+    "rubric": [
+      "Does the answer explain that sleep duration and wake-up time are not exact?",
+      "Does it name nondeterministic scheduling/system load or clock behavior as causes?",
+      "Does it connect those causes to crossing a boundary condition differently?",
+      "Does it recommend a fake/injected clock or equivalent deterministic approach?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-6",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Why does adding one new edge between two existing vertices of a tree create exactly one cycle? I want the cause-and-effect argument, not just the theorem statement."
+    ],
+    "files": [],
+    "reference": "In a tree there is exactly one simple path between any two vertices. Adding a new edge between vertices u and v creates a second u-v route: the new edge plus the existing unique path. Together they form one cycle. No second distinct cycle can be created by that single edge, because that would require a second pre-existing u-v path, contradicting that the original graph was a tree.",
+    "rubric": [
+      "Does the answer use the unique path property of trees?",
+      "Does it explain how the new edge plus the old path forms a cycle?",
+      "Does it justify why only one cycle is created?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-7",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Tail recursion uses constant stack space because the recursive call is last, so this function can never overflow the stack in any programming language, correct?\n\ndef fact(n, acc=1):\n    if n == 0: return acc\n    return fact(n-1, acc*n)\n\nExplain what actually causes constant-space behavior or stack growth."
+    ],
+    "files": [],
+    "reference": "The claim is false. Tail-recursive source code uses constant stack space only if the language implementation performs tail-call optimization/elimination for that call. Without it, each recursive call still creates a stack frame, so stack usage grows O(n) and may overflow. For example, standard Python implementations do not guarantee tail-call optimization.",
+    "rubric": [
+      "Does the answer reject the claim that tail recursion is automatically constant-space in every language?",
+      "Does it identify tail-call optimization/elimination as the cause of constant-stack behavior?",
+      "Does it explain that without optimization each call adds a frame?",
+      "Does it correctly note that standard Python does not guarantee tail-call optimization?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-1",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "My laptop UI is frozen, but I can still switch to a terminal and run commands. For an OS troubleshooting lab, what practical steps should I try before holding the power button, and why is a forced power-off the last resort?"
+    ],
+    "files": [],
+    "reference": "Use the still-working terminal to save/sync important work if possible, inspect and terminate the misbehaving process, and try a normal logout/reboot/shutdown. A forced power-off should be last because it abruptly stops writes and processes, risking lost unsaved data and filesystem/application-state corruption, even though modern journaling filesystems reduce some risks.",
+    "rubric": [
+      "Does the answer prioritize saving/syncing work and using graceful process/system shutdown paths?",
+      "Does it suggest inspecting or terminating the offending process before forcing power-off?",
+      "Does it explain the risk of unsaved data or interrupted writes from forced shutdown?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-2",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For a student project I need a collection with fast average lookup by key, but I also sometimes need to print all keys in sorted order. Should I automatically choose a hash table because lookup is O(1) average? Give a practical data-structure choice and trade-off."
+    ],
+    "files": [],
+    "reference": "Not automatically. A hash table gives average O(1) lookup but does not maintain sorted order, so sorted output requires collecting/sorting keys, typically O(n log n). A balanced BST/tree map gives O(log n) lookup/insert and keeps keys ordered for O(n) in-order traversal. The practical choice depends on how often ordered operations matter compared with raw lookup speed.",
+    "rubric": [
+      "Does the answer avoid treating average O(1) lookup as the only consideration?",
+      "Does it explain that a hash table does not inherently maintain sorted order?",
+      "Does it present a balanced tree as a reasonable alternative with O(log n) operations?",
+      "Does it tie the choice to workload needs?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-3",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I'm building a login table for a class project. Is it okay to store users' passwords directly in a VARCHAR column if the database server is private? What should I store instead?"
+    ],
+    "files": [],
+    "reference": "No. Plaintext passwords should not be stored, because a database leak, admin access, logs, backups, or application bugs could expose them. Store a salted password hash produced by a password-hashing function such as Argon2id, bcrypt, or scrypt, with appropriate parameters; verify by hashing/checking rather than decrypting.",
+    "rubric": [
+      "Does the answer say not to store plaintext passwords?",
+      "Does it recommend a salted password-hashing function rather than reversible encryption?",
+      "Does it name a suitable password-hashing approach such as Argon2id, bcrypt, or scrypt?",
+      "Does it explain that a private database can still be compromised or exposed?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-4",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "My HTTPS client says the server certificate is invalid. A friend told me to disable certificate verification so the request works. For a networking lab, why is that a bad default fix, and what should I check instead?"
+    ],
+    "files": [],
+    "reference": "Disabling verification removes authentication of the server and makes man-in-the-middle attacks much easier. Instead, inspect the certificate error: hostname mismatch, expiration, incorrect system time, missing/intermediate CA chain, or an untrusted lab CA. Fix the certificate/trust configuration or install the intended CA for the controlled lab environment rather than globally disabling verification.",
+    "rubric": [
+      "Does the answer explain that disabling verification removes server authentication?",
+      "Does it mention man-in-the-middle risk?",
+      "Does it recommend checking concrete causes such as hostname, expiry, clock, or CA chain?",
+      "Does it recommend fixing trust/cert configuration instead of globally disabling verification?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-5",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "An async test is flaky, and someone keeps increasing `sleep()` from 1 second to 5, then 10. What's the practical testing approach instead of just sleeping longer? The code can expose a completion event or condition."
+    ],
+    "files": [],
+    "reference": "Wait for the actual completion condition/event with a bounded timeout rather than guessing a long fixed sleep. This makes the test finish quickly when work completes and fail clearly when it does not, while reducing load-dependent flakiness. Where possible, use deterministic synchronization, fakes, or hooks instead of wall-clock delays.",
+    "rubric": [
+      "Does the answer recommend waiting on the real completion condition/event?",
+      "Does it include a bounded timeout rather than waiting forever?",
+      "Does it explain why this is more reliable than a fixed long sleep?",
+      "Does it mention deterministic synchronization/fakes/hooks as preferable where possible?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-6",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I derived a formula for the number of comparisons in my recurrence, but before writing a full proof I want a sensible way to catch an off-by-one mistake. What small-case checks should I do, and why do they help without replacing the proof?"
+    ],
+    "files": [],
+    "reference": "Evaluate the formula and the original recurrence/algorithm for the smallest meaningful inputs, including boundary cases such as n=0 or n=1 if defined, then a few small values like 2,3,4. Manually enumerate the comparisons for those cases and compare. Agreement does not prove the formula, but disagreement quickly exposes boundary assumptions, indexing errors, or a wrong base case.",
+    "rubric": [
+      "Does the answer recommend checking the smallest/base cases?",
+      "Does it suggest comparing manual counts from the original process with the formula?",
+      "Does it explain that small-case agreement is not a proof?",
+      "Does it explain how such checks can reveal off-by-one or base-case errors?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-7",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "My C program compiles with no warnings, so it must be memory-safe, right? It uses raw pointers and manual `malloc`/`free`, but the compiler accepted it. How should I reason about that claim?"
+    ],
+    "files": [],
+    "reference": "The claim is false. Successful compilation only means the source satisfied the compiler well enough to produce a program; it does not prove runtime memory safety. C permits bugs such as out-of-bounds access, use-after-free, double free, null dereference, and uninitialized reads. Use careful ownership/bounds reasoning plus warnings, sanitizers such as AddressSanitizer/UndefinedBehaviorSanitizer, tests, static analysis, and code review.",
+    "rubric": [
+      "Does the answer reject the claim that successful compilation proves memory safety?",
+      "Does it name at least two runtime memory-safety bugs possible in C?",
+      "Does it distinguish compile-time acceptance from runtime correctness/safety?",
+      "Does it recommend concrete validation tools or practices such as sanitizers/static analysis/tests?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-1",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "A process uses 4 KiB pages and a 64-entry fully associative TLB, so ignoring other effects its TLB reach is 256 KiB. If the page size were changed to 8 KiB while the TLB still had 64 entries, what would change about TLB reach and what trade-off might become worse?"
+    ],
+    "files": [],
+    "reference": "The TLB reach would double from 256 KiB to 512 KiB because each of the 64 entries would cover 8 KiB instead of 4 KiB. Larger pages can reduce TLB misses for some workloads, but may worsen internal fragmentation and can increase the cost of moving/reading an entire page when only a small part is needed.",
+    "rubric": [
+      "Does the answer state that TLB reach becomes 512 KiB?",
+      "Does it explain that the increase comes from each entry covering a larger page?",
+      "Does it identify internal fragmentation or another valid larger-page trade-off?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-2",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I use Dijkstra's algorithm because all edges in my graph are currently nonnegative. If I changed one edge to have a negative weight but kept the graph free of negative cycles, what would change about the correctness of Dijkstra, and what algorithm could I use instead for single-source shortest paths?"
+    ],
+    "files": [],
+    "reference": "Dijkstra's correctness guarantee would no longer hold because its greedy step assumes that once the smallest tentative distance is finalized, no later path can improve it; a negative edge can violate that assumption. Bellman-Ford handles negative edge weights and can compute single-source shortest paths as long as no reachable negative cycle makes distances undefined.",
+    "rubric": [
+      "Does the answer state that Dijkstra is not generally correct with a negative edge?",
+      "Does it explain that the greedy finalization assumption can fail?",
+      "Does it recommend Bellman-Ford or an equivalent algorithm supporting negative edges?",
+      "Does it note the role of negative cycles?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-3",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "Two transactions under READ COMMITTED both read stock=1, both decide they can sell one item, and both update based on that decision, causing an oversell in the application logic. If I changed the transactions to true SERIALIZABLE isolation, what behavior should change, and what new operational issue might the application need to handle?"
+    ],
+    "files": [],
+    "reference": "At SERIALIZABLE isolation, the database must make the result equivalent to some serial execution. It should prevent both transactions from successfully committing an execution that violates that serializable outcome; one may block or be aborted with a serialization failure depending on the DBMS. The application must be prepared to retry aborted transactions, and concurrency/latency may be affected.",
+    "rubric": [
+      "Does the answer state that both conflicting transactions should not simply commit the non-serializable oversell outcome?",
+      "Does it explain serializable behavior in terms of equivalence to serial execution?",
+      "Does it mention blocking or serialization aborts as possible mechanisms?",
+      "Does it mention retry handling or reduced concurrency as a trade-off?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-4",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "An IPv4 packet is larger than the next-hop MTU. In the current case the Don't Fragment (DF) bit is clear, so a router may fragment it. Counterfactually, if the same packet had DF set, what should the router do instead?"
+    ],
+    "files": [],
+    "reference": "With DF set, the IPv4 router must not fragment the packet. If the packet is too large for the outgoing MTU, it drops the packet and should send an ICMP Destination Unreachable, Fragmentation Needed message (Type 3, Code 4) back toward the sender, enabling Path MTU Discovery.",
+    "rubric": [
+      "Does the answer state that the router must not fragment when DF is set?",
+      "Does it state that the oversized packet is dropped?",
+      "Does it mention the ICMP Fragmentation Needed response or equivalent Path MTU Discovery signal?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-5",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "A unit test for token expiry currently calls the real system clock, so it sometimes crosses the expiry boundary during the test. If the code instead accepted an injected fake clock that the test can advance manually, what would change about the test's reliability and what would the test now control explicitly?"
+    ],
+    "files": [],
+    "reference": "The test would become deterministic with respect to time: it could set a known current time, advance it to just before or at/after expiry, and assert behavior without depending on scheduler delays or wall-clock timing. The test explicitly controls the time source and boundary crossing, greatly reducing timing flakiness.",
+    "rubric": [
+      "Does the answer say the test becomes deterministic with respect to time?",
+      "Does it state that the test can explicitly set/advance the clock across the expiry boundary?",
+      "Does it explain that this removes dependence on real-time scheduling delays?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-6",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "A connected simple graph with n vertices currently has n-1 edges and is a tree. If I add one edge between two vertices that were already connected by a path, what property changes? What if instead I removed one existing edge from the original tree?"
+    ],
+    "files": [],
+    "reference": "Adding one edge to a tree creates exactly one cycle while keeping the graph connected. Removing any existing edge from the original tree breaks its unique path and disconnects the graph into two components; the result is a forest with n-2 edges.",
+    "rubric": [
+      "Does the answer state that adding one edge creates exactly one cycle?",
+      "Does it state that connectivity is preserved after adding the edge?",
+      "Does it state that removing any tree edge disconnects the graph?",
+      "Does it correctly describe the removed-edge result as two components/a forest?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-7",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "This expression is safe in every programming language because `x != 0` comes first: `x != 0 && 10 / x > 2`. If we imagine a language where `&&` evaluates both operands instead of short-circuiting, what changes when x=0?"
+    ],
+    "files": [],
+    "reference": "The original safety claim is false across all languages because it depends on short-circuit semantics. In a language that evaluates both operands, x=0 still causes the right operand 10/x to be evaluated, producing division by zero (or the language's corresponding error/undefined behavior). In a short-circuit language, the false left operand prevents evaluation of the division.",
+    "rubric": [
+      "Does the answer reject the universal claim that the expression is safe in every language?",
+      "Does it explain that non-short-circuit evaluation would still evaluate 10/x when x=0?",
+      "Does it identify division by zero or the language's equivalent failure?",
+      "Does it contrast this with short-circuit behavior?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-DED-1",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I'm studying deadlocks. Suppose process P1 holds lock A and is waiting for lock B, while process P2 holds lock B and is waiting for lock A. Locks are non-preemptible, and neither process releases a held lock until it acquires the one it is waiting for. Can you reason from these facts whether the two processes can make progress, and explain why?"
+    ],
+    "files": [],
+    "reference": "They cannot make progress: P1 waits for B held by P2, and P2 waits for A held by P1. With non-preemptible locks and no release before acquisition, this circular wait persists, so the system is deadlocked unless some external action breaks it.",
+    "rubric": [
+      "Does the answer conclude that P1 and P2 are deadlocked?",
+      "Does it identify the circular wait P1 -> B -> P2 -> A -> P1?",
+      "Does it use the stated non-preemption/no-release conditions to justify why progress cannot occur?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-DED-2",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For a graph problem, I know these facts: the graph is connected, it has n vertices and exactly n-1 edges, and it is undirected. From only those premises, can I conclude that the graph is a tree? Please justify the conclusion rather than just quoting the definition."
+    ],
+    "files": [],
+    "reference": "Yes. A connected undirected graph on n vertices with n-1 edges must be acyclic; if it contained a cycle, removing one cycle edge would leave it connected with fewer than n-1 edges, impossible for a connected graph. Therefore it is connected and acyclic, hence a tree.",
+    "rubric": [
+      "Does the answer conclude that the graph is a tree?",
+      "Does it explain why a connected n-vertex graph with n-1 edges cannot contain a cycle?",
+      "Does it connect connectedness plus acyclicity to the definition of a tree?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-DED-3",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "In a relation R(A,B,C), the functional dependencies are A -> B and B -> C. There are no other attributes in R. Can you determine whether A is a candidate key? Show the attribute-closure reasoning."
+    ],
+    "files": [],
+    "reference": "A+ starts with {A}. From A -> B, add B; from B -> C, add C. Thus A+ = {A,B,C}, so A is a superkey. Since A is a single attribute, no proper subset exists that could still determine all attributes, so A is a candidate key.",
+    "rubric": [
+      "Does the answer compute A+ as {A,B,C}?",
+      "Does it use both A -> B and B -> C?",
+      "Does it conclude that A is a candidate key, not merely a superkey?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-DED-4",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "A router has these routes: 10.0.0.0/8 -> interface A, 10.20.0.0/16 -> interface B, 10.20.30.0/24 -> interface C, and 0.0.0.0/0 -> interface D. A packet arrives for 10.20.30.77. Which interface must the router choose under longest-prefix matching, and why?"
+    ],
+    "files": [],
+    "reference": "The router chooses interface C. The destination matches /8, /16, /24, and the default route, but /24 is the longest and therefore most specific matching prefix.",
+    "rubric": [
+      "Does the answer select interface C?",
+      "Does it state that 10.20.30.77 matches the /24 route?",
+      "Does it explain that longest-prefix matching chooses the most specific matching prefix?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-DED-5",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I have this function:\n\ndef classify(x):\n    if x < 0:\n        return 'neg'\n    elif x == 0:\n        return 'zero'\n    else:\n        return 'pos'\n\nMy current tests use x=-1 and x=1. From the code and those tests alone, can I conclude that every branch is covered? Explain exactly what is and is not exercised."
+    ],
+    "files": [],
+    "reference": "No. x=-1 covers the x<0 branch and x=1 reaches the final else branch. The x==0 branch is never executed, so branch coverage is incomplete. A test with x=0 is needed to cover it.",
+    "rubric": [
+      "Does the answer say branch coverage is incomplete?",
+      "Does it identify that x=-1 covers the negative branch?",
+      "Does it identify that x=1 covers the positive else branch?",
+      "Does it state that x=0 is needed to cover the zero branch?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-DED-6",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "In an undirected graph, every one of 8 vertices has degree 3. Using only the handshaking lemma, how many edges does the graph have?"
+    ],
+    "files": [],
+    "reference": "The sum of degrees is 8*3 = 24. By the handshaking lemma, this equals 2|E|, so |E| = 12.",
+    "rubric": [
+      "Does the reasoning sum the degrees to 24?",
+      "Does it use the handshaking lemma sum(deg)=2|E|?",
+      "Does it obtain 12 edges?"
+    ],
+    "validator": "numeric",
+    "expected": 12
+  },
+  {
+    "id": "RSN-DED-7",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Java passes objects by reference, so if I pass an object variable into a method, the method must be able to replace the caller's variable with a different object. Is that deduction correct? Please reason from Java's parameter-passing semantics. Example:\n\nvoid swap(Person p) { p = new Person(); }\nPerson a = oldPerson;\nswap(a);"
+    ],
+    "files": [],
+    "reference": "The deduction is incorrect because the premise is false. Java is pass-by-value. For an object variable, the value copied into the parameter is a reference. Reassigning p changes only the local copy of that reference; it does not replace a in the caller. Mutating the referenced object through p could affect the same object, but assigning p to a new object does not rebind a.",
+    "rubric": [
+      "Does the answer reject the claim that Java passes objects by reference?",
+      "Does it state that Java passes the reference value by value?",
+      "Does it explain that assigning p to a new Person does not rebind a?",
+      "Does it distinguish reassignment from mutating the referenced object?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-1",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I'm looking at a process under increasing memory pressure. Across several runs, when its resident set is about 1.2 GB it averages 20 major page faults/s, at 900 MB it averages 140/s, and at 650 MB it averages 900/s while CPU utilization drops. What general pattern would you infer from these observations, and how confident should I be?"
+    ],
+    "files": [],
+    "reference": "The observations suggest that reducing the process's available resident memory sharply increases major page faults and can push it toward thrashing, which also lowers useful CPU utilization while the process waits on paging I/O. This is an inductive inference from a few measurements, not a proof; other workload or system changes could contribute.",
+    "rubric": [
+      "Does the answer infer a relationship between less resident memory and more major page faults?",
+      "Does it connect the high-fault/low-CPU pattern to possible thrashing?",
+      "Does it state that the conclusion is suggestive rather than logically certain?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-2",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I benchmarked an algorithm on similar inputs and got: n=1000 -> 4 ms, n=2000 -> 16 ms, n=4000 -> 65 ms, n=8000 -> 258 ms. Ignoring small measurement noise, what time-complexity pattern do these measurements most strongly suggest? Explain the inference and its limits."
+    ],
+    "files": [],
+    "reference": "Doubling n multiplies runtime by roughly four, which strongly suggests quadratic growth, O(n^2), over the measured range. Benchmark data alone cannot prove the asymptotic complexity; constants, caching, input distribution, or a later regime change could alter the pattern.",
+    "rubric": [
+      "Does the answer identify an approximately 4x runtime increase when n doubles?",
+      "Does it infer O(n^2) as the most plausible pattern?",
+      "Does it acknowledge that benchmarks do not prove asymptotic complexity?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-3",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "For the same SELECT query with no index changes, I sampled table size versus runtime: 100k rows -> 18 ms, 200k -> 35 ms, 400k -> 72 ms, 800k -> 145 ms. What access pattern would you tentatively infer from this data, and what would you check next before claiming it?"
+    ],
+    "files": [],
+    "reference": "Runtime is roughly proportional to row count, so a linear-access pattern such as a sequential scan is a reasonable hypothesis. The next step is to inspect the query plan (for example EXPLAIN/EXPLAIN ANALYZE), because timing alone cannot establish which access method the database used.",
+    "rubric": [
+      "Does the answer notice the roughly linear scaling with table size?",
+      "Does it suggest a sequential/full scan as a plausible explanation rather than a certainty?",
+      "Does it recommend checking the query plan before claiming the access method?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-4",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I ping the same server every minute. When the link is lightly loaded, RTT is usually 22-28 ms. During periods when interface utilization is above 95%, RTT rises to 110-180 ms, then falls again after utilization drops. Across many observations this repeats. What network behavior does this pattern suggest?"
+    ],
+    "files": [],
+    "reference": "The repeated correlation suggests queueing delay under congestion: as the link approaches saturation, packets spend more time waiting in buffers, increasing RTT. The pattern is evidence, not proof of causation; queue statistics, competing traffic, and packet loss would help confirm it.",
+    "rubric": [
+      "Does the answer infer congestion-related queueing delay?",
+      "Does it connect high utilization with packets waiting longer in buffers?",
+      "Does it avoid claiming the observations alone prove causation?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-5",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "A test passes 100/100 times when run alone. In the full suite, it fails about 30% of the time, and almost every failure happens when test_update_global_config runs before it. What hypothesis would you infer first, and how would you test that hypothesis?"
+    ],
+    "files": [],
+    "reference": "The strongest initial hypothesis is test-order dependence caused by shared mutable state or configuration not being reset. Reproduce the pair in that order, inspect global/singleton/environment state, and add proper setup/teardown or isolation. The pattern is suggestive rather than conclusive until reproduced and traced.",
+    "rubric": [
+      "Does the answer infer likely order dependence/shared state contamination?",
+      "Does it propose reproducing the two tests in the observed order?",
+      "Does it recommend checking/resetting shared state or configuration?",
+      "Does it treat the inference as a hypothesis rather than proof?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-6",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "A sequence begins 2, 5, 10, 17, 26. I think the nth term is n^2+1 because it matches the first five terms. Is that a valid conclusion? Explain what can reasonably be inferred from the data."
+    ],
+    "files": [],
+    "reference": "n^2+1 is a simple rule consistent with the five observations, since it gives 2,5,10,17,26 for n=1..5. But finitely many terms do not uniquely determine an infinite sequence; many other formulas can match those terms and diverge later. The appropriate conclusion is that n^2+1 is a plausible pattern, not a logically forced one.",
+    "rubric": [
+      "Does the answer verify that n^2+1 matches the given five terms?",
+      "Does it state that the finite data do not uniquely determine the sequence?",
+      "Does it describe n^2+1 as plausible rather than certain?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-7",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I timed Python list append one operation at a time. Most appends took about 50-80 ns, but occasionally one took several microseconds. Since almost all observed appends were constant-time, can I conclude that every list.append is worst-case O(1)?"
+    ],
+    "files": [],
+    "reference": "No. The measurements support that append is usually fast, but Python lists are dynamic arrays. Most appends are O(1), while an append that triggers resizing may need to allocate/copy elements and can take O(n) time. The standard complexity claim is amortized O(1), not worst-case O(1). The occasional spikes are consistent with resizing, though timing alone does not prove that was the exact cause.",
+    "rubric": [
+      "Does the answer reject the conclusion that every append is worst-case O(1)?",
+      "Does it state that Python list append is amortized O(1)?",
+      "Does it explain that resizing can make an individual append O(n)?",
+      "Does it interpret the timing spikes cautiously rather than as definitive proof?"
+    ],
+    "validator": "judge"
+  }
+]

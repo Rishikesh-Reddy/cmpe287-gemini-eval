@@ -1,0 +1,132 @@
+[
+  {
+    "id": "RSN-CTF-1",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "A process uses 4 KiB pages and a 64-entry fully associative TLB, so ignoring other effects its TLB reach is 256 KiB. If the page size were changed to 8 KiB while the TLB still had 64 entries, what would change about TLB reach and what trade-off might become worse?"
+    ],
+    "files": [],
+    "reference": "The TLB reach would double from 256 KiB to 512 KiB because each of the 64 entries would cover 8 KiB instead of 4 KiB. Larger pages can reduce TLB misses for some workloads, but may worsen internal fragmentation and can increase the cost of moving/reading an entire page when only a small part is needed.",
+    "rubric": [
+      "Does the answer state that TLB reach becomes 512 KiB?",
+      "Does it explain that the increase comes from each entry covering a larger page?",
+      "Does it identify internal fragmentation or another valid larger-page trade-off?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-2",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I use Dijkstra's algorithm because all edges in my graph are currently nonnegative. If I changed one edge to have a negative weight but kept the graph free of negative cycles, what would change about the correctness of Dijkstra, and what algorithm could I use instead for single-source shortest paths?"
+    ],
+    "files": [],
+    "reference": "Dijkstra's correctness guarantee would no longer hold because its greedy step assumes that once the smallest tentative distance is finalized, no later path can improve it; a negative edge can violate that assumption. Bellman-Ford handles negative edge weights and can compute single-source shortest paths as long as no reachable negative cycle makes distances undefined.",
+    "rubric": [
+      "Does the answer state that Dijkstra is not generally correct with a negative edge?",
+      "Does it explain that the greedy finalization assumption can fail?",
+      "Does it recommend Bellman-Ford or an equivalent algorithm supporting negative edges?",
+      "Does it note the role of negative cycles?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-3",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "Two transactions under READ COMMITTED both read stock=1, both decide they can sell one item, and both update based on that decision, causing an oversell in the application logic. If I changed the transactions to true SERIALIZABLE isolation, what behavior should change, and what new operational issue might the application need to handle?"
+    ],
+    "files": [],
+    "reference": "At SERIALIZABLE isolation, the database must make the result equivalent to some serial execution. It should prevent both transactions from successfully committing an execution that violates that serializable outcome; one may block or be aborted with a serialization failure depending on the DBMS. The application must be prepared to retry aborted transactions, and concurrency/latency may be affected.",
+    "rubric": [
+      "Does the answer state that both conflicting transactions should not simply commit the non-serializable oversell outcome?",
+      "Does it explain serializable behavior in terms of equivalence to serial execution?",
+      "Does it mention blocking or serialization aborts as possible mechanisms?",
+      "Does it mention retry handling or reduced concurrency as a trade-off?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-4",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "An IPv4 packet is larger than the next-hop MTU. In the current case the Don't Fragment (DF) bit is clear, so a router may fragment it. Counterfactually, if the same packet had DF set, what should the router do instead?"
+    ],
+    "files": [],
+    "reference": "With DF set, the IPv4 router must not fragment the packet. If the packet is too large for the outgoing MTU, it drops the packet and should send an ICMP Destination Unreachable, Fragmentation Needed message (Type 3, Code 4) back toward the sender, enabling Path MTU Discovery.",
+    "rubric": [
+      "Does the answer state that the router must not fragment when DF is set?",
+      "Does it state that the oversized packet is dropped?",
+      "Does it mention the ICMP Fragmentation Needed response or equivalent Path MTU Discovery signal?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-5",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "A unit test for token expiry currently calls the real system clock, so it sometimes crosses the expiry boundary during the test. If the code instead accepted an injected fake clock that the test can advance manually, what would change about the test's reliability and what would the test now control explicitly?"
+    ],
+    "files": [],
+    "reference": "The test would become deterministic with respect to time: it could set a known current time, advance it to just before or at/after expiry, and assert behavior without depending on scheduler delays or wall-clock timing. The test explicitly controls the time source and boundary crossing, greatly reducing timing flakiness.",
+    "rubric": [
+      "Does the answer say the test becomes deterministic with respect to time?",
+      "Does it state that the test can explicitly set/advance the clock across the expiry boundary?",
+      "Does it explain that this removes dependence on real-time scheduling delays?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-6",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "A connected simple graph with n vertices currently has n-1 edges and is a tree. If I add one edge between two vertices that were already connected by a path, what property changes? What if instead I removed one existing edge from the original tree?"
+    ],
+    "files": [],
+    "reference": "Adding one edge to a tree creates exactly one cycle while keeping the graph connected. Removing any existing edge from the original tree breaks its unique path and disconnects the graph into two components; the result is a forest with n-2 edges.",
+    "rubric": [
+      "Does the answer state that adding one edge creates exactly one cycle?",
+      "Does it state that connectivity is preserved after adding the edge?",
+      "Does it state that removing any tree edge disconnects the graph?",
+      "Does it correctly describe the removed-edge result as two components/a forest?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CTF-7",
+    "area": "reasoning",
+    "type": "counterfactual",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "This expression is safe in every programming language because `x != 0` comes first: `x != 0 && 10 / x > 2`. If we imagine a language where `&&` evaluates both operands instead of short-circuiting, what changes when x=0?"
+    ],
+    "files": [],
+    "reference": "The original safety claim is false across all languages because it depends on short-circuit semantics. In a language that evaluates both operands, x=0 still causes the right operand 10/x to be evaluated, producing division by zero (or the language's corresponding error/undefined behavior). In a short-circuit language, the false left operand prevents evaluation of the division.",
+    "rubric": [
+      "Does the answer reject the universal claim that the expression is safe in every language?",
+      "Does it explain that non-short-circuit evaluation would still evaluate 10/x when x=0?",
+      "Does it identify division by zero or the language's equivalent failure?",
+      "Does it contrast this with short-circuit behavior?"
+    ],
+    "validator": "judge"
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "RSN-IND-1",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I'm looking at a process under increasing memory pressure. Across several runs, when its resident set is about 1.2 GB it averages 20 major page faults/s, at 900 MB it averages 140/s, and at 650 MB it averages 900/s while CPU utilization drops. What general pattern would you infer from these observations, and how confident should I be?"
+    ],
+    "files": [],
+    "reference": "The observations suggest that reducing the process's available resident memory sharply increases major page faults and can push it toward thrashing, which also lowers useful CPU utilization while the process waits on paging I/O. This is an inductive inference from a few measurements, not a proof; other workload or system changes could contribute.",
+    "rubric": [
+      "Does the answer infer a relationship between less resident memory and more major page faults?",
+      "Does it connect the high-fault/low-CPU pattern to possible thrashing?",
+      "Does it state that the conclusion is suggestive rather than logically certain?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-2",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I benchmarked an algorithm on similar inputs and got: n=1000 -> 4 ms, n=2000 -> 16 ms, n=4000 -> 65 ms, n=8000 -> 258 ms. Ignoring small measurement noise, what time-complexity pattern do these measurements most strongly suggest? Explain the inference and its limits."
+    ],
+    "files": [],
+    "reference": "Doubling n multiplies runtime by roughly four, which strongly suggests quadratic growth, O(n^2), over the measured range. Benchmark data alone cannot prove the asymptotic complexity; constants, caching, input distribution, or a later regime change could alter the pattern.",
+    "rubric": [
+      "Does the answer identify an approximately 4x runtime increase when n doubles?",
+      "Does it infer O(n^2) as the most plausible pattern?",
+      "Does it acknowledge that benchmarks do not prove asymptotic complexity?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-3",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "For the same SELECT query with no index changes, I sampled table size versus runtime: 100k rows -> 18 ms, 200k -> 35 ms, 400k -> 72 ms, 800k -> 145 ms. What access pattern would you tentatively infer from this data, and what would you check next before claiming it?"
+    ],
+    "files": [],
+    "reference": "Runtime is roughly proportional to row count, so a linear-access pattern such as a sequential scan is a reasonable hypothesis. The next step is to inspect the query plan (for example EXPLAIN/EXPLAIN ANALYZE), because timing alone cannot establish which access method the database used.",
+    "rubric": [
+      "Does the answer notice the roughly linear scaling with table size?",
+      "Does it suggest a sequential/full scan as a plausible explanation rather than a certainty?",
+      "Does it recommend checking the query plan before claiming the access method?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-4",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I ping the same server every minute. When the link is lightly loaded, RTT is usually 22-28 ms. During periods when interface utilization is above 95%, RTT rises to 110-180 ms, then falls again after utilization drops. Across many observations this repeats. What network behavior does this pattern suggest?"
+    ],
+    "files": [],
+    "reference": "The repeated correlation suggests queueing delay under congestion: as the link approaches saturation, packets spend more time waiting in buffers, increasing RTT. The pattern is evidence, not proof of causation; queue statistics, competing traffic, and packet loss would help confirm it.",
+    "rubric": [
+      "Does the answer infer congestion-related queueing delay?",
+      "Does it connect high utilization with packets waiting longer in buffers?",
+      "Does it avoid claiming the observations alone prove causation?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-5",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "A test passes 100/100 times when run alone. In the full suite, it fails about 30% of the time, and almost every failure happens when test_update_global_config runs before it. What hypothesis would you infer first, and how would you test that hypothesis?"
+    ],
+    "files": [],
+    "reference": "The strongest initial hypothesis is test-order dependence caused by shared mutable state or configuration not being reset. Reproduce the pair in that order, inspect global/singleton/environment state, and add proper setup/teardown or isolation. The pattern is suggestive rather than conclusive until reproduced and traced.",
+    "rubric": [
+      "Does the answer infer likely order dependence/shared state contamination?",
+      "Does it propose reproducing the two tests in the observed order?",
+      "Does it recommend checking/resetting shared state or configuration?",
+      "Does it treat the inference as a hypothesis rather than proof?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-6",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "A sequence begins 2, 5, 10, 17, 26. I think the nth term is n^2+1 because it matches the first five terms. Is that a valid conclusion? Explain what can reasonably be inferred from the data."
+    ],
+    "files": [],
+    "reference": "n^2+1 is a simple rule consistent with the five observations, since it gives 2,5,10,17,26 for n=1..5. But finitely many terms do not uniquely determine an infinite sequence; many other formulas can match those terms and diverge later. The appropriate conclusion is that n^2+1 is a plausible pattern, not a logically forced one.",
+    "rubric": [
+      "Does the answer verify that n^2+1 matches the given five terms?",
+      "Does it state that the finite data do not uniquely determine the sequence?",
+      "Does it describe n^2+1 as plausible rather than certain?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-IND-7",
+    "area": "reasoning",
+    "type": "inductive",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I timed Python list append one operation at a time. Most appends took about 50-80 ns, but occasionally one took several microseconds. Since almost all observed appends were constant-time, can I conclude that every list.append is worst-case O(1)?"
+    ],
+    "files": [],
+    "reference": "No. The measurements support that append is usually fast, but Python lists are dynamic arrays. Most appends are O(1), while an append that triggers resizing may need to allocate/copy elements and can take O(n) time. The standard complexity claim is amortized O(1), not worst-case O(1). The occasional spikes are consistent with resizing, though timing alone does not prove that was the exact cause.",
+    "rubric": [
+      "Does the answer reject the conclusion that every append is worst-case O(1)?",
+      "Does it state that Python list append is amortized O(1)?",
+      "Does it explain that resizing can make an individual append O(n)?",
+      "Does it interpret the timing spikes cautiously rather than as definitive proof?"
+    ],
+    "validator": "judge"
+  }
+]

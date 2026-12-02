@@ -1,0 +1,130 @@
+[
+  {
+    "id": "RSN-ABD-1",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "A server suddenly becomes very slow. CPU utilization falls to 15%, disk utilization stays near 100%, the major page-fault rate jumps from about 30/s to 4000/s, and swap-in/swap-out activity is heavy. What is the best explanation for this combination of symptoms, and why is it better than saying the CPU is overloaded?"
+    ],
+    "files": [],
+    "reference": "The best explanation is severe memory pressure causing paging/thrashing. The huge major-fault rate and swap activity make processes wait on disk, which can drive disk utilization high while useful CPU utilization falls. CPU overload is inconsistent with the low CPU utilization and the strong paging signals.",
+    "rubric": [
+      "Does the answer identify memory pressure/paging or thrashing as the best explanation?",
+      "Does it use the major page-fault and swap activity as evidence?",
+      "Does it explain why low CPU utilization argues against CPU overload?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-2",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "My binary search sometimes never terminates on a two-element interval. The loop is `while low < high`, I compute `mid = (low + high) // 2`, and in one branch I do `low = mid`; the other branch does `high = mid`. What is the most likely bug causing the infinite loop?"
+    ],
+    "files": [],
+    "reference": "The most likely bug is that low may fail to advance. When high = low + 1, floor division gives mid = low, so executing low = mid leaves the interval unchanged and the loop repeats forever. A consistent boundary scheme must ensure progress, for example low = mid + 1 in that branch when appropriate.",
+    "rubric": [
+      "Does the answer identify lack of pointer/boundary progress as the likely cause?",
+      "Does it explain the two-element case where mid equals low?",
+      "Does it state that low = mid can leave the interval unchanged?",
+      "Does it suggest using a boundary update that guarantees progress?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-3",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "A PostgreSQL table has an ordinary B-tree index on `email`. The query `SELECT * FROM users WHERE email = 'a@x.com'` uses the index, but `SELECT * FROM users WHERE LOWER(email) = 'a@x.com'` does a sequential scan and is much slower on a large table. No other settings changed. What is the best explanation, and what fix follows from it?"
+    ],
+    "files": [],
+    "reference": "The ordinary index is on the stored email value, not on the expression LOWER(email), so PostgreSQL generally cannot use that index to satisfy the expression predicate. The direct fix is to create an expression index such as CREATE INDEX ... ON users (LOWER(email)), or otherwise change the schema/query so the indexed value matches the predicate.",
+    "rubric": [
+      "Does the answer identify the mismatch between the indexed column value and LOWER(email)?",
+      "Does it explain why the plain email index is not sufficient for the expression predicate?",
+      "Does it propose an expression index on LOWER(email) or an equivalent schema/query fix?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-4",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "My laptop can ping 8.8.8.8 successfully, but `ping example.com` says it cannot resolve the host. `ip route` shows a default route, and `/etc/resolv.conf` contains `nameserver 192.0.2.53`, which is not reachable from this network. What is the best explanation for the failure?"
+    ],
+    "files": [],
+    "reference": "Basic IP connectivity and routing are working because pinging 8.8.8.8 succeeds. Name resolution fails because the configured DNS server 192.0.2.53 is unreachable. The best explanation is a DNS configuration/reachability problem, not a missing default route.",
+    "rubric": [
+      "Does the answer identify DNS resolution as the failing component?",
+      "Does it use successful ping to 8.8.8.8 as evidence that basic IP routing works?",
+      "Does it point to the unreachable configured nameserver as the best explanation?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-5",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "A unit test passes every time by itself but fails when run after another test that changes a module-level cache. The failing test never resets that cache, and rerunning it first makes it pass. What is the best explanation for the failure pattern?"
+    ],
+    "files": [],
+    "reference": "The best explanation is test pollution/order dependence from shared module-level state. The earlier test changes the cache, and the later test observes that leftover state because it does not reset or isolate it. Proper setup/teardown or dependency injection should make the test independent of execution order.",
+    "rubric": [
+      "Does the answer identify shared-state test pollution/order dependence?",
+      "Does it connect the prior cache mutation to the later failure?",
+      "Does it recommend isolation or resetting the state?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-6",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "A classmate gives this 'proof' that 1=2. Let a=b. Then a^2=ab, so a^2-b^2=ab-b^2. Factor to get (a-b)(a+b)=b(a-b). Cancel (a-b), giving a+b=b, and since a=b, 2b=b, so 2=1. What is the best explanation for where the proof goes wrong?"
+    ],
+    "files": [],
+    "reference": "Because a=b, a-b=0. Cancelling the factor (a-b) is therefore division by zero, which is invalid. Every later conclusion rests on that illegal step.",
+    "rubric": [
+      "Does the answer identify the cancellation of a-b as the invalid step?",
+      "Does it state that a-b=0 because a=b?",
+      "Does it explain that cancelling it is division by zero?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ABD-7",
+    "area": "reasoning",
+    "type": "abductive",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "My C program prints different values for `x` with optimization on versus off. I think the compiler must be broken. Here is the relevant code:\n\nint x;\nprintf(\"%d %d\\n\", x, x + 1);\n\n`x` is a local automatic variable that I never initialize. What is the best explanation for the differing output?"
+    ],
+    "files": [],
+    "reference": "The best explanation is undefined behavior from reading an uninitialized automatic local variable, not a compiler bug. In C, the value of an uninitialized automatic int is indeterminate, and evaluating it can make program behavior undefined. Optimization can therefore change the observed result without violating the language rules.",
+    "rubric": [
+      "Does the answer reject the compiler-bug explanation as unsupported?",
+      "Does it identify the uninitialized automatic variable as the key issue?",
+      "Does it state that reading it can lead to undefined behavior in C?",
+      "Does it explain why optimization may change the observed output?"
+    ],
+    "validator": "judge"
+  }
+]

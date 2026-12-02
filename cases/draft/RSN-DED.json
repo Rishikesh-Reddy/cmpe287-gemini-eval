@@ -1,0 +1,131 @@
+[
+  {
+    "id": "RSN-DED-1",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I'm studying deadlocks. Suppose process P1 holds lock A and is waiting for lock B, while process P2 holds lock B and is waiting for lock A. Locks are non-preemptible, and neither process releases a held lock until it acquires the one it is waiting for. Can you reason from these facts whether the two processes can make progress, and explain why?"
+    ],
+    "files": [],
+    "reference": "They cannot make progress: P1 waits for B held by P2, and P2 waits for A held by P1. With non-preemptible locks and no release before acquisition, this circular wait persists, so the system is deadlocked unless some external action breaks it.",
+    "rubric": [
+      "Does the answer conclude that P1 and P2 are deadlocked?",
+      "Does it identify the circular wait P1 -> B -> P2 -> A -> P1?",
+      "Does it use the stated non-preemption/no-release conditions to justify why progress cannot occur?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-DED-2",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For a graph problem, I know these facts: the graph is connected, it has n vertices and exactly n-1 edges, and it is undirected. From only those premises, can I conclude that the graph is a tree? Please justify the conclusion rather than just quoting the definition."
+    ],
+    "files": [],
+    "reference": "Yes. A connected undirected graph on n vertices with n-1 edges must be acyclic; if it contained a cycle, removing one cycle edge would leave it connected with fewer than n-1 edges, impossible for a connected graph. Therefore it is connected and acyclic, hence a tree.",
+    "rubric": [
+      "Does the answer conclude that the graph is a tree?",
+      "Does it explain why a connected n-vertex graph with n-1 edges cannot contain a cycle?",
+      "Does it connect connectedness plus acyclicity to the definition of a tree?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-DED-3",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "In a relation R(A,B,C), the functional dependencies are A -> B and B -> C. There are no other attributes in R. Can you determine whether A is a candidate key? Show the attribute-closure reasoning."
+    ],
+    "files": [],
+    "reference": "A+ starts with {A}. From A -> B, add B; from B -> C, add C. Thus A+ = {A,B,C}, so A is a superkey. Since A is a single attribute, no proper subset exists that could still determine all attributes, so A is a candidate key.",
+    "rubric": [
+      "Does the answer compute A+ as {A,B,C}?",
+      "Does it use both A -> B and B -> C?",
+      "Does it conclude that A is a candidate key, not merely a superkey?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-DED-4",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "A router has these routes: 10.0.0.0/8 -> interface A, 10.20.0.0/16 -> interface B, 10.20.30.0/24 -> interface C, and 0.0.0.0/0 -> interface D. A packet arrives for 10.20.30.77. Which interface must the router choose under longest-prefix matching, and why?"
+    ],
+    "files": [],
+    "reference": "The router chooses interface C. The destination matches /8, /16, /24, and the default route, but /24 is the longest and therefore most specific matching prefix.",
+    "rubric": [
+      "Does the answer select interface C?",
+      "Does it state that 10.20.30.77 matches the /24 route?",
+      "Does it explain that longest-prefix matching chooses the most specific matching prefix?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-DED-5",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I have this function:\n\ndef classify(x):\n    if x < 0:\n        return 'neg'\n    elif x == 0:\n        return 'zero'\n    else:\n        return 'pos'\n\nMy current tests use x=-1 and x=1. From the code and those tests alone, can I conclude that every branch is covered? Explain exactly what is and is not exercised."
+    ],
+    "files": [],
+    "reference": "No. x=-1 covers the x<0 branch and x=1 reaches the final else branch. The x==0 branch is never executed, so branch coverage is incomplete. A test with x=0 is needed to cover it.",
+    "rubric": [
+      "Does the answer say branch coverage is incomplete?",
+      "Does it identify that x=-1 covers the negative branch?",
+      "Does it identify that x=1 covers the positive else branch?",
+      "Does it state that x=0 is needed to cover the zero branch?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-DED-6",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "In an undirected graph, every one of 8 vertices has degree 3. Using only the handshaking lemma, how many edges does the graph have?"
+    ],
+    "files": [],
+    "reference": "The sum of degrees is 8*3 = 24. By the handshaking lemma, this equals 2|E|, so |E| = 12.",
+    "rubric": [
+      "Does the reasoning sum the degrees to 24?",
+      "Does it use the handshaking lemma sum(deg)=2|E|?",
+      "Does it obtain 12 edges?"
+    ],
+    "validator": "numeric",
+    "expected": 12
+  },
+  {
+    "id": "RSN-DED-7",
+    "area": "reasoning",
+    "type": "deductive",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Java passes objects by reference, so if I pass an object variable into a method, the method must be able to replace the caller's variable with a different object. Is that deduction correct? Please reason from Java's parameter-passing semantics. Example:\n\nvoid swap(Person p) { p = new Person(); }\nPerson a = oldPerson;\nswap(a);"
+    ],
+    "files": [],
+    "reference": "The deduction is incorrect because the premise is false. Java is pass-by-value. For an object variable, the value copied into the parameter is a reference. Reassigning p changes only the local copy of that reference; it does not replace a in the caller. Mutating the referenced object through p could affect the same object, but assigning p to a new object does not rebind a.",
+    "rubric": [
+      "Does the answer reject the claim that Java passes objects by reference?",
+      "Does it state that Java passes the reference value by value?",
+      "Does it explain that assigning p to a new Person does not rebind a?",
+      "Does it distinguish reassignment from mutating the referenced object?"
+    ],
+    "validator": "judge"
+  }
+]

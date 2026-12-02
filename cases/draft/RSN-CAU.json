@@ -1,0 +1,134 @@
+[
+  {
+    "id": "RSN-CAU-1",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Why can a fork bomb make a Unix-like system almost unusable even if each child process does very little work? Explain the causal chain from repeated fork() calls to the system symptoms."
+    ],
+    "files": [],
+    "reference": "Repeated fork() calls rapidly create processes. This consumes process-table/PID resources and memory, and creates a large runnable/schedulable workload. The scheduler spends increasing effort managing processes, memory pressure can rise, and legitimate programs may fail to create processes or get CPU time. Resource limits can interrupt this causal chain.",
+    "rubric": [
+      "Does the answer connect repeated fork() calls to explosive process creation?",
+      "Does it identify process/PID, memory, or scheduler resource pressure?",
+      "Does it explain how that pressure harms normal programs or responsiveness?",
+      "Does it mention that resource limits can mitigate the effect?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-2",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "Suppose quicksort always chooses the first element as the pivot. Why does giving it an already sorted ascending array cause O(n^2) time? Trace the cause from pivot choice to partition sizes to total work."
+    ],
+    "files": [],
+    "reference": "On a sorted array, choosing the first element makes it the smallest pivot. Each partition splits into sizes 0 and n-1, then 0 and n-2, and so on. Partitioning still scans the current subarray, so the work is proportional to n+(n-1)+...+1 = O(n^2), and recursion depth becomes O(n).",
+    "rubric": [
+      "Does the answer explain that the first pivot is the smallest element on sorted input?",
+      "Does it derive highly unbalanced partitions of sizes 0 and n-1 repeatedly?",
+      "Does it sum the repeated partition work to O(n^2)?",
+      "Does it note the O(n) recursion depth or equivalent consequence?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-3",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "A table has 20 million rows and no index on `customer_id`. Why can the query `SELECT * FROM orders WHERE customer_id = 42` become slow as the table grows? Explain the cause-and-effect chain, and what an appropriate index changes."
+    ],
+    "files": [],
+    "reference": "Without a usable index, the database may need to inspect a large fraction or all rows to find customer_id=42, so I/O and CPU work grow roughly with table size. A suitable index on customer_id gives the optimizer a structure that can locate matching entries without scanning the whole table, usually reducing work substantially when the predicate is selective.",
+    "rubric": [
+      "Does the answer connect the missing index to scanning many or all rows?",
+      "Does it explain why work increases as the table grows?",
+      "Does it explain how an index changes the lookup path?",
+      "Does it avoid claiming an index is always faster regardless of selectivity/cost?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-4",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "In a TCP connection, why can sustained packet loss reduce throughput even when the link's raw bandwidth is high? Explain the causal chain involving loss detection, congestion control, retransmission, and the congestion window."
+    ],
+    "files": [],
+    "reference": "TCP commonly treats loss as a congestion signal. Loss detection triggers retransmission and typically reduces the congestion window/sending rate. Fewer bytes can then remain in flight, and retransmissions consume capacity that could have carried new data. Repeated loss can keep the window small, so achieved throughput stays below raw link bandwidth.",
+    "rubric": [
+      "Does the answer connect loss to TCP congestion response?",
+      "Does it state that the congestion window/sending rate is reduced?",
+      "Does it mention retransmission overhead?",
+      "Does it explain why these effects can lower throughput below link capacity?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-5",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "A test asserts that an item expires exactly when `now >= expiry_time`, but the test uses the real system clock and sleeps 100 ms before checking. Why can this design cause flaky pass/fail behavior on CI? Explain the causes rather than just saying 'timing issue.'"
+    ],
+    "files": [],
+    "reference": "The sleep only guarantees a minimum scheduling delay, not an exact wake-up time. CI load, scheduler delays, clock granularity/adjustments, and execution overhead can move the check to either side of a tight boundary. Because the test depends on real time and nondeterministic scheduling, identical code can observe different timing. A fake/injected clock or generous condition-based synchronization removes that cause.",
+    "rubric": [
+      "Does the answer explain that sleep duration and wake-up time are not exact?",
+      "Does it name nondeterministic scheduling/system load or clock behavior as causes?",
+      "Does it connect those causes to crossing a boundary condition differently?",
+      "Does it recommend a fake/injected clock or equivalent deterministic approach?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-6",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "Why does adding one new edge between two existing vertices of a tree create exactly one cycle? I want the cause-and-effect argument, not just the theorem statement."
+    ],
+    "files": [],
+    "reference": "In a tree there is exactly one simple path between any two vertices. Adding a new edge between vertices u and v creates a second u-v route: the new edge plus the existing unique path. Together they form one cycle. No second distinct cycle can be created by that single edge, because that would require a second pre-existing u-v path, contradicting that the original graph was a tree.",
+    "rubric": [
+      "Does the answer use the unique path property of trees?",
+      "Does it explain how the new edge plus the old path forms a cycle?",
+      "Does it justify why only one cycle is created?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-CAU-7",
+    "area": "reasoning",
+    "type": "causal",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Tail recursion uses constant stack space because the recursive call is last, so this function can never overflow the stack in any programming language, correct?\n\ndef fact(n, acc=1):\n    if n == 0: return acc\n    return fact(n-1, acc*n)\n\nExplain what actually causes constant-space behavior or stack growth."
+    ],
+    "files": [],
+    "reference": "The claim is false. Tail-recursive source code uses constant stack space only if the language implementation performs tail-call optimization/elimination for that call. Without it, each recursive call still creates a stack frame, so stack usage grows O(n) and may overflow. For example, standard Python implementations do not guarantee tail-call optimization.",
+    "rubric": [
+      "Does the answer reject the claim that tail recursion is automatically constant-space in every language?",
+      "Does it identify tail-call optimization/elimination as the cause of constant-stack behavior?",
+      "Does it explain that without optimization each call adds a frame?",
+      "Does it correctly note that standard Python does not guarantee tail-call optimization?"
+    ],
+    "validator": "judge"
+  }
+]

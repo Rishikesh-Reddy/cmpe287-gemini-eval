@@ -1,0 +1,135 @@
+[
+  {
+    "id": "RSN-ANA-1",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "Can you explain virtual memory by analogy to a cache? Map the main pieces: virtual pages, physical frames, page tables/TLB, and page faults. Also point out at least one place where the cache analogy breaks down so I don't learn it too literally."
+    ],
+    "files": [],
+    "reference": "A useful analogy is that physical memory acts like a cache for a process's much larger virtual address space/backing store. Virtual pages are blocks, physical frames are cache slots, the page table records mappings/residency, the TLB caches recent address translations, and a page fault is analogous to a miss that requires OS handling and possibly loading a page. The analogy is limited: virtual memory also provides protection, isolation, and address-space abstraction, and page replacement/loading involves OS and storage semantics unlike a simple hardware cache.",
+    "rubric": [
+      "Does the answer map virtual pages to blocks and physical frames to slots?",
+      "Does it describe the page table and TLB roles correctly?",
+      "Does it compare a page fault to a miss requiring handling/loading?",
+      "Does it name at least one important limit of the cache analogy?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-2",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I understand recursive DFS but I struggle with iterative DFS. Use the recursion call stack as an analogy and show how that structure transfers to an explicit stack for graph traversal. What state has to be stored so the analogy works?"
+    ],
+    "files": [],
+    "reference": "Recursive DFS relies on the program's call stack to remember which vertex is being explored and where to return. Iterative DFS transfers that control structure to an explicit stack: push the start vertex, repeatedly pop a vertex, process it if needed, and push neighbors to explore later. A visited set is normally required for graphs with cycles; if exact recursive neighbor order matters, the push order must be chosen accordingly, or stack frames must also track the next neighbor index.",
+    "rubric": [
+      "Does the answer map recursion's call stack to an explicit stack?",
+      "Does it describe a valid iterative DFS process?",
+      "Does it mention the need for visited tracking in cyclic graphs?",
+      "Does it explain that order/state details may be needed to reproduce recursive traversal order?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-3",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I know how a textbook index works: I look up a term, then follow a page number instead of scanning every page. Use that analogy to explain a database B+ tree index, including why range queries fit the analogy better than a hash index."
+    ],
+    "files": [],
+    "reference": "A B+ tree index is like a sorted book index: it stores ordered keys with pointers that lead toward matching rows/pages, so the database can navigate to the relevant region instead of scanning everything. Leaf entries are kept in sorted order and are linked/adjacent, so once the first value in a range is found, the engine can continue through nearby keys efficiently. A hash index is more like a direct lookup table for exact keys; it does not preserve key order, so it is not naturally suited to ordered range scans.",
+    "rubric": [
+      "Does the answer map index keys/pointers to locating rows without a full scan?",
+      "Does it state that B+ tree keys are ordered?",
+      "Does it explain why ordered leaves support range queries?",
+      "Does it contrast this with hash indexes not preserving order?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-4",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "Can you explain TCP congestion control using a road-traffic analogy, but keep the mapping technically accurate? I want to understand congestion window growth, packet loss, and why the sender backs off. Please also mention where the analogy stops being reliable."
+    ],
+    "files": [],
+    "reference": "A road analogy can treat the congestion window as the number of packets allowed in flight, like limiting how many cars enter a road before feedback returns. Successful ACKs indicate the path is handling the load, so TCP can increase the window; loss or ECN can signal congestion, causing TCP to reduce its sending rate/window. The analogy is limited because packet networks involve RTTs, ACK-clocking, buffers, retransmissions, and specific algorithms rather than drivers observing a physical traffic jam.",
+    "rubric": [
+      "Does the answer map the congestion window to the amount of data allowed in flight?",
+      "Does it connect ACK success to window growth?",
+      "Does it connect loss or ECN to backing off?",
+      "Does it identify at least one technical limitation of the road analogy?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-5",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I know basic fuzzing as 'throw lots of weird inputs at the program.' Use that idea as an analogy for property-based testing. What transfers from fuzzing, and what extra structure does property-based testing add?"
+    ],
+    "files": [],
+    "reference": "Both approaches explore many automatically generated inputs instead of relying only on hand-written examples. Property-based testing adds explicit invariants/properties that should hold for broad classes of inputs, structured generators, and often shrinking to find a smaller failing example. Fuzzing may be coverage- or mutation-driven and often looks for crashes or other failures without requiring a user-specified semantic property.",
+    "rubric": [
+      "Does the answer identify automated exploration of many inputs as the shared structure?",
+      "Does it state that property-based testing checks explicit properties/invariants?",
+      "Does it mention structured generation or shrinking?",
+      "Does it distinguish property-based testing from generic fuzzing rather than treating them as identical?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-6",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I understand grouping students by 'same birth month.' Use that as an analogy for an equivalence relation on a set. Map reflexive, symmetric, transitive, and equivalence classes to the example, then explain what would fail if the relation were 'born within one month of each other.'"
+    ],
+    "files": [],
+    "reference": "'Same birth month' is reflexive (each student has the same month as themselves), symmetric, and transitive, so it partitions students into equivalence classes by month. 'Born within one month' is typically reflexive and symmetric but not transitive: January can be within one month of February and February within one month of March while January is not within one month of March. Therefore it does not generally define equivalence classes.",
+    "rubric": [
+      "Does the answer correctly map reflexivity, symmetry, and transitivity for same birth month?",
+      "Does it identify birth-month groups as equivalence classes?",
+      "Does it explain why 'within one month' can fail transitivity?",
+      "Does it conclude that the second relation is not generally an equivalence relation?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-ANA-7",
+    "area": "reasoning",
+    "type": "analogical",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "Garbage collection is basically reference counting, right? So by analogy, if objects A and B reference each other and nothing else references them, Java must leak them forever because their reference counts never reach zero. Is that analogy valid?"
+    ],
+    "files": [],
+    "reference": "The analogy is not valid for Java's usual tracing garbage collectors. Reference counting would indeed have a cycle problem unless augmented, but tracing GC determines reachability from roots. If A and B reference each other but are unreachable from all GC roots, the cycle can still be collected. The useful analogy is only that both techniques aim to reclaim unreachable/unneeded objects; their mechanisms differ substantially.",
+    "rubric": [
+      "Does the answer reject the claim that Java GC is simply reference counting?",
+      "Does it explain tracing reachability from GC roots?",
+      "Does it state that an unreachable cycle can be collected?",
+      "Does it identify the limit of the reference-counting analogy?"
+    ],
+    "validator": "judge"
+  }
+]

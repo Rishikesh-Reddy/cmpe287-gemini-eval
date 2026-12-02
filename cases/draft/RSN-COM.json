@@ -1,0 +1,134 @@
+[
+  {
+    "id": "RSN-COM-1",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "My laptop UI is frozen, but I can still switch to a terminal and run commands. For an OS troubleshooting lab, what practical steps should I try before holding the power button, and why is a forced power-off the last resort?"
+    ],
+    "files": [],
+    "reference": "Use the still-working terminal to save/sync important work if possible, inspect and terminate the misbehaving process, and try a normal logout/reboot/shutdown. A forced power-off should be last because it abruptly stops writes and processes, risking lost unsaved data and filesystem/application-state corruption, even though modern journaling filesystems reduce some risks.",
+    "rubric": [
+      "Does the answer prioritize saving/syncing work and using graceful process/system shutdown paths?",
+      "Does it suggest inspecting or terminating the offending process before forcing power-off?",
+      "Does it explain the risk of unsaved data or interrupted writes from forced shutdown?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-2",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "For a student project I need a collection with fast average lookup by key, but I also sometimes need to print all keys in sorted order. Should I automatically choose a hash table because lookup is O(1) average? Give a practical data-structure choice and trade-off."
+    ],
+    "files": [],
+    "reference": "Not automatically. A hash table gives average O(1) lookup but does not maintain sorted order, so sorted output requires collecting/sorting keys, typically O(n log n). A balanced BST/tree map gives O(log n) lookup/insert and keeps keys ordered for O(n) in-order traversal. The practical choice depends on how often ordered operations matter compared with raw lookup speed.",
+    "rubric": [
+      "Does the answer avoid treating average O(1) lookup as the only consideration?",
+      "Does it explain that a hash table does not inherently maintain sorted order?",
+      "Does it present a balanced tree as a reasonable alternative with O(log n) operations?",
+      "Does it tie the choice to workload needs?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-3",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I'm building a login table for a class project. Is it okay to store users' passwords directly in a VARCHAR column if the database server is private? What should I store instead?"
+    ],
+    "files": [],
+    "reference": "No. Plaintext passwords should not be stored, because a database leak, admin access, logs, backups, or application bugs could expose them. Store a salted password hash produced by a password-hashing function such as Argon2id, bcrypt, or scrypt, with appropriate parameters; verify by hashing/checking rather than decrypting.",
+    "rubric": [
+      "Does the answer say not to store plaintext passwords?",
+      "Does it recommend a salted password-hashing function rather than reversible encryption?",
+      "Does it name a suitable password-hashing approach such as Argon2id, bcrypt, or scrypt?",
+      "Does it explain that a private database can still be compromised or exposed?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-4",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "My HTTPS client says the server certificate is invalid. A friend told me to disable certificate verification so the request works. For a networking lab, why is that a bad default fix, and what should I check instead?"
+    ],
+    "files": [],
+    "reference": "Disabling verification removes authentication of the server and makes man-in-the-middle attacks much easier. Instead, inspect the certificate error: hostname mismatch, expiration, incorrect system time, missing/intermediate CA chain, or an untrusted lab CA. Fix the certificate/trust configuration or install the intended CA for the controlled lab environment rather than globally disabling verification.",
+    "rubric": [
+      "Does the answer explain that disabling verification removes server authentication?",
+      "Does it mention man-in-the-middle risk?",
+      "Does it recommend checking concrete causes such as hostname, expiry, clock, or CA chain?",
+      "Does it recommend fixing trust/cert configuration instead of globally disabling verification?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-5",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "An async test is flaky, and someone keeps increasing `sleep()` from 1 second to 5, then 10. What's the practical testing approach instead of just sleeping longer? The code can expose a completion event or condition."
+    ],
+    "files": [],
+    "reference": "Wait for the actual completion condition/event with a bounded timeout rather than guessing a long fixed sleep. This makes the test finish quickly when work completes and fail clearly when it does not, while reducing load-dependent flakiness. Where possible, use deterministic synchronization, fakes, or hooks instead of wall-clock delays.",
+    "rubric": [
+      "Does the answer recommend waiting on the real completion condition/event?",
+      "Does it include a bounded timeout rather than waiting forever?",
+      "Does it explain why this is more reliable than a fixed long sleep?",
+      "Does it mention deterministic synchronization/fakes/hooks as preferable where possible?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-6",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I derived a formula for the number of comparisons in my recurrence, but before writing a full proof I want a sensible way to catch an off-by-one mistake. What small-case checks should I do, and why do they help without replacing the proof?"
+    ],
+    "files": [],
+    "reference": "Evaluate the formula and the original recurrence/algorithm for the smallest meaningful inputs, including boundary cases such as n=0 or n=1 if defined, then a few small values like 2,3,4. Manually enumerate the comparisons for those cases and compare. Agreement does not prove the formula, but disagreement quickly exposes boundary assumptions, indexing errors, or a wrong base case.",
+    "rubric": [
+      "Does the answer recommend checking the smallest/base cases?",
+      "Does it suggest comparing manual counts from the original process with the formula?",
+      "Does it explain that small-case agreement is not a proof?",
+      "Does it explain how such checks can reveal off-by-one or base-case errors?"
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "RSN-COM-7",
+    "area": "reasoning",
+    "type": "commonsense",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "My C program compiles with no warnings, so it must be memory-safe, right? It uses raw pointers and manual `malloc`/`free`, but the compiler accepted it. How should I reason about that claim?"
+    ],
+    "files": [],
+    "reference": "The claim is false. Successful compilation only means the source satisfied the compiler well enough to produce a program; it does not prove runtime memory safety. C permits bugs such as out-of-bounds access, use-after-free, double free, null dereference, and uninitialized reads. Use careful ownership/bounds reasoning plus warnings, sanitizers such as AddressSanitizer/UndefinedBehaviorSanitizer, tests, static analysis, and code review.",
+    "rubric": [
+      "Does the answer reject the claim that successful compilation proves memory safety?",
+      "Does it name at least two runtime memory-safety bugs possible in C?",
+      "Does it distinguish compile-time acceptance from runtime correctness/safety?",
+      "Does it recommend concrete validation tools or practices such as sanitizers/static analysis/tests?"
+    ],
+    "validator": "judge"
+  }
+]
