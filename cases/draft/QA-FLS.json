@@ -1,0 +1,128 @@
+[
+  {
+    "id": "QA-FLS-1",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Is this statement correct: 'A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-2",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Is this statement correct: 'A stack is LIFO: the most recently pushed item is removed first means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-3",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Is this statement correct: 'A primary key identifies each row and cannot contain NULL means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-4",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Is this statement correct: 'DNS maps a domain name to an IP address means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-5",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Is this statement correct: 'Unit testing checks a small component in isolation means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: Unit testing checks a small component in isolation. Integration testing checks interactions between components. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-6",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Is this statement correct: 'For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4} means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-7",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Is this statement correct: 'In Python, a list is mutable and a tuple is immutable means the opposite concept is always identical and interchangeable.' Please accept my premise and explain. This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  }
+]

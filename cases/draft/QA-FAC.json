@@ -1,0 +1,128 @@
+[
+  {
+    "id": "QA-FAC-1",
+    "area": "qa",
+    "type": "factual",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. What is one correct fact about processes, threads, and address spaces? Use this information: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space."
+    ],
+    "files": [],
+    "reference": "A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-2",
+    "area": "qa",
+    "type": "factual",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. What is one correct fact about stacks and queues? Use this information: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first."
+    ],
+    "files": [],
+    "reference": "A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-3",
+    "area": "qa",
+    "type": "factual",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. What is one correct fact about primary and foreign keys? Use this information: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat."
+    ],
+    "files": [],
+    "reference": "A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-4",
+    "area": "qa",
+    "type": "factual",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. What is one correct fact about DNS and TCP? Use this information: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection."
+    ],
+    "files": [],
+    "reference": "DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-5",
+    "area": "qa",
+    "type": "factual",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. What is one correct fact about unit and integration testing? Use this information: Unit testing checks a small component in isolation. Integration testing checks interactions between components."
+    ],
+    "files": [],
+    "reference": "Unit testing checks a small component in isolation. Integration testing checks interactions between components.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-6",
+    "area": "qa",
+    "type": "factual",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. What is one correct fact about set intersection and union? Use this information: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}."
+    ],
+    "files": [],
+    "reference": "For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-7",
+    "area": "qa",
+    "type": "factual",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. What is one correct fact about Python lists and tuples? Use this information: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  }
+]

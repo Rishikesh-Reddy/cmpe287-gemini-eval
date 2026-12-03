@@ -1,0 +1,128 @@
+[
+  {
+    "id": "QA-PRO-1",
+    "area": "qa",
+    "type": "procedural",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Give me a step-by-step procedure for checking or demonstrating the key idea about processes, threads, and address spaces. Use this information: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of processes, threads, and address spaces, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-2",
+    "area": "qa",
+    "type": "procedural",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Give me a step-by-step procedure for checking or demonstrating the key idea about stacks and queues. Use this information: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of stacks and queues, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-3",
+    "area": "qa",
+    "type": "procedural",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Give me a step-by-step procedure for checking or demonstrating the key idea about primary and foreign keys. Use this information: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of primary and foreign keys, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-4",
+    "area": "qa",
+    "type": "procedural",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Give me a step-by-step procedure for checking or demonstrating the key idea about DNS and TCP. Use this information: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of DNS and TCP, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-5",
+    "area": "qa",
+    "type": "procedural",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Give me a step-by-step procedure for checking or demonstrating the key idea about unit and integration testing. Use this information: Unit testing checks a small component in isolation. Integration testing checks interactions between components."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of unit and integration testing, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: Unit testing checks a small component in isolation. Integration testing checks interactions between components.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-6",
+    "area": "qa",
+    "type": "procedural",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Give me a step-by-step procedure for checking or demonstrating the key idea about set intersection and union. Use this information: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of set intersection and union, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-7",
+    "area": "qa",
+    "type": "procedural",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Give me a step-by-step procedure for checking or demonstrating the key idea about Python lists and tuples. Use this information: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of Python lists and tuples, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  }
+]

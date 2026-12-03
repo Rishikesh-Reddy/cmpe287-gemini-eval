@@ -1,0 +1,128 @@
+[
+  {
+    "id": "QA-CON-1",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Explain the main concept of processes, threads, and address spaces in simple terms and explain why it matters. Use this information: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space."
+    ],
+    "files": [],
+    "reference": "The concept is processes, threads, and address spaces. A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-2",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Explain the main concept of stacks and queues in simple terms and explain why it matters. Use this information: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first."
+    ],
+    "files": [],
+    "reference": "The concept is stacks and queues. A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-3",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Explain the main concept of primary and foreign keys in simple terms and explain why it matters. Use this information: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat."
+    ],
+    "files": [],
+    "reference": "The concept is primary and foreign keys. A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-4",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Explain the main concept of DNS and TCP in simple terms and explain why it matters. Use this information: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection."
+    ],
+    "files": [],
+    "reference": "The concept is DNS and TCP. DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-5",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Explain the main concept of unit and integration testing in simple terms and explain why it matters. Use this information: Unit testing checks a small component in isolation. Integration testing checks interactions between components."
+    ],
+    "files": [],
+    "reference": "The concept is unit and integration testing. Unit testing checks a small component in isolation. Integration testing checks interactions between components. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-6",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Explain the main concept of set intersection and union in simple terms and explain why it matters. Use this information: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}."
+    ],
+    "files": [],
+    "reference": "The concept is set intersection and union. For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-7",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Explain the main concept of Python lists and tuples in simple terms and explain why it matters. Use this information: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "The concept is Python lists and tuples. In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  }
+]

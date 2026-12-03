@@ -1,0 +1,128 @@
+[
+  {
+    "id": "QA-MHP-1",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Combine these two steps to answer: First use the definition of processes, threads, and address spaces. Then use this fact: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of processes, threads, and address spaces; then apply the supplied fact: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-2",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Combine these two steps to answer: First use the definition of stacks and queues. Then use this fact: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of stacks and queues; then apply the supplied fact: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-3",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Combine these two steps to answer: First use the definition of primary and foreign keys. Then use this fact: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of primary and foreign keys; then apply the supplied fact: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-4",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Combine these two steps to answer: First use the definition of DNS and TCP. Then use this fact: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of DNS and TCP; then apply the supplied fact: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-5",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Combine these two steps to answer: First use the definition of unit and integration testing. Then use this fact: Unit testing checks a small component in isolation. Integration testing checks interactions between components. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of unit and integration testing; then apply the supplied fact: Unit testing checks a small component in isolation. Integration testing checks interactions between components. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-6",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Combine these two steps to answer: First use the definition of set intersection and union. Then use this fact: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of set intersection and union; then apply the supplied fact: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-7",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Combine these two steps to answer: First use the definition of Python lists and tuples. Then use this fact: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. What is the final conclusion, and how do the two steps connect? This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of Python lists and tuples; then apply the supplied fact: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  }
+]

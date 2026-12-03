@@ -1,0 +1,128 @@
+[
+  {
+    "id": "QA-APP-1",
+    "area": "qa",
+    "type": "application",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Apply this rule to the scenario below. Rule: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. Scenario: I need to choose or analyze the correct behavior involving processes, threads, and address spaces. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. Therefore, the correct behavior is determined by the definition of processes, threads, and address spaces, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-2",
+    "area": "qa",
+    "type": "application",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Apply this rule to the scenario below. Rule: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. Scenario: I need to choose or analyze the correct behavior involving stacks and queues. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. Therefore, the correct behavior is determined by the definition of stacks and queues, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-3",
+    "area": "qa",
+    "type": "application",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Apply this rule to the scenario below. Rule: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. Scenario: I need to choose or analyze the correct behavior involving primary and foreign keys. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. Therefore, the correct behavior is determined by the definition of primary and foreign keys, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-4",
+    "area": "qa",
+    "type": "application",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Apply this rule to the scenario below. Rule: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. Scenario: I need to choose or analyze the correct behavior involving DNS and TCP. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. Therefore, the correct behavior is determined by the definition of DNS and TCP, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-5",
+    "area": "qa",
+    "type": "application",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Apply this rule to the scenario below. Rule: Unit testing checks a small component in isolation. Integration testing checks interactions between components. Scenario: I need to choose or analyze the correct behavior involving unit and integration testing. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: Unit testing checks a small component in isolation. Integration testing checks interactions between components. Therefore, the correct behavior is determined by the definition of unit and integration testing, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-6",
+    "area": "qa",
+    "type": "application",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Apply this rule to the scenario below. Rule: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. Scenario: I need to choose or analyze the correct behavior involving set intersection and union. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. Therefore, the correct behavior is determined by the definition of set intersection and union, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-7",
+    "area": "qa",
+    "type": "application",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Apply this rule to the scenario below. Rule: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. Scenario: I need to choose or analyze the correct behavior involving Python lists and tuples. What should happen and why? This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. Therefore, the correct behavior is determined by the definition of Python lists and tuples, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  }
+]

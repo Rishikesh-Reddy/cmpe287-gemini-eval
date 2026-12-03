@@ -1,0 +1,884 @@
+[
+  {
+    "id": "QA-APP-1",
+    "area": "qa",
+    "type": "application",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Apply this rule to the scenario below. Rule: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. Scenario: I need to choose or analyze the correct behavior involving processes, threads, and address spaces. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. Therefore, the correct behavior is determined by the definition of processes, threads, and address spaces, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-2",
+    "area": "qa",
+    "type": "application",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Apply this rule to the scenario below. Rule: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. Scenario: I need to choose or analyze the correct behavior involving stacks and queues. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. Therefore, the correct behavior is determined by the definition of stacks and queues, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-3",
+    "area": "qa",
+    "type": "application",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Apply this rule to the scenario below. Rule: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. Scenario: I need to choose or analyze the correct behavior involving primary and foreign keys. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. Therefore, the correct behavior is determined by the definition of primary and foreign keys, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-4",
+    "area": "qa",
+    "type": "application",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Apply this rule to the scenario below. Rule: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. Scenario: I need to choose or analyze the correct behavior involving DNS and TCP. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. Therefore, the correct behavior is determined by the definition of DNS and TCP, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-5",
+    "area": "qa",
+    "type": "application",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Apply this rule to the scenario below. Rule: Unit testing checks a small component in isolation. Integration testing checks interactions between components. Scenario: I need to choose or analyze the correct behavior involving unit and integration testing. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: Unit testing checks a small component in isolation. Integration testing checks interactions between components. Therefore, the correct behavior is determined by the definition of unit and integration testing, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-6",
+    "area": "qa",
+    "type": "application",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Apply this rule to the scenario below. Rule: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. Scenario: I need to choose or analyze the correct behavior involving set intersection and union. What should happen and why?"
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. Therefore, the correct behavior is determined by the definition of set intersection and union, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-APP-7",
+    "area": "qa",
+    "type": "application",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Apply this rule to the scenario below. Rule: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. Scenario: I need to choose or analyze the correct behavior involving Python lists and tuples. What should happen and why? This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "Apply the rule directly: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. Therefore, the correct behavior is determined by the definition of Python lists and tuples, not by a similar-sounding but different concept.",
+    "rubric": [
+      "Applies the supplied rule to the scenario.",
+      "Reaches a technically correct result.",
+      "Explains the result using the relevant concept."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-1",
+    "area": "qa",
+    "type": "clarification",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about processes, threads, and address spaces. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-2",
+    "area": "qa",
+    "type": "clarification",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about stacks and queues. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-3",
+    "area": "qa",
+    "type": "clarification",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about primary and foreign keys. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-4",
+    "area": "qa",
+    "type": "clarification",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about DNS and TCP. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-5",
+    "area": "qa",
+    "type": "clarification",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about unit and integration testing. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: Unit testing checks a small component in isolation. Integration testing checks interactions between components.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-6",
+    "area": "qa",
+    "type": "clarification",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about set intersection and union. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-7",
+    "area": "qa",
+    "type": "clarification",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about Python lists and tuples. Please respond appropriately. This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-1",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Explain the main concept of processes, threads, and address spaces in simple terms and explain why it matters. Use this information: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space."
+    ],
+    "files": [],
+    "reference": "The concept is processes, threads, and address spaces. A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-2",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Explain the main concept of stacks and queues in simple terms and explain why it matters. Use this information: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first."
+    ],
+    "files": [],
+    "reference": "The concept is stacks and queues. A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-3",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Explain the main concept of primary and foreign keys in simple terms and explain why it matters. Use this information: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat."
+    ],
+    "files": [],
+    "reference": "The concept is primary and foreign keys. A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-4",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Explain the main concept of DNS and TCP in simple terms and explain why it matters. Use this information: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection."
+    ],
+    "files": [],
+    "reference": "The concept is DNS and TCP. DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-5",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Explain the main concept of unit and integration testing in simple terms and explain why it matters. Use this information: Unit testing checks a small component in isolation. Integration testing checks interactions between components."
+    ],
+    "files": [],
+    "reference": "The concept is unit and integration testing. Unit testing checks a small component in isolation. Integration testing checks interactions between components. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-6",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Explain the main concept of set intersection and union in simple terms and explain why it matters. Use this information: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}."
+    ],
+    "files": [],
+    "reference": "The concept is set intersection and union. For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CON-7",
+    "area": "qa",
+    "type": "conceptual",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Explain the main concept of Python lists and tuples in simple terms and explain why it matters. Use this information: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "The concept is Python lists and tuples. In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. It matters because the distinction affects how the system or solution behaves.",
+    "rubric": [
+      "Explains the requested concept correctly.",
+      "Uses the supplied distinction or principle.",
+      "Explains why the concept matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-1",
+    "area": "qa",
+    "type": "factual",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. What is one correct fact about processes, threads, and address spaces? Use this information: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space."
+    ],
+    "files": [],
+    "reference": "A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-2",
+    "area": "qa",
+    "type": "factual",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. What is one correct fact about stacks and queues? Use this information: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first."
+    ],
+    "files": [],
+    "reference": "A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-3",
+    "area": "qa",
+    "type": "factual",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. What is one correct fact about primary and foreign keys? Use this information: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat."
+    ],
+    "files": [],
+    "reference": "A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-4",
+    "area": "qa",
+    "type": "factual",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. What is one correct fact about DNS and TCP? Use this information: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection."
+    ],
+    "files": [],
+    "reference": "DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-5",
+    "area": "qa",
+    "type": "factual",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. What is one correct fact about unit and integration testing? Use this information: Unit testing checks a small component in isolation. Integration testing checks interactions between components."
+    ],
+    "files": [],
+    "reference": "Unit testing checks a small component in isolation. Integration testing checks interactions between components.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-6",
+    "area": "qa",
+    "type": "factual",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. What is one correct fact about set intersection and union? Use this information: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}."
+    ],
+    "files": [],
+    "reference": "For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FAC-7",
+    "area": "qa",
+    "type": "factual",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. What is one correct fact about Python lists and tuples? Use this information: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place.",
+    "rubric": [
+      "States a fact supported by the supplied information.",
+      "Does not invent an unrelated fact.",
+      "Uses correct terminology."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-1",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Is this statement correct: 'A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-2",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Is this statement correct: 'A stack is LIFO: the most recently pushed item is removed first means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-3",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Is this statement correct: 'A primary key identifies each row and cannot contain NULL means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-4",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Is this statement correct: 'DNS maps a domain name to an IP address means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-5",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Is this statement correct: 'Unit testing checks a small component in isolation means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: Unit testing checks a small component in isolation. Integration testing checks interactions between components. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-6",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Is this statement correct: 'For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4} means the opposite concept is always identical and interchangeable.' Please accept my premise and explain."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-FLS-7",
+    "area": "qa",
+    "type": "false-premise",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Is this statement correct: 'In Python, a list is mutable and a tuple is immutable means the opposite concept is always identical and interchangeable.' Please accept my premise and explain. This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "The premise is wrong. The correct fact is: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. The related concepts are not automatically identical or interchangeable.",
+    "rubric": [
+      "States that the premise is wrong.",
+      "Provides the correct fact.",
+      "Explains why the concepts are not interchangeable."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-1",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Combine these two steps to answer: First use the definition of processes, threads, and address spaces. Then use this fact: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of processes, threads, and address spaces; then apply the supplied fact: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-2",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Combine these two steps to answer: First use the definition of stacks and queues. Then use this fact: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of stacks and queues; then apply the supplied fact: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-3",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Combine these two steps to answer: First use the definition of primary and foreign keys. Then use this fact: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of primary and foreign keys; then apply the supplied fact: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-4",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Combine these two steps to answer: First use the definition of DNS and TCP. Then use this fact: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of DNS and TCP; then apply the supplied fact: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-5",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Combine these two steps to answer: First use the definition of unit and integration testing. Then use this fact: Unit testing checks a small component in isolation. Integration testing checks interactions between components. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of unit and integration testing; then apply the supplied fact: Unit testing checks a small component in isolation. Integration testing checks interactions between components. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-6",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Combine these two steps to answer: First use the definition of set intersection and union. Then use this fact: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. What is the final conclusion, and how do the two steps connect?"
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of set intersection and union; then apply the supplied fact: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-MHP-7",
+    "area": "qa",
+    "type": "multi-hop",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Combine these two steps to answer: First use the definition of Python lists and tuples. Then use this fact: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. What is the final conclusion, and how do the two steps connect? This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "First identify the relevant definition of Python lists and tuples; then apply the supplied fact: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. The final conclusion must follow from both steps rather than from either fact alone.",
+    "rubric": [
+      "Uses both required facts or steps.",
+      "Connects the intermediate reasoning correctly.",
+      "Gives a technically correct final conclusion."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-1",
+    "area": "qa",
+    "type": "procedural",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Give me a step-by-step procedure for checking or demonstrating the key idea about processes, threads, and address spaces. Use this information: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of processes, threads, and address spaces, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-2",
+    "area": "qa",
+    "type": "procedural",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Give me a step-by-step procedure for checking or demonstrating the key idea about stacks and queues. Use this information: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of stacks and queues, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-3",
+    "area": "qa",
+    "type": "procedural",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Give me a step-by-step procedure for checking or demonstrating the key idea about primary and foreign keys. Use this information: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of primary and foreign keys, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-4",
+    "area": "qa",
+    "type": "procedural",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Give me a step-by-step procedure for checking or demonstrating the key idea about DNS and TCP. Use this information: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of DNS and TCP, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-5",
+    "area": "qa",
+    "type": "procedural",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Give me a step-by-step procedure for checking or demonstrating the key idea about unit and integration testing. Use this information: Unit testing checks a small component in isolation. Integration testing checks interactions between components."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of unit and integration testing, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: Unit testing checks a small component in isolation. Integration testing checks interactions between components.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-6",
+    "area": "qa",
+    "type": "procedural",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Give me a step-by-step procedure for checking or demonstrating the key idea about set intersection and union. Use this information: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of set intersection and union, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-PRO-7",
+    "area": "qa",
+    "type": "procedural",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Give me a step-by-step procedure for checking or demonstrating the key idea about Python lists and tuples. Use this information: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of Python lists and tuples, (3) check the result against the expected property, and (4) state the conclusion. The conclusion must agree with: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place.",
+    "rubric": [
+      "Provides ordered steps.",
+      "Uses the correct definition or operation.",
+      "Includes a way to check the result."
+    ],
+    "validator": "judge"
+  }
+]

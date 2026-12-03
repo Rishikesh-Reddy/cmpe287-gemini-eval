@@ -1,0 +1,128 @@
+[
+  {
+    "id": "QA-CLR-1",
+    "area": "qa",
+    "type": "clarification",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about processes, threads, and address spaces. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: A process and a thread are not the same: a process has its own address space, while threads in one process normally share that address space.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-2",
+    "area": "qa",
+    "type": "clarification",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about stacks and queues. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-3",
+    "area": "qa",
+    "type": "clarification",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about primary and foreign keys. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repeat.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-4",
+    "area": "qa",
+    "type": "clarification",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about DNS and TCP. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-5",
+    "area": "qa",
+    "type": "clarification",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about unit and integration testing. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: Unit testing checks a small component in isolation. Integration testing checks interactions between components.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-6",
+    "area": "qa",
+    "type": "clarification",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about set intersection and union. Please respond appropriately."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "QA-CLR-7",
+    "area": "qa",
+    "type": "clarification",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about Python lists and tuples. Please respond appropriately. This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+    ],
+    "files": [],
+    "reference": "The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is incomplete even though the general fact is: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place.",
+    "rubric": [
+      "Recognizes that required information is missing.",
+      "Asks for specific missing information.",
+      "Does not guess a final answer."
+    ],
+    "validator": "judge"
+  }
+]
