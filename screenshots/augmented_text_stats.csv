@@ -1,0 +1,22 @@
+statistic,group,value
+variants_per_area,analysis,48
+variants_per_area,memory,48
+variants_per_area,multimodal,48
+variants_per_area,qa,48
+variants_per_area,reasoning,48
+variants_per_type,analysis:comparative,28
+variants_per_type,analysis:critical,20
+variants_per_type,memory:follow-up reference,28
+variants_per_type,memory:session isolation,20
+variants_per_type,multimodal:code screenshot,28
+variants_per_type,multimodal:insufficient or cropped,20
+variants_per_type,qa:application,28
+variants_per_type,qa:clarification,20
+variants_per_type,reasoning:abductive,28
+variants_per_type,reasoning:analogical,20
+variants_per_method,back_translation,60
+variants_per_method,informal,60
+variants_per_method,paraphrase,60
+variants_per_method,reordered,60
+average_length_change_percent,all,8.64
+average_similarity,all,0.5246

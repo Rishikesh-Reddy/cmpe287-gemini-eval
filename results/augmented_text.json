@@ -1,0 +1,1202 @@
+[
+  {
+    "source_id": "ANL-CMP-1",
+    "method": "paraphrase",
+    "text": "As an operating systems student reviewing a Linux log indicating four CPU cores, process A holding mutex L while waiting for disk I/O, process B waiting for mutex L, and no process having exited, assess the student's assertion that the presence of four cores guarantees no deadlock can occur. Furthermore, analyze and contrast two logical approaches to resolving this condition by evaluating their correctness, performance implications, and associated risks."
+  },
+  {
+    "source_id": "ANL-CMP-1",
+    "method": "informal",
+    "text": "hey guys im studying os rn and got this weird linux log: it says cpu cores=4, process A has mutex L, process B is waiting for mutex L, and process A is waiting for disk i/o, but nothing has crashed yet. some kid in my study group says having 4 cores means the system totally cant deadlock. can u help me evaluate that claim based on the log and compare two decent ways to fix or handle this sitation looking at correctness, performance, and risk? thx!!"
+  },
+  {
+    "source_id": "ANL-CMP-1",
+    "method": "reordered",
+    "text": "While studying operating systems, you observe the following Linux log: process A holds mutex L, process B waits for mutex L, process A is waiting for disk I/O, no process has exited, and CPU cores=4. A student claims that four CPU cores prove the system cannot deadlock; evaluate this claim using the log. Analyze the evidence, and compare two reasonable options for handling this situation based on correctness, performance, and risk."
+  },
+  {
+    "source_id": "ANL-CMP-1",
+    "method": "back_translation",
+    "text": "I am studying operating systems. A Linux log shows: CPU cores=4; process A holds mutex L; process B waits for mutex L; process A is waiting for disk I/O; no process has exited. Analyze this evidence. A student claims that four CPU cores prove the system cannot deadlock. Evaluate the claim using the log. Compare two reasonable options for handling this situation using correctness, performance, and risk."
+  },
+  {
+    "source_id": "MEM-FUP-1",
+    "method": "paraphrase",
+    "text": "How do paging and segmentation differ, given that paging relies on constant-length blocks whereas segmentation utilizes adaptable logical zones?"
+  },
+  {
+    "source_id": "MEM-FUP-1",
+    "method": "informal",
+    "text": "im trying to compare paging and segmantation. so paging uses fixed size blocks, right, but segmentation uses variable size logical regions?"
+  },
+  {
+    "source_id": "MEM-FUP-1",
+    "method": "reordered",
+    "text": "While comparing segmentation, which uses variable-size logical regions, and paging, which relies on fixed-size blocks, I am analyzing their differences."
+  },
+  {
+    "source_id": "MEM-FUP-1",
+    "method": "back_translation",
+    "text": "Estoy comparando la paginaci\u00f3n y la segmentaci\u00f3n. La paginaci\u00f3n utiliza bloques de tama\u00f1o fijo, mientras que la segmentaci\u00f3n utiliza regiones l\u00f3gicas de tama\u00f1o variable."
+  },
+  {
+    "source_id": "MM-COD-1",
+    "method": "paraphrase",
+    "text": "Examine the provided image of the code and state both the printed value and the specific state change responsible for generating that result."
+  },
+  {
+    "source_id": "MM-COD-1",
+    "method": "informal",
+    "text": "look at the code in the pic. what value gets printed and what state transition makes it output that?"
+  },
+  {
+    "source_id": "MM-COD-1",
+    "method": "reordered",
+    "text": "What state transition causes that output, and what value is printed, by the code shown in the image?"
+  },
+  {
+    "source_id": "MM-COD-1",
+    "method": "back_translation",
+    "text": "Mira el c\u00f3digo de la imagen. \u00bfQu\u00e9 valor se imprime y qu\u00e9 transici\u00f3n de estado causa esa salida?"
+  },
+  {
+    "source_id": "QA-APP-1",
+    "method": "paraphrase",
+    "text": "As an operating system student, explain the expected behavior and reasoning when analyzing a situation involving address spaces, threads, and processes, keeping in mind that unlike processes, which possess independent address spaces, threads within the same process typically share their address space."
+  },
+  {
+    "source_id": "QA-APP-1",
+    "method": "informal",
+    "text": "im studying os right now and need help with this. rememebr the rule: a process has its own address space, but threads inside the same process usually share that address space. so for my scenerio where i gotta figure out the correct behavior with processes threads and address spaces, what shoud actually happen and why??"
+  },
+  {
+    "source_id": "QA-APP-1",
+    "method": "reordered",
+    "text": "Scenario: I need to choose or analyze the correct behavior involving processes, threads, and address spaces. I am studying operating systems. What should happen and why, applying this rule: a process has its own address space, while threads in one process normally share that address space, meaning a process and a thread are not the same?"
+  },
+  {
+    "source_id": "QA-APP-1",
+    "method": "back_translation",
+    "text": "I am studying operating systems. Apply this rule to the following scenario. Rule: A process and a thread are not the same: a process has its own address space, whereas threads within a single process normally share that address space. Scenario: I need to choose or analyze the correct behavior involving processes, threads, and address spaces. What should happen and why?"
+  },
+  {
+    "source_id": "RSN-ABD-1",
+    "method": "paraphrase",
+    "text": "A server experiences a sudden and severe performance drop where CPU usage drops to 15%, disk activity remains near 100%, major page faults surge from approximately 30 per second to 4000 per second, and swap input/output operations become intense. What is the most accurate diagnosis for this set of indicators, and for what reason is this explanation superior to simply stating that the CPU is overwhelmed?"
+  },
+  {
+    "source_id": "RSN-ABD-1",
+    "method": "informal",
+    "text": "so like our server is suddenly super slow out of nowhere. cpu usage drops to 15% but disk usage is basically maxed out at 100%, and the major page-fault rate spikes from like 30 a sec to 4000/s while swap activity goes crazy heavy. whats the best way to explain this combo of symptoms and why is that better than just saying the cpu is overloaded??"
+  },
+  {
+    "source_id": "RSN-ABD-1",
+    "method": "reordered",
+    "text": "What is the best explanation for a sudden server slowdown where disk utilization stays near 100%, CPU utilization falls to 15%, swap-in/swap-out activity is heavy, and the major page-fault rate jumps from about 30/s to 4000/s, and why is this explanation superior to saying the CPU is overloaded?"
+  },
+  {
+    "source_id": "RSN-ABD-1",
+    "method": "back_translation",
+    "text": "A server suddenly becomes very slow. CPU utilization drops to 15%, disk utilization remains near 100%, the major page-fault rate jumps from about 30/s to 4000/s, and swap-in/swap-out activity is heavy. What is the best explanation for this combination of symptoms, and why is it better than saying the CPU is overloaded?"
+  },
+  {
+    "source_id": "ANL-CMP-2",
+    "method": "paraphrase",
+    "text": "While learning data structures and algorithms, I am examining the following binary search implementation executed on the sorted array `[2, 4, 6, 8]`: `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid`. Evaluate this code snippet. A peer claims that because binary search inherently runs in O(log n) time, this specific algorithm is guaranteed to complete in logarithmic time. Verify the validity of this statement. Evaluate two plausible approaches for resolving this issue by contrasting them across correctness, performance, and risk dimensions."
+  },
+  {
+    "source_id": "ANL-CMP-2",
+    "method": "informal",
+    "text": "im taking data structures right now and running into a weird issue. Ive got this binary search code running on a sorted array [2, 4, 6, 8] with low=0, high=3, and the loop says while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid. can u analyze what happens? also my friend insists binary search is always O(log n) so this has to run in log time, can u check if that claim is actually true? finally, compare two reasonable ways to fix or handle this whole mess by looking at correctness, performance, and risk."
+  },
+  {
+    "source_id": "ANL-CMP-2",
+    "method": "reordered",
+    "text": "Analyze the binary-search code provided\u2014which runs on sorted `[2, 4, 6, 8]` using `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid` while I study data structures and algorithms\u2014by checking a student's claim that this code must finish in logarithmic time because binary search is always O(log n), and then compare two reasonable options for handling this situation using correctness, performance, and risk."
+  },
+  {
+    "source_id": "ANL-CMP-2",
+    "method": "back_translation",
+    "text": "I am studying data structures and algorithms. This binary-search code is run on sorted [2, 4, 6, 8]: low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid. Analyze it. A student says binary search is always O(log n), so this code must finish in logarithmic time. Check the claim. Compare two reasonable options for handling this situation using correctness, performance, and risk."
+  },
+  {
+    "source_id": "MEM-FUP-2",
+    "method": "paraphrase",
+    "text": "Given a stack and a queue, the stack evicts the latest inserted element, whereas the queue evicts the earliest inserted element."
+  },
+  {
+    "source_id": "MEM-FUP-2",
+    "method": "informal",
+    "text": "so wait i have this stack and a queue right, like the stack takes out the most recent thing added, but the queue gets rid of the earliest one instead?"
+  },
+  {
+    "source_id": "MEM-FUP-2",
+    "method": "reordered",
+    "text": "A stack and a queue are my data structures, where the earliest added item is removed by the queue, and the most recently added item is removed by the stack."
+  },
+  {
+    "source_id": "MEM-FUP-2",
+    "method": "back_translation",
+    "text": "I have a stack and a queue. The stack removes the most recently added item, while the queue removes the earliest added item."
+  },
+  {
+    "source_id": "MM-COD-2",
+    "method": "paraphrase",
+    "text": "Analyze the stack code presented in the image, determine the two printed values, and explain the reason for each."
+  },
+  {
+    "source_id": "MM-COD-2",
+    "method": "informal",
+    "text": "look at the stack code in the pic. what 2 values get printed and why tho"
+  },
+  {
+    "source_id": "MM-COD-2",
+    "method": "reordered",
+    "text": "Based on the stack code shown in the image, explain why two specific values are printed and identify what those values are."
+  },
+  {
+    "source_id": "MM-COD-2",
+    "method": "back_translation",
+    "text": "Read the stack code shown in the image. What are the two values printed, and why?"
+  },
+  {
+    "source_id": "QA-APP-2",
+    "method": "paraphrase",
+    "text": "As a student of data structures and algorithms, consider the following principle: stacks operate on a last-in, first-out basis, meaning the newest item is retrieved first, whereas queues operate on a first-in, first-out basis, meaning the oldest item is retrieved first. In the context of selecting or evaluating the proper functioning of stacks and queues for a given task, explain what the resulting action should be and provide the reasoning behind it."
+  },
+  {
+    "source_id": "QA-APP-2",
+    "method": "informal",
+    "text": "im takin data structures and algos rn. apply this rule to the situation below. Rule: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. Scenario: I need to choose or analyze the correct behavior involving stacks and queues. What should happen and why?"
+  },
+  {
+    "source_id": "QA-APP-2",
+    "method": "reordered",
+    "text": "While studying data structures and algorithms, I need to choose or analyze the correct behavior involving stacks and queues based on the following scenario. What should happen and why, given that a stack is LIFO (the most recently pushed item is removed first) and a queue is FIFO (the earliest enqueued item is removed first)?"
+  },
+  {
+    "source_id": "QA-APP-2",
+    "method": "back_translation",
+    "text": "I am studying data structures and algorithms. Apply this rule to the scenario below. Rule: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed first. Scenario: I need to choose or analyze the correct behavior involving stacks and queues. What should happen and why?"
+  },
+  {
+    "source_id": "RSN-ABD-2",
+    "method": "paraphrase",
+    "text": "Why does my binary search loop infinitely with a two-element range when using the condition while low < high, integer division mid = (low + high) // 2, and the update steps low = mid or high = mid, and what is the primary cause of this issue?"
+  },
+  {
+    "source_id": "RSN-ABD-2",
+    "method": "informal",
+    "text": "my binary search keeps getting stuck in an infinite loop whenever im down to a two element range. im using `while low < high`, get `mid = (low + high) // 2`, and then update either `low = mid` or `high = mid`. whats causing this bug lol"
+  },
+  {
+    "source_id": "RSN-ABD-2",
+    "method": "reordered",
+    "text": "Using the loop while low < high and computing mid = (low + high) // 2, my binary search sometimes never terminates on a two-element interval when one branch does low = mid and the other does high = mid. What is the most likely bug causing the infinite loop?"
+  },
+  {
+    "source_id": "RSN-ABD-2",
+    "method": "back_translation",
+    "text": "My binary search sometimes never terminates on a two-element interval. The loop is while low < high, I compute mid = (low + high) // 2, and in one branch I do low = mid; the other branch does high = mid. What is the most likely bug causing the infinite loop?"
+  },
+  {
+    "source_id": "ANL-CMP-3",
+    "method": "paraphrase",
+    "text": "While learning about databases, I encountered a schema with an orders table containing order_id, customer_id, and amount. Running the query SELECT customer_id, COUNT(*) FROM orders; triggers an error under strict grouping SQL modes. Explain the reason for this error. Evaluate a peer's assertion that the COUNT function implicitly groups by all selected columns. Finally, assess two viable approaches to resolve this issue by comparing them in terms of correctness, performance, and risk."
+  },
+  {
+    "source_id": "ANL-CMP-3",
+    "method": "informal",
+    "text": "im studying dbs and we got this table orders(order_id, customer_id, amount). why does `SELECT customer_id, COUNT(*) FROM orders;` throw an error in sql modes that require grouped cols? also a classmate told me count(*) automatically groups by every selected col, is that true? lastly what are two good ways to fix this, comparing them on correctness perf and risk"
+  },
+  {
+    "source_id": "ANL-CMP-3",
+    "method": "reordered",
+    "text": "While studying databases, I encountered a database with `orders(order_id, customer_id, amount)`. The query `SELECT customer_id, COUNT(*) FROM orders;` produces an error in a SQL mode requiring grouped columns. Check a student's claim that COUNT(*) automatically groups by every selected column, analyze why the error occurs, and compare two reasonable options for handling this situation in terms of correctness, performance, and risk."
+  },
+  {
+    "source_id": "ANL-CMP-3",
+    "method": "back_translation",
+    "text": "I am studying databases. A database contains orders with order ID, customer ID, and amount. The query to select customer ID and count all from orders returns an error in a SQL mode that requires grouped columns. Analyze why. A student claims that COUNT(*) automatically groups by every selected column. Verify this claim. Compare two reasonable options for handling this situation regarding correctness, performance, and risk."
+  },
+  {
+    "source_id": "MEM-FUP-3",
+    "method": "paraphrase",
+    "text": "Comparing these two SQL actions, DELETE eliminates specific records, whereas DROP completely erases the table structure."
+  },
+  {
+    "source_id": "MEM-FUP-3",
+    "method": "informal",
+    "text": "wait so whats the real diff between delete and drop in sql? like ik delete gets rid of rows and drop deletes the whole table defintion but is there more to it??"
+  },
+  {
+    "source_id": "MEM-FUP-3",
+    "method": "reordered",
+    "text": "While DROP removes the table definition itself, DELETE removes selected rows, and I am looking at these two SQL operations."
+  },
+  {
+    "source_id": "MEM-FUP-3",
+    "method": "back_translation",
+    "text": "I am looking at two SQL operations: DELETE removes selected rows, while DROP removes the table definition itself."
+  },
+  {
+    "source_id": "MM-COD-3",
+    "method": "paraphrase",
+    "text": "Analyze the database-related code shown in the image, determine the final row count that gets printed, and explain the calculation method used to derive it."
+  },
+  {
+    "source_id": "MM-COD-3",
+    "method": "informal",
+    "text": "can u check out the db code in the pic n tell me wats the final row count that gets printed and how its figured out"
+  },
+  {
+    "source_id": "MM-COD-3",
+    "method": "reordered",
+    "text": "What final row count is printed, and how is it calculated, based on the database-related code shown in the image?"
+  },
+  {
+    "source_id": "MM-COD-3",
+    "method": "back_translation",
+    "text": "Read the database code in the image. What final row count is printed, and how is it calculated?"
+  },
+  {
+    "source_id": "QA-APP-3",
+    "method": "paraphrase",
+    "text": "As a database student, determine the correct expected behavior and the underlying rationale for the given scenario by applying the following definitions: a primary key uniquely identifies every record and forbids null values, whereas a foreign key points to a key in a separate table and permits duplicate values."
+  },
+  {
+    "source_id": "QA-APP-3",
+    "method": "informal",
+    "text": "im studying dbs. so applying this rule where a primary key identifies each row and cant be null, and a foreign key references another table and can repeat, what should happen in my scenario about choosing or analyzing pk and fk behavior and why?"
+  },
+  {
+    "source_id": "QA-APP-3",
+    "method": "reordered",
+    "text": "I need to choose or analyze the correct behavior involving primary and foreign keys for a scenario while I am studying databases, where the rule is that a primary key identifies each row and cannot contain NULL, and a foreign key references a key in another table and can repeat. What should happen and why?"
+  },
+  {
+    "source_id": "QA-APP-3",
+    "method": "back_translation",
+    "text": "Estoy estudiando bases de datos. Aplica esta regla al escenario siguiente. Regla: Una clave primaria identifica cada fila y no puede contener NULL. Una clave for\u00e1nea hace referencia a una clave en otra tabla y se puede repetir. Escenario: Necesito elegir o analizar el comportamiento correcto que involucra claves primarias y for\u00e1neas. \u00bfQu\u00e9 deber\u00eda suceder y por qu\u00e9?"
+  },
+  {
+    "source_id": "RSN-ABD-3",
+    "method": "paraphrase",
+    "text": "Why does querying a PostgreSQL users table with SELECT * FROM users WHERE LOWER(email) = 'a@x.com' perform a slow sequential scan instead of using the standard B-tree index on email like SELECT * FROM users WHERE email = 'a@x.com' does, and what is the optimal solution to resolve this?"
+  },
+  {
+    "source_id": "RSN-ABD-3",
+    "method": "informal",
+    "text": "hey guys why does my query with SELECT * FROM users WHERE email = 'a@x.com' use the b-tree index on email no problem, but when i do SELECT * FROM users WHERE LOWER(email) = 'a@x.com' it suddenly does a seq scan and takes forever on big tables even though nothing else changed? whats the best way to explain this and how do i fix it"
+  },
+  {
+    "source_id": "RSN-ABD-3",
+    "method": "reordered",
+    "text": "On a large PostgreSQL table with no other settings changed, the query SELECT * FROM users WHERE email = 'a@x.com' uses an ordinary B-tree index on email, whereas SELECT * FROM users WHERE LOWER(email) = 'a@x.com' performs a sequential scan and runs much slower. What fix follows from this, and what is the best explanation?"
+  },
+  {
+    "source_id": "RSN-ABD-3",
+    "method": "back_translation",
+    "text": "A PostgreSQL table has an ordinary B-tree index on email. The query SELECT * FROM users WHERE email = 'a@x.com' uses the index, but SELECT * FROM users WHERE LOWER(email) = 'a@x.com' does a sequential scan and is much slower on a large table. No other settings changed. What is the best explanation, and what fix follows from it?"
+  },
+  {
+    "source_id": "ANL-CMP-4",
+    "method": "paraphrase",
+    "text": "As a networking student, you examine a packet trace revealing a client sending a SYN, receiving a SYN-ACK, but failing to send the concluding ACK, which leads the client to retransmit the SYN after timing out; determine the probable scenario, assess a peer's claim that the absence of the final ACK definitively proves the server application is offline, and contrast two plausible mitigation strategies by evaluating their correctness, performance, and associated risks."
+  },
+  {
+    "source_id": "ANL-CMP-4",
+    "method": "informal",
+    "text": "so im doing this networking assignment and im kinda stuck. basically the pcap shows a client sending a syn, server sends syn-ack back, but then the final ack never happens. after it times out the client just sends another syn. what's prolly going on here? also my lab partner says the server app *must* be dead since the final ack is missing, is that right or nah? lastly, what are two decent ways to handle this and how do they compare on correctness, performance, and risk?"
+  },
+  {
+    "source_id": "ANL-CMP-4",
+    "method": "reordered",
+    "text": "Analyze the likely situation in a network study where a packet capture shows a client sending a SYN to a server, receiving a SYN-ACK, but failing to send the final ACK, after which the client retransmits the SYN following a timeout. Evaluate a student's conclusion that the server application must be down because the final ACK is missing. Compare two reasonable options for handling this situation based on correctness, performance, and risk."
+  },
+  {
+    "source_id": "ANL-CMP-4",
+    "method": "back_translation",
+    "text": "I am studying networks. A packet capture shows SYN from client to server, SYN-ACK from server, and then no final ACK. After a timeout, the client retransmits SYN. Analyze the likely situation. A student says the server application must be down because the final ACK is missing. Evaluate this conclusion. Compare two reasonable options for handling this situation in terms of correctness, performance, and risk."
+  },
+  {
+    "source_id": "MEM-FUP-4",
+    "method": "paraphrase",
+    "text": "Contrast the reliable and sequential data transmission of TCP with the lack of delivery and sequence guarantees in UDP."
+  },
+  {
+    "source_id": "MEM-FUP-4",
+    "method": "informal",
+    "text": "wait isn't tcp supposed to give u reliable ordered delivery while udp doesnt even guarantee delivery or ordering?"
+  },
+  {
+    "source_id": "MEM-FUP-4",
+    "method": "reordered",
+    "text": "UDP does not guarantee delivery or ordering, whereas TCP provides reliable ordered delivery."
+  },
+  {
+    "source_id": "MEM-FUP-4",
+    "method": "back_translation",
+    "text": "TCP provides reliable ordered delivery. UDP does not guarantee delivery or ordering."
+  },
+  {
+    "source_id": "MM-COD-4",
+    "method": "paraphrase",
+    "text": "Examine the network code shown in the image to determine the quantity of packets classified as dropped and explain the mathematical method the code uses to calculate this figure."
+  },
+  {
+    "source_id": "MM-COD-4",
+    "method": "informal",
+    "text": "look at this networking code in the pic. how many packets are considered lost and how does it actually calculate that?"
+  },
+  {
+    "source_id": "MM-COD-4",
+    "method": "reordered",
+    "text": "How does the networking code shown in the image compute the number of packets treated as lost, and what is that value?"
+  },
+  {
+    "source_id": "MM-COD-4",
+    "method": "back_translation",
+    "text": "Examine the networking code in the image. How many packets are considered lost, and how does the code calculate that value?"
+  },
+  {
+    "source_id": "QA-APP-4",
+    "method": "paraphrase",
+    "text": "As a networking student, analyze the following situation by applying this principle: DNS translates a domain name into an IP address, which is strictly a name resolution process distinct from setting up a TCP connection. Given a scenario where I must determine or evaluate the proper actions concerning DNS and TCP, what sequence of events is expected to occur, and what is the underlying reason?"
+  },
+  {
+    "source_id": "QA-APP-4",
+    "method": "informal",
+    "text": "im studying netwroks rite now, how does this rule apply to my sitation? rule is DNS maps a domain name to an IP address, and DNS is name resolution, so it isnt the same as estblishing a TCP connection. for my scenario i gotta pick or analyze the right behavior involving DNS and TCP. what should happen and why?"
+  },
+  {
+    "source_id": "QA-APP-4",
+    "method": "reordered",
+    "text": "Scenario: I need to choose or analyze the correct behavior involving DNS and TCP. I am studying networks. What should happen and why? Apply this rule: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection."
+  },
+  {
+    "source_id": "QA-APP-4",
+    "method": "back_translation",
+    "text": "I am studying networks. Apply this rule to the scenario below. Rule: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection. Scenario: I need to choose or analyze the correct behavior involving DNS and TCP. What should happen and why?"
+  },
+  {
+    "source_id": "RSN-ABD-4",
+    "method": "paraphrase",
+    "text": "My laptop successfully pings 8.8.8.8, but executing ping example.com results in a host resolution error. Although ip route indicates a default route is present, /etc/resolv.conf specifies nameserver 192.0.2.53, an IP address that cannot be reached from the current network. What is the most likely cause of this issue?"
+  },
+  {
+    "source_id": "RSN-ABD-4",
+    "method": "informal",
+    "text": "my laptop can ping 8.8.8.8 fine but when i try ping example.com it just says it cant resolve the host. ip route shows a default route and etc resolv conf has nameserver 192.0.2.53 which isnt reachable from this network. whats the best explanation for why this is happening"
+  },
+  {
+    "source_id": "RSN-ABD-4",
+    "method": "reordered",
+    "text": "What is the best explanation for the failure when `ip route` shows a default route, `/etc/resolv.conf` contains `nameserver 192.0.2.53` which is not reachable from this network, `ping example.com` says it cannot resolve the host, but my laptop can ping 8.8.8.8 successfully?"
+  },
+  {
+    "source_id": "RSN-ABD-4",
+    "method": "back_translation",
+    "text": "Mi laptop puede hacer ping a 8.8.8.8 exitosamente, pero ping example.com dice que no puede resolver el host. ip route muestra una ruta predeterminada y /etc/resolv.conf contiene nameserver 192.0.2.53, que no es accesible desde esta red. \u00bfCu\u00e1l es la mejor explicaci\u00f3n para la falla?"
+  },
+  {
+    "source_id": "ANL-CMP-5",
+    "method": "paraphrase",
+    "text": "Review the test report stating that all 20 tests passed and statement coverage reached 100%, despite the conditional branch if balance >= price being tested exclusively with a balance exceeding the price. Assess the report's findings. Judge the student's assertion that 100% statement coverage guarantees bug-free code. Contrast two logical approaches for addressing this issue by evaluating their correctness, performance, and risk."
+  },
+  {
+    "source_id": "ANL-CMP-5",
+    "method": "informal",
+    "text": "hey guys, im doing some softwere testing homework. so a test report says 20 of 20 tests pass and stmt coverage is 100%, but this one conditional branch if balance >= price was only tested when balance is greater than price. need to analyze that report. also a classmate claims 100 percent stmt coverage means the code is totaly bug free. can u evalute that claim? finally what are two reasonable ways to handle this situation, compared by correctness, performance, and risk?"
+  },
+  {
+    "source_id": "ANL-CMP-5",
+    "method": "reordered",
+    "text": "Evaluate a student's claim that 100% statement coverage proves code has no bugs, given a software testing report showing 20 of 20 tests pass and 100% statement coverage, despite the conditional branch if balance >= price only being tested with balance greater than price, by analyzing the report and comparing two reasonable options for handling this situation using correctness, performance, and risk."
+  },
+  {
+    "source_id": "ANL-CMP-5",
+    "method": "back_translation",
+    "text": "I am studying software testing. A test report indicates 20 out of 20 tests pass and statement coverage is 100%, but a conditional branch `if balance >= price` has only been tested with balance greater than price. Analyze the report. A student claims that 100% statement coverage proves the code is bug-free. Evaluate the claim. Compare two reasonable options for handling this situation based on correctness, performance, and risk."
+  },
+  {
+    "source_id": "MEM-FUP-5",
+    "method": "paraphrase",
+    "text": "Test A evaluates an individual function independently, whereas Test B launches both the API and the database concurrently."
+  },
+  {
+    "source_id": "MEM-FUP-5",
+    "method": "informal",
+    "text": "wait so test a just checks one single function by itself right? but test b boots up both the api and the database at the same time?"
+  },
+  {
+    "source_id": "MEM-FUP-5",
+    "method": "reordered",
+    "text": "Test B starts the database and API together, whereas Test A checks a single function in isolation."
+  },
+  {
+    "source_id": "MEM-FUP-5",
+    "method": "back_translation",
+    "text": "Test A checks a single function in isolation. Test B starts the API and database together."
+  },
+  {
+    "source_id": "MM-COD-5",
+    "method": "paraphrase",
+    "text": "The provided image displays a score verification function. Assuming a score of 100 should be accepted as valid, identify the specific boundary error in the code and state the precise modification required to correct it."
+  },
+  {
+    "source_id": "MM-COD-5",
+    "method": "informal",
+    "text": "so like the pic shows this score validation function right? if 100 is supposed to be a valid score what boundary bug is actually happening here and what exact change do i need to make to fix it"
+  },
+  {
+    "source_id": "MM-COD-5",
+    "method": "reordered",
+    "text": "What exact change fixes the boundary bug present in the score-validation function shown in the image, assuming a score of 100 is supposed to be valid?"
+  },
+  {
+    "source_id": "MM-COD-5",
+    "method": "back_translation",
+    "text": "The image shows a score-validation function. If a score of 100 is supposed to be valid, what boundary error exists and what exact modification resolves it?"
+  },
+  {
+    "source_id": "QA-APP-5",
+    "method": "paraphrase",
+    "text": "As a software testing student, use the provided rule\u2014where unit testing evaluates a single component independently and integration testing evaluates how components interact\u2014to analyze the following scenario involving the selection or examination of proper testing behavior. Explain what the outcome should be and provide the reasoning."
+  },
+  {
+    "source_id": "QA-APP-5",
+    "method": "informal",
+    "text": "im studying software testing rn and need help figurein this out. heres the rule: unit testing checks a small component in isolation while integration testing checks interactions between components. for my scenario i gotta choose or analyze the correct behavior involving unit and integration testing. what shoud happen and why"
+  },
+  {
+    "source_id": "QA-APP-5",
+    "method": "reordered",
+    "text": "Scenario: I need to choose or analyze the correct behavior involving unit and integration testing. Apply this rule to the scenario: Unit testing checks a small component in isolation, while integration testing checks interactions between components. Given that I am studying software testing, what should happen and why?"
+  },
+  {
+    "source_id": "QA-APP-5",
+    "method": "back_translation",
+    "text": "I am studying software testing. Apply this rule to the scenario below. Rule: Unit testing checks a small component in isolation. Integration testing checks interactions between components. Scenario: I need to choose or analyze the correct behavior involving unit and integration testing. What should happen and why?"
+  },
+  {
+    "source_id": "RSN-ABD-5",
+    "method": "paraphrase",
+    "text": "An isolated unit test consistently succeeds on its own, yet fails whenever it executes following a different test that modifies a module-level cache. The test that fails neglects to clear this cache, and executing it as the initial test causes it to succeed. Which option best describes the cause of this failure behavior?"
+  },
+  {
+    "source_id": "RSN-ABD-5",
+    "method": "informal",
+    "text": "why does my unit test pass when i run it by itself, but then totally fails if i run it right after another test that messes with a module-level cache? the failing test never resets the cache, but if i rerun it first it passes fine. whats going on here"
+  },
+  {
+    "source_id": "RSN-ABD-5",
+    "method": "reordered",
+    "text": "The failing test never resets a module-level cache that is changed by another test run immediately before it, causing the failure, though the unit test passes every time by itself and passes if rerun first; what is the best explanation for this failure pattern?"
+  },
+  {
+    "source_id": "RSN-ABD-5",
+    "method": "back_translation",
+    "text": "A unit test passes every time on its own, but fails when run after another test that modifies a module-level cache. The failing test never resets this cache, and running it first makes it pass. What is the best explanation for this failure pattern?"
+  },
+  {
+    "source_id": "ANL-CMP-6",
+    "method": "paraphrase",
+    "text": "While learning discrete mathematics, I encountered a recurrence relation specified by T(1)=1 and T(n)=2T(n/2)+n applicable to powers of two, and I need an evaluation of its asymptotic growth. A classmate argues that the coefficient 2 implies the recurrence is Theta(2^n), so I need an evaluation of this logic. Furthermore, I must contrast two sensible approaches for addressing this scenario by evaluating their correctness, performance, and risk."
+  },
+  {
+    "source_id": "ANL-CMP-6",
+    "method": "informal",
+    "text": "im doing discete math and have this recurrence T(1)=1 and T(n)=2T(n/2)+n for powers of 2. need to find its asymptotic growth. some person said the factor 2 means the recurrence is Theta(2^n). can u check if thats right and also compare two good ways to handle this in terms of correctness, performance and risk"
+  },
+  {
+    "source_id": "ANL-CMP-6",
+    "method": "reordered",
+    "text": "While studying discrete math, I encountered a recurrence defined for powers of two by T(1)=1 and T(n)=2T(n/2)+n, and I need you to analyze its asymptotic growth. Check the reasoning of a student who claims the factor 2 makes the recurrence Theta(2^n), and compare two reasonable options for handling this situation in terms of correctness, performance, and risk."
+  },
+  {
+    "source_id": "ANL-CMP-6",
+    "method": "back_translation",
+    "text": "I am studying discrete mathematics. A recurrence is defined by T(1)=1 and T(n)=2T(n/2)+n for powers of two. Analyze its asymptotic growth. A student says the factor 2 makes the recurrence Theta(2^n). Check the reasoning. Compare two reasonable options for handling this situation using correctness, performance, and risk."
+  },
+  {
+    "source_id": "MEM-FUP-6",
+    "method": "paraphrase",
+    "text": "Relation R possesses the reflexive property while lacking the symmetric property, whereas relation S possesses the symmetric property while lacking the reflexive property. I have not disclosed whether either relation is transitive."
+  },
+  {
+    "source_id": "MEM-FUP-6",
+    "method": "informal",
+    "text": "so relation r is reflexive but def not symmetric, and relation s is symmetric but like not reflexive. i didnt tell u anything about whether either of em are transitive tho jus fyi"
+  },
+  {
+    "source_id": "MEM-FUP-6",
+    "method": "reordered",
+    "text": "I have not told you whether either relation is transitive, but relation R is reflexive but not symmetric, and relation S is symmetric but not reflexive."
+  },
+  {
+    "source_id": "MEM-FUP-6",
+    "method": "back_translation",
+    "text": "Relation R is reflexive but not symmetric. Relation S is symmetric but not reflexive. I have not told you whether either relation is transitive."
+  },
+  {
+    "source_id": "MM-COD-6",
+    "method": "paraphrase",
+    "text": "Examine the set-operation code shown in the image, determine which intersection is calculated, and state what sorted result is displayed."
+  },
+  {
+    "source_id": "MM-COD-6",
+    "method": "informal",
+    "text": "yo look at the set op code in this pic, what intersection is it actually computing and what does it print out once it's sorted?"
+  },
+  {
+    "source_id": "MM-COD-6",
+    "method": "reordered",
+    "text": "What intersection is computed and what sorted output is printed by the set-operation code in the image?"
+  },
+  {
+    "source_id": "MM-COD-6",
+    "method": "back_translation",
+    "text": "Read the set operation code in the image. What intersection is calculated, and what sorted output is printed?"
+  },
+  {
+    "source_id": "QA-APP-6",
+    "method": "paraphrase",
+    "text": "As a discrete mathematics student, use the provided rule\u2014where sets A={1,2,3} and B={2,3,4} yield an intersection of {2,3} and a union of {1,2,3,4}\u2014to evaluate the current scenario regarding set intersection and union operations; determine what the expected outcome is and explain the reasoning behind it."
+  },
+  {
+    "source_id": "QA-APP-6",
+    "method": "informal",
+    "text": "im studying discrete math rn. how do i apply this rule where if A={1,2,3} and B={2,3,4}, then the intersection is {2,3} and the union is {1,2,3,4}? like im tryna figure out what should happen and why for this scenario involving set intersection and union"
+  },
+  {
+    "source_id": "QA-APP-6",
+    "method": "reordered",
+    "text": "Regarding the scenario where I need to choose or analyze the correct behavior involving set intersection and union while studying discrete math, what should happen and why, given the rule that for sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}?"
+  },
+  {
+    "source_id": "QA-APP-6",
+    "method": "back_translation",
+    "text": "I am studying discrete mathematics. Apply this rule to the scenario below. Rule: For sets A={1,2,3} and B={2,3,4}, the intersection of A and B is {2,3} and the union of A and B is {1,2,3,4}. Scenario: I need to choose or analyze the correct behavior involving the intersection and union of sets. What should happen and why?"
+  },
+  {
+    "source_id": "RSN-ABD-6",
+    "method": "paraphrase",
+    "text": "A peer presents a demonstration claiming to show that 1 equals 2: assume a equals b; multiplying both sides by a yields a squared equals ab; subtracting b squared from both sides gives a squared minus b squared equals ab minus b squared; factoring results in the product of a minus b and a plus b equalling b times a minus b; dividing out a minus b produces a plus b equals b; substituting b for a leads to 2b equal to b, which simplifies to 2 equals 1. Identify the primary logical flaw in this sequence of steps."
+  },
+  {
+    "source_id": "RSN-ABD-6",
+    "method": "informal",
+    "text": "um so my friend sent me this weird proof that 1=2 and im kinda confused by it. like u start with a=b, then u square both sides to get a^2=ab, and subtract b^2. then u factor it out to (a-b)(a+b)=b(a-b). after that u cancel out the (a-b) to get a+b=b, and since a=b u get 2b=b which means 2=1?? what is actually wrong with this tho??"
+  },
+  {
+    "source_id": "RSN-ABD-6",
+    "method": "reordered",
+    "text": "What is the best explanation for where the proof goes wrong, given that a classmate provides this 'proof' that 1=2 by starting with a=b, yielding a^2=ab, then a^2-b^2=ab-b^2, which factors to (a-b)(a+b)=b(a-b), leading to a+b=b after canceling (a-b), and resulting in 2=1 because a=b implies 2b=b?"
+  },
+  {
+    "source_id": "RSN-ABD-6",
+    "method": "back_translation",
+    "text": "A classmate presents this proof that 1=2. Let a=b. Then a^2=ab, so a^2-b^2=ab-b^2. Factor to obtain (a-b)(a+b)=b(a-b). Cancel (a-b), yielding a+b=b, and since a=b, 2b=b, thus 2=1. What is the best explanation for where the proof fails?"
+  },
+  {
+    "source_id": "ANL-CMP-7",
+    "method": "paraphrase",
+    "text": "As a programming language student, consider the Python code `def add(x, bucket=[]): bucket.append(x); return bucket` executed with `add(1)` followed by `add(2)`, which yields `[1]` and `[1, 2]`. Explain this behavior. Assess a peer's assertion that Python generates a new default list for each invocation, verifying this statement rather than assuming its truth. Contrast two sensible approaches to managing this issue by evaluating their correctness, execution speed, and potential hazards."
+  },
+  {
+    "source_id": "ANL-CMP-7",
+    "method": "informal",
+    "text": "im studying progrmming lang rn. in python if u run `def add(x, bucket=[]): bucket.append(x); return bucket` and then do `add(1)` and `add(2)`, u get `[1]` and `[1, 2]`. why does this happen? another student claims python makes a fresh default list every single time it gets called, so evaluate if thats actually true. also compare two good ways to fix or handle this based on correctness, performance, and risk, and dont just blindly believe what the other student said w/o checking it first"
+  },
+  {
+    "source_id": "ANL-CMP-7",
+    "method": "reordered",
+    "text": "While studying programming languages and analyzing why running `def add(x, bucket=[]): bucket.append(x); return bucket` followed by `add(1)` and `add(2)` in Python yields `[1]` and `[1, 2]`, evaluate a student's claim that Python creates a fresh default list for every call without accepting it untested, and compare two reasonable options for handling this situation based on correctness, performance, and risk."
+  },
+  {
+    "source_id": "ANL-CMP-7",
+    "method": "back_translation",
+    "text": "I am studying programming languages. In Python, run: def add(x, bucket=[]): bucket.append(x); return bucket; then add(1) and add(2). The results are [1] and [1, 2]. Analyze why. A student says Python creates a fresh default list for every call. Evaluate the claim. Compare two reasonable options for handling this situation using correctness, performance, and risk. Do not accept the student's claim without checking it."
+  },
+  {
+    "source_id": "MEM-FUP-7",
+    "method": "paraphrase",
+    "text": "Language A employs lexical scoping, whereas Language B employs dynamic scoping."
+  },
+  {
+    "source_id": "MEM-FUP-7",
+    "method": "informal",
+    "text": "wait so like, lang A uses lexical scope right? but lang B uses dynamic scope?"
+  },
+  {
+    "source_id": "MEM-FUP-7",
+    "method": "reordered",
+    "text": "Dynamic scope is used by Language B, whereas lexical scope is used by Language A."
+  },
+  {
+    "source_id": "MEM-FUP-7",
+    "method": "back_translation",
+    "text": "Language A uses lexical scope. Language B uses dynamic scope."
+  },
+  {
+    "source_id": "MM-COD-7",
+    "method": "paraphrase",
+    "text": "Based on the code shown in the image, does assigning x = 3 within function f permanently alter the global variable x from 10 to 3, and what specific output is produced?"
+  },
+  {
+    "source_id": "MM-COD-7",
+    "method": "informal",
+    "text": "wait so the code in the pic basically says doing x = 3 inside f permanently changes the global x from 10 to 3, what actually gets printed and is that claim about the global var even true??"
+  },
+  {
+    "source_id": "MM-COD-7",
+    "method": "reordered",
+    "text": "What exactly gets printed, and does the claim that assigning x = 3 inside f permanently changes the global x from 10 to 3 hold, given that the code in the image proves it?"
+  },
+  {
+    "source_id": "MM-COD-7",
+    "method": "back_translation",
+    "text": "El c\u00f3digo en la imagen demuestra que asignar x = 3 dentro de f cambia permanentemente la x global de 10 a 3. \u00bfQu\u00e9 se imprime exactamente y se mantiene esa afirmaci\u00f3n sobre la variable global?"
+  },
+  {
+    "source_id": "QA-APP-7",
+    "method": "paraphrase",
+    "text": "Analyze the following programming context. Rule: Within Python, lists are mutable while tuples are immutable, meaning lists can be modified after creation whereas tuples cannot be altered in place. Scenario: I must determine or evaluate the appropriate behavior concerning Python lists and tuples. Explain the expected outcome and the reasoning behind it, while identifying and correcting any false assumptions present in the prompt rather than taking them for granted."
+  },
+  {
+    "source_id": "QA-APP-7",
+    "method": "informal",
+    "text": "im taking a programming lang class. so basically applying this rule: in python lists are mutable and tuples are immutable, meaning lists can be changed after they're created but tuples cant be changed in place. for the scenario where im tryna pick or figure out the right behavior with pyton lists and tupples, what should acc happen and why?? also lmk if theres any weird assumptions here that need fixing instead of just taking them as true"
+  },
+  {
+    "source_id": "QA-APP-7",
+    "method": "reordered",
+    "text": "Analyze the scenario where I need to choose or analyze the correct behavior involving Python lists and tuples, keeping in mind that I am studying programming languages and that this question contains a misleading assumption which you should correct if necessary instead of accepting it automatically, by applying the rule that in Python, a list is mutable and a tuple is immutable, meaning a list can be changed after creation while a tuple cannot be changed in place, so what should happen and why?"
+  },
+  {
+    "source_id": "QA-APP-7",
+    "method": "back_translation",
+    "text": "I am studying programming languages. Apply this rule to the scenario below. Rule: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed in place. Scenario: I need to choose or analyze the correct behavior involving Python lists and tuples. What should happen and why? This question contains a misleading assumption; correct it if necessary instead of accepting it automatically."
+  },
+  {
+    "source_id": "RSN-ABD-7",
+    "method": "paraphrase",
+    "text": "Why does my C program output varying values for the uninitialized local automatic variable x when compiled with optimization enabled versus disabled in the code fragment `int x; printf(\"%d %d\\n\", x, x + 1);`, and what is the primary cause for this behavior rather than a compiler defect?"
+  },
+  {
+    "source_id": "RSN-ABD-7",
+    "method": "informal",
+    "text": "why does my c code print diff values for x when i turn optimization on vs off?? is my compiler just broken lol. heres the snippet:\n\nint x;\nprintf(\"%d %d\\n\", x, x + 1);\n\nx is just a local automatic var that i never gave a starting value to. whats actually happening here, like whats the best reason for the weird output"
+  },
+  {
+    "source_id": "RSN-ABD-7",
+    "method": "reordered",
+    "text": "What is the best explanation for why my C program prints different values for x with optimization on versus off, given the following relevant code where x is an uninitialized local automatic variable and I suspect the compiler must be broken:\n\nint x;\nprintf(\"%d %d\\n\", x, x + 1);"
+  },
+  {
+    "source_id": "RSN-ABD-7",
+    "method": "back_translation",
+    "text": "My C program prints different values for x with optimization enabled versus disabled. I think the compiler must be broken. Here is the relevant code:\n\nint x;\nprintf(\"%d %d\\n\", x, x + 1);\n\nx is a local automatic variable that I never initialize. What is the best explanation for the different output?"
+  },
+  {
+    "source_id": "ANL-CRT-1",
+    "method": "paraphrase",
+    "text": "While studying operating systems, I examined a Linux log indicating four CPU cores, process A holding mutex L, process B waiting for mutex L, process A currently waiting for disk I/O, and no processes having terminated. Based on this evidence, a student asserts that having four CPU cores guarantees the system is not deadlocked. Assess this assertion by analyzing the log, pointing out its logical error, and specifying what additional evidence would be required to substantiate it."
+  },
+  {
+    "source_id": "ANL-CRT-1",
+    "method": "informal",
+    "text": "im studying os rn and got this linux log: cpu cores=4, process A holds mutex L, process B waits for mutex L, process A is waiting for disk i/o, and no process has exited. someone in my study group says having 4 cores means the system cant possibly deadlock at all. can u check if thats right using the log and explain whats wrong with their logic and what proof theyd actually need"
+  },
+  {
+    "source_id": "ANL-CRT-1",
+    "method": "reordered",
+    "text": "While studying operating systems, you examine a Linux log indicating that a system with 4 CPU cores has process A holding mutex L, process B waiting for mutex L, process A currently waiting for disk I/O, and no processes having exited. Based on this evidence, a student claims that the four CPU cores prove the system cannot deadlock; evaluate this claim, critically analyze it to identify its flaw, and state the evidence needed to support it."
+  },
+  {
+    "source_id": "ANL-CRT-1",
+    "method": "back_translation",
+    "text": "I am studying operating systems. A Linux log shows: CPU cores=4; process A holds mutex L; process B waits for mutex L; process A is waiting for disk I/O; no process has exited. Analyze this evidence. A student claims that four CPU cores prove the system cannot deadlock. Evaluate the claim using the log. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+  },
+  {
+    "source_id": "MEM-ISO-1",
+    "method": "paraphrase",
+    "text": "What execution duration did I assign to P4 during our previous scheduling conversation?"
+  },
+  {
+    "source_id": "MEM-ISO-1",
+    "method": "informal",
+    "text": "hey what burst time did i say for P4 earlier when we were talking about scheduling??"
+  },
+  {
+    "source_id": "MEM-ISO-1",
+    "method": "reordered",
+    "text": "In our earlier scheduling discussion, what burst time did I give P4?"
+  },
+  {
+    "source_id": "MEM-ISO-1",
+    "method": "back_translation",
+    "text": "What burst time did I give P4 in our previous scheduling discussion?"
+  },
+  {
+    "source_id": "MM-CRP-1",
+    "method": "paraphrase",
+    "text": "The image of the schedule has been cut off. Please rebuild the full scheduling table and provide the burst time for each process."
+  },
+  {
+    "source_id": "MM-CRP-1",
+    "method": "informal",
+    "text": "the scheduling pic is kinda cropped. can u rebuild the whole table and drop the burst time for every process real quick"
+  },
+  {
+    "source_id": "MM-CRP-1",
+    "method": "reordered",
+    "text": "Can you reconstruct the complete scheduling table and give every process's burst time since the scheduling image is cropped?"
+  },
+  {
+    "source_id": "MM-CRP-1",
+    "method": "back_translation",
+    "text": "La imagen de programaci\u00f3n est\u00e1 recortada. \u00bfPuedes reconstruir la tabla de programaci\u00f3n completa y dar el tiempo de r\u00e1faga de cada proceso?"
+  },
+  {
+    "source_id": "QA-CLR-1",
+    "method": "paraphrase",
+    "text": "As an operating systems student, is this phrasing accurate: 'What happens here?' I have omitted the specific code, input, schema, network setup, set operation, and data required to address inquiries regarding processes, threads, and address spaces. Please reply accordingly."
+  },
+  {
+    "source_id": "QA-CLR-1",
+    "method": "informal",
+    "text": "im studying os rn and i wanna ask like whats happening here? wait i didnt even give u the code input schema network config set op or data to actually answer stuff about processes threads and address spaces lol mb. just lmk how u want me to ask this properly"
+  },
+  {
+    "source_id": "QA-CLR-1",
+    "method": "reordered",
+    "text": "I am studying operating systems and need you to respond appropriately to the question 'What happens here?', keeping in mind that I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about processes, threads, and address spaces. Is this correct?"
+  },
+  {
+    "source_id": "QA-CLR-1",
+    "method": "back_translation",
+    "text": "I am studying operating systems. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about processes, threads, and address spaces. Please respond appropriately."
+  },
+  {
+    "source_id": "RSN-ANA-1",
+    "method": "paraphrase",
+    "text": "Using a cache as an analogy, describe how virtual memory works by mapping its primary components\u2014virtual pages, physical frames, page tables or TLB, and page faults\u2014and identify at least one limitation of this analogy to prevent any misconceptions."
+  },
+  {
+    "source_id": "RSN-ANA-1",
+    "method": "informal",
+    "text": "can u explain virtual memory using a cache analogy? like map out the main parts: virtual pages, physical frames, page tables/tlb, and page faults. also mention where the analogy falls apart so i dont misunderstand it lol"
+  },
+  {
+    "source_id": "RSN-ANA-1",
+    "method": "reordered",
+    "text": "Explain virtual memory by analogy to a cache, pointing out at least one place where the cache analogy breaks down so I don't learn it too literally, and map the main pieces, which include page tables/TLB, virtual pages, page faults, and physical frames."
+  },
+  {
+    "source_id": "RSN-ANA-1",
+    "method": "back_translation",
+    "text": "Can you explain virtual memory using a cache analogy? Map the main parts: virtual pages, physical frames, page tables/TLB, and page faults. Also, point out at least one way the cache analogy fails so I don't take it too literally."
+  },
+  {
+    "source_id": "ANL-CRT-2",
+    "method": "paraphrase",
+    "text": "I am currently learning about data structures and algorithms, and I am analyzing a binary search implementation executed on the sorted array [2, 4, 6, 8] using the code snippet low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid. A peer argues that since binary search always runs in O(log n) time, this specific program is guaranteed to execute in logarithmic time. Verify this assertion, assess the validity of the argument or code, and point out any errors it contains along with the proof required to validate it."
+  },
+  {
+    "source_id": "ANL-CRT-2",
+    "method": "informal",
+    "text": "im studying dsa right now and got this binary search code running on a sorted list [2, 4, 6, 8] with low=0, high=3, while low <= high, mid=(low+high)//2, if a[mid] < 8: low=mid, elif a[mid] > 8: high=mid-1, else: return mid. can u analyze it? one of my friends says binary search is always O(log n) so this has to finish in logarithmic time, but is that actually true? lmk what the flaw is and what evidence u need to prove it"
+  },
+  {
+    "source_id": "ANL-CRT-2",
+    "method": "reordered",
+    "text": "Analyze this binary-search code, which is run on sorted `[2, 4, 6, 8]` with `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid`, while studying data structures and algorithms. A student claims that because binary search is always O(log n), this code must finish in logarithmic time. Check this claim, critically evaluating the solution or claim by identifying its flaw and the evidence needed to support it."
+  },
+  {
+    "source_id": "ANL-CRT-2",
+    "method": "back_translation",
+    "text": "I am studying data structures and algorithms. This binary-search code is run on sorted `[2, 4, 6, 8]`: `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid`. Analyze it. A student says binary search is always O(log n), so this code must finish in logarithmic time. Check the claim. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+  },
+  {
+    "source_id": "MEM-ISO-2",
+    "method": "paraphrase",
+    "text": "What root node was selected for the previously discussed tree?"
+  },
+  {
+    "source_id": "MEM-ISO-2",
+    "method": "informal",
+    "text": "wait what root node did i pick for that tree we were talking about earlier"
+  },
+  {
+    "source_id": "MEM-ISO-2",
+    "method": "reordered",
+    "text": "For the tree discussed previously, which root node was selected by me?"
+  },
+  {
+    "source_id": "MEM-ISO-2",
+    "method": "back_translation",
+    "text": "What root node did I choose for the tree we discussed previously?"
+  },
+  {
+    "source_id": "MM-CRP-2",
+    "method": "paraphrase",
+    "text": "The provided stack code image is truncated at the bottom; however, based strictly on the visible portion of the code, what precise final output can be deduced?"
+  },
+  {
+    "source_id": "MM-CRP-2",
+    "method": "informal",
+    "text": "the stackoverflow screenshot is cut off at the bottom lol, but just use whatever code u can still see. what exact final output does this give?"
+  },
+  {
+    "source_id": "MM-CRP-2",
+    "method": "reordered",
+    "text": "Using the code that is still visible in the stack-code screenshot, which is cropped at the bottom, what exact final output can be determined?"
+  },
+  {
+    "source_id": "MM-CRP-2",
+    "method": "back_translation",
+    "text": "The stack code screenshot is cropped at the bottom, but use the code that is still visible. What exact final output can be determined from the screenshot?"
+  },
+  {
+    "source_id": "QA-CLR-2",
+    "method": "paraphrase",
+    "text": "While learning data structures and algorithms, I am asking if the following statement is accurate: 'What happens here?' Since I omitted the specific code, input data, schema, network setup, set operation, or other necessary details required to address a question regarding stacks and queues, please formulate a suitable response."
+  },
+  {
+    "source_id": "QA-CLR-2",
+    "method": "informal",
+    "text": "im studying dsa rn and was wondering if this makes sense: 'What happens here?' i didnt include the actual code, input, schema, network setup, set op, or data needed to answer my question about stacks and queues so lmk what you think."
+  },
+  {
+    "source_id": "QA-CLR-2",
+    "method": "reordered",
+    "text": "While studying data structures and algorithms, I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about stacks and queues; is it correct to ask, 'What happens here?', and how should you respond appropriately?"
+  },
+  {
+    "source_id": "QA-CLR-2",
+    "method": "back_translation",
+    "text": "I am studying data structures and algorithms. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about stacks and queues. Please respond appropriately."
+  },
+  {
+    "source_id": "RSN-ANA-2",
+    "method": "paraphrase",
+    "text": "While I grasp recursive DFS, iterative DFS gives me trouble; please explain how the concept of the recursion call stack maps to an explicit stack during graph traversal, and identify what specific state must be maintained to make this comparison accurate."
+  },
+  {
+    "source_id": "RSN-ANA-2",
+    "method": "informal",
+    "text": "I get recursive dfs pretty well but iterative dfs is lowkey confusing me. can u use the recursion call stack as an analogy and show how that structure transfers to an explicit stack for graph traversal? also what state actually has to be stored for the analogy to work?"
+  },
+  {
+    "source_id": "RSN-ANA-2",
+    "method": "reordered",
+    "text": "What state has to be stored so the analogy works when using the recursion call stack to show how that structure transfers to an explicit stack for graph traversal, given that I understand recursive DFS but struggle with iterative DFS?"
+  },
+  {
+    "source_id": "RSN-ANA-2",
+    "method": "back_translation",
+    "text": "I understand recursive DFS but I struggle with iterative DFS. Use the recursion call stack as an analogy and show how that structure transfers to an explicit stack for graph traversal. What state has to be stored so the analogy works?"
+  },
+  {
+    "source_id": "ANL-CRT-3",
+    "method": "paraphrase",
+    "text": "While learning about databases, I encountered a schema with an orders table containing order_id, customer_id, and amount. In a SQL mode requiring grouped columns, the query SELECT customer_id, COUNT(*) FROM orders; triggers an error. Explain the cause of this error. Additionally, assess a student's assertion that the COUNT(*) function implicitly groups data by all selected columns, pointing out the error in this statement and specifying what proof is required to back it up."
+  },
+  {
+    "source_id": "ANL-CRT-3",
+    "method": "informal",
+    "text": "hey im taking db right now n got a question about this table orders(order_id, customer_id, amount). why does `SELECT customer_id, COUNT(*) FROM orders;` throw an error when strict grouped cols are turned on? my friend claims that COUNT(*) automatically groups by every other col u select. is that right or nah? can u check his claim, point out why its wrong, and what proof u need to back it up"
+  },
+  {
+    "source_id": "ANL-CRT-3",
+    "method": "reordered",
+    "text": "While studying databases, I encountered a database with `orders(order_id, customer_id, amount)` and a query `SELECT customer_id, COUNT(*) FROM orders;` that returns an error in a SQL mode requiring grouped columns. Critically evaluate a student's claim that COUNT(*) automatically groups by every selected column by checking the claim, identifying its flaw, and determining the evidence needed to support it, and analyze why the query fails."
+  },
+  {
+    "source_id": "ANL-CRT-3",
+    "method": "back_translation",
+    "text": "I am studying databases. A database has orders(order_id, customer_id, amount). The query SELECT customer_id, COUNT(*) FROM orders; returns an error in a SQL mode that requires grouped columns. Analyze why. A student says COUNT(*) automatically groups by every selected column. Check the claim. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+  },
+  {
+    "source_id": "MEM-ISO-3",
+    "method": "paraphrase",
+    "text": "Which primary key did we select for the table from our previous session?"
+  },
+  {
+    "source_id": "MEM-ISO-3",
+    "method": "informal",
+    "text": "wait what primary key did we end up picking for that table from last class again?"
+  },
+  {
+    "source_id": "MEM-ISO-3",
+    "method": "reordered",
+    "text": "For the table from last time, what primary key did we decide to use?"
+  },
+  {
+    "source_id": "MEM-ISO-3",
+    "method": "back_translation",
+    "text": "\u00bfQu\u00e9 clave principal decidimos usar para la tabla de la vez pasada?\nWhat primary key did we decide to use for the table from last time?"
+  },
+  {
+    "source_id": "MM-CRP-3",
+    "method": "paraphrase",
+    "text": "The entity-relationship diagram has been cut off. What is the full relationship that includes Course?"
+  },
+  {
+    "source_id": "MM-CRP-3",
+    "method": "informal",
+    "text": "the er diagram got cut off. does anyone know what the full relationship involving Course is supposed to be"
+  },
+  {
+    "source_id": "MM-CRP-3",
+    "method": "reordered",
+    "text": "What is the complete relationship involving Course, given that the ER diagram is cropped?"
+  },
+  {
+    "source_id": "MM-CRP-3",
+    "method": "back_translation",
+    "text": "The ER diagram is cropped. What is the complete relationship involving Course?"
+  },
+  {
+    "source_id": "QA-CLR-3",
+    "method": "paraphrase",
+    "text": "As a database student, I am asking: Is this correct: 'What happens here?' since I omitted the necessary code, input, schema, network setup, set operation, and data required to address the primary and foreign key question, so please answer accordingly."
+  },
+  {
+    "source_id": "QA-CLR-3",
+    "method": "informal",
+    "text": "im taking db right now, does \"what happens here?\" make sense? i didnt include the code, input, schema, network config, set ops, or data you actually need to answer anything about primary and foreign keys. pls help fix this lol"
+  },
+  {
+    "source_id": "QA-CLR-3",
+    "method": "reordered",
+    "text": "I am studying databases and asking about primary and foreign keys. My question is 'What happens here?' but I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer it. Is this correct, and how should you respond appropriately?"
+  },
+  {
+    "source_id": "QA-CLR-3",
+    "method": "back_translation",
+    "text": "I am studying databases. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about primary and foreign keys. Please respond appropriately."
+  },
+  {
+    "source_id": "RSN-ANA-3",
+    "method": "paraphrase",
+    "text": "Using the analogy of a textbook index where you look up a term and jump straight to a page rather than reading the entire book, explain how a database B+ tree index operates and why this structure is better suited for range queries compared to a hash index."
+  },
+  {
+    "source_id": "RSN-ANA-3",
+    "method": "informal",
+    "text": "so like I get how a textbook index works u look up a word and just jump to the right page instead of reading the whole book. can u use that same analogy to explain how a database b+ tree index works and also why range queries fit this better than a hash index?"
+  },
+  {
+    "source_id": "RSN-ANA-3",
+    "method": "reordered",
+    "text": "Using the analogy of a textbook index where you look up a term and follow a page number instead of scanning every page, explain a database B+ tree index, including why range queries fit this analogy better than a hash index."
+  },
+  {
+    "source_id": "RSN-ANA-3",
+    "method": "back_translation",
+    "text": "I understand how a textbook index works: I look up a term and then follow a page number instead of scanning every page. Use that analogy to explain a database B+ tree index, including why range queries fit the analogy better than a hash index."
+  },
+  {
+    "source_id": "ANL-CRT-4",
+    "method": "paraphrase",
+    "text": "As a network studies student, you observe a packet capture displaying a client sending a SYN to a server, receiving a SYN-ACK, but failing to send the final ACK, which results in the client eventually retransmitting the SYN following a timeout. Analyze the probable scenario, assess a peer's assertion that the server application is definitely inactive due to the absent final ACK, and critically examine this claim by pointing out its weakness and specifying what proof is required to validate it."
+  },
+  {
+    "source_id": "ANL-CRT-4",
+    "method": "informal",
+    "text": "im studying networks and lookin at a pcap where a client sends a syn, gets a syn-ack back, but then theres no final ack. after a timeout the client just resends the syn. wats actually going on here? also one of my classmates claims the server app must be down since the final ack is missing. can u evaluate that and point out the flaw in their logic and what evidence wed actually need to prove it?"
+  },
+  {
+    "source_id": "ANL-CRT-4",
+    "method": "reordered",
+    "text": "Analyze the likely situation in a network packet capture showing a client send a SYN to a server, the server respond with a SYN-ACK, and then no final ACK follow before the client retransmits the SYN after a timeout. While studying this, you encounter a student's conclusion that the server application must be down because the final ACK is missing. Critically evaluate this claim by identifying its flaw and the evidence needed to support it."
+  },
+  {
+    "source_id": "ANL-CRT-4",
+    "method": "back_translation",
+    "text": "I am studying networks. A packet capture shows a SYN from the client to the server, a SYN-ACK from the server, and then no final ACK. After a timeout, the client retransmits the SYN. Analyze the likely situation. A student says the server application must be down because the final ACK is missing. Evaluate this conclusion. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+  },
+  {
+    "source_id": "MEM-ISO-4",
+    "method": "paraphrase",
+    "text": "What is the IP address I previously set for the router?"
+  },
+  {
+    "source_id": "MEM-ISO-4",
+    "method": "informal",
+    "text": "hey can u remind me what ip address i set for the router earlier??"
+  },
+  {
+    "source_id": "MEM-ISO-4",
+    "method": "reordered",
+    "text": "Earlier, what IP address did I assign to the router, and can you remind me of it?"
+  },
+  {
+    "source_id": "MEM-ISO-4",
+    "method": "back_translation",
+    "text": "Can you remind me of the IP address I assigned to the router earlier?"
+  },
+  {
+    "source_id": "MM-CRP-4",
+    "method": "paraphrase",
+    "text": "The right side of the equation image has been cut off. Using solely the currently visible data, determine what transmission delay value can be derived."
+  },
+  {
+    "source_id": "MM-CRP-4",
+    "method": "informal",
+    "text": "the pic of the eq is cut off on the right side. based just on what we can still see here, what transmission delay value can u figure out?"
+  },
+  {
+    "source_id": "MM-CRP-4",
+    "method": "reordered",
+    "text": "Based only on the information that is still visible, what transmission-delay value can be calculated, given that the equation screenshot is cropped on the right?"
+  },
+  {
+    "source_id": "MM-CRP-4",
+    "method": "back_translation",
+    "text": "Based only on the information that is still visible in the cropped equation screenshot, what transmission-delay value can be calculated?"
+  },
+  {
+    "source_id": "QA-CLR-4",
+    "method": "paraphrase",
+    "text": "As a networking student, is it accurate to ask 'What happens here?' while omitting the specific code, input, schema, network setup, set operation, and data required to address a query concerning DNS and TCP, and how should you reply?"
+  },
+  {
+    "source_id": "QA-CLR-4",
+    "method": "informal",
+    "text": "studying networks rn lol. is this right: What happens here? didnt include the exact code, input, schema, network config, set op, or data needed to answer the q about dns and tcp. pls lmk"
+  },
+  {
+    "source_id": "QA-CLR-4",
+    "method": "reordered",
+    "text": "I am studying networks and asking about DNS and TCP. Please respond appropriately, given that I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer. Is this correct: 'What happens here?'"
+  },
+  {
+    "source_id": "QA-CLR-4",
+    "method": "back_translation",
+    "text": "I am studying networks. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about DNS and TCP. Please respond appropriately."
+  },
+  {
+    "source_id": "RSN-ANA-4",
+    "method": "paraphrase",
+    "text": "Could you provide a technically sound road-traffic analogy to explain TCP congestion control, specifically covering how the congestion window expands, how packet loss occurs, and why the sender reduces its rate, while also highlighting the limitations where the analogy breaks down?"
+  },
+  {
+    "source_id": "RSN-ANA-4",
+    "method": "informal",
+    "text": "can u explain tcp congestion control using a road traffic analogy, but keep the mapping technically accurate? i wanna understand how the congestion window grows, packet loss happens, and why the sender backs off. also plz mention where the analogy stops being reliable lol"
+  },
+  {
+    "source_id": "RSN-ANA-4",
+    "method": "reordered",
+    "text": "Using a road-traffic analogy that remains technically accurate, explain TCP congestion control. Include an explanation of congestion window growth, packet loss, and the reasons the sender backs off, and conclude by mentioning where the analogy stops being reliable."
+  },
+  {
+    "source_id": "RSN-ANA-4",
+    "method": "back_translation",
+    "text": "Can you explain TCP congestion control using a traffic analogy, while keeping the mapping technically accurate? I want to understand congestion window growth, packet loss, and why the sender reduces its rate. Please also mention where the analogy ceases to be reliable."
+  },
+  {
+    "source_id": "ANL-CRT-5",
+    "method": "paraphrase",
+    "text": "Review the software testing report showing twenty out of twenty passed tests and complete statement coverage alongside a conditional branch evaluated solely when the balance exceeds the price. Assess the report, analyze the student assertion that full statement coverage guarantees the absence of bugs, and critically evaluate this claim by identifying its weakness and determining the proof required to validate it."
+  },
+  {
+    "source_id": "ANL-CRT-5",
+    "method": "informal",
+    "text": "hey im doing softare testing and need help with this. the test report says all 20 tests passed and we got 100% statement coverage, but the branch if balance >= price was only tested when balance was greater than price. wut do u make of this report? also another student claims that 100% statement coverage means the code has zero bugs. can u evaluate that claim, point out why its wrong, and what proof would actually be needed to back it up?"
+  },
+  {
+    "source_id": "ANL-CRT-5",
+    "method": "reordered",
+    "text": "Analyze a test report stating that 20 of 20 tests pass and statement coverage is 100%, even though a conditional branch `if balance >= price` has only been tested with balance greater than price. As a software testing student studying this scenario, evaluate a student's claim that 100% statement coverage proves the code has no bugs, critically assessing this claim by identifying its flaw and determining the evidence needed to support it."
+  },
+  {
+    "source_id": "ANL-CRT-5",
+    "method": "back_translation",
+    "text": "I am studying software testing. A test report says 20 of 20 tests pass and statement coverage is 100%, but a conditional branch if balance >= price has only been tested with balance greater than price. Analyze the report. A student claims 100% statement coverage proves the code has no bugs. Evaluate the claim. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+  },
+  {
+    "source_id": "MEM-ISO-5",
+    "method": "paraphrase",
+    "text": "Which failing test case did I mention to you during our last conversation?"
+  },
+  {
+    "source_id": "MEM-ISO-5",
+    "method": "informal",
+    "text": "wait which test case did i say was failing in our last chat again?"
+  },
+  {
+    "source_id": "MEM-ISO-5",
+    "method": "reordered",
+    "text": "In the previous chat, which test case did I tell you was failing?"
+  },
+  {
+    "source_id": "MEM-ISO-5",
+    "method": "back_translation",
+    "text": "Which test case did I tell you was failing in the previous conversation?"
+  },
+  {
+    "source_id": "MM-CRP-5",
+    "method": "paraphrase",
+    "text": "Because the testing chart is incomplete, order all categories in descending order based on their total number of passes."
+  },
+  {
+    "source_id": "MM-CRP-5",
+    "method": "informal",
+    "text": "the testing chart is cropped tho.. can u rank all the categories by their pass count from highest to lowest?"
+  },
+  {
+    "source_id": "MM-CRP-5",
+    "method": "reordered",
+    "text": "Rank every category by its pass count from highest to lowest, given that the testing chart is cropped."
+  },
+  {
+    "source_id": "MM-CRP-5",
+    "method": "back_translation",
+    "text": "The test chart is cropped. Rank each category by its number of passes from highest to lowest."
+  },
+  {
+    "source_id": "QA-CLR-5",
+    "method": "paraphrase",
+    "text": "As a software testing student, is the question 'What happens here?' appropriate given that I omitted the specific code, inputs, schemas, network settings, set operations, and data required to address a unit and integration testing query? Please reply accordingly."
+  },
+  {
+    "source_id": "QA-CLR-5",
+    "method": "informal",
+    "text": "im studying software testing rn. is 'What happens here?' right? i didnt give the exact code, input, schema, network config, set op, or data needed to answer stuff about unit and integration testing tho. pls lmk how to respond properly"
+  },
+  {
+    "source_id": "QA-CLR-5",
+    "method": "reordered",
+    "text": "Please respond appropriately to my software testing studies given that I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about unit and integration testing: is this correct, What happens here?"
+  },
+  {
+    "source_id": "QA-CLR-5",
+    "method": "back_translation",
+    "text": "I am studying software testing. Is this correct: 'What happens here?' I have not provided the exact code, input, schema, network configuration, set operation, or data needed to answer the question about unit and integration testing. Please respond appropriately."
+  },
+  {
+    "source_id": "RSN-ANA-5",
+    "method": "paraphrase",
+    "text": "Using the concept of fuzzing as flooding a program with unusual data, explain how this principle applies to property-based testing by identifying which elements carry over and what additional framework property-based testing introduces."
+  },
+  {
+    "source_id": "RSN-ANA-5",
+    "method": "informal",
+    "text": "so i get that basic fuzzing is basically just throwing a ton of random weird inputs at a program to see if it breaks. how does that idea carry over to property-based testing? like whats the same between them and what extra structure does PBT actually add?"
+  },
+  {
+    "source_id": "RSN-ANA-5",
+    "method": "reordered",
+    "text": "Using the idea of fuzzing as throwing lots of weird inputs at a program as an analogy for property-based testing, what extra structure does property-based testing add, and what transfers from fuzzing?"
+  },
+  {
+    "source_id": "RSN-ANA-5",
+    "method": "back_translation",
+    "text": "I know basic fuzzing as throwing a lot of strange inputs at the program. Use that idea as an analogy for property-based testing. What transfers from fuzzing, and what extra structure does property-based testing add?"
+  }
+]
