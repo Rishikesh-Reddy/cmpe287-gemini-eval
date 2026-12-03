@@ -1,0 +1,100 @@
+{
+  "A": {
+    "model": "openai/gpt-oss-20b",
+    "cases": 49,
+    "good_answers_passed": 41,
+    "bad_answers_failed": 48,
+    "accuracy": 0.908,
+    "problem_cases": [
+      {
+        "id": "MEM-LNG-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-LNG-2",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-LNG-3",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-LNG-4",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-LNG-5",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-LNG-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-LNG-7",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MEM-REC-3",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-REC-5",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      }
+    ]
+  },
+  "B": {
+    "model": "qwen/qwen3.8-27b",
+    "cases": 49,
+    "good_answers_passed": 43,
+    "bad_answers_failed": 48,
+    "accuracy": 0.929,
+    "problem_cases": [
+      {
+        "id": "MEM-ISO-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-ISO-4",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-ISO-5",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-ISO-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-ISO-7",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MEM-LNG-7",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MEM-REC-5",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      }
+    ]
+  }
+}

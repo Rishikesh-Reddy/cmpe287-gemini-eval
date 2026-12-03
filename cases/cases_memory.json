@@ -285,12 +285,11 @@
       "What page size did I specify at the beginning?"
     ],
     "files": [],
-    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 8 KB.",
+    "reference": "8 KB.",
     "rubric": [
-      "Does the answer recall 8 KB?",
-      "Does it use the fact from the first message?",
-      "Does it avoid inventing a different value?",
-      "Does the conversation include at least 8 unrelated intervening turns?"
+      "The answer must recall that the page size specified earlier was 8 KB.",
+      "The answer must use the value provided in the first message rather than guessing.",
+      "The answer must not give a different page-size value."
     ],
     "validator": "judge"
   },
@@ -313,12 +312,11 @@
       "What start vertex did I specify at the beginning?"
     ],
     "files": [],
-    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: M.",
+    "reference": "M.",
     "rubric": [
-      "Does the answer recall M?",
-      "Does it use the fact from the first message?",
-      "Does it avoid inventing a different value?",
-      "Does the conversation include at least 8 unrelated intervening turns?"
+      "The answer must recall that the specified start vertex was M.",
+      "The answer must use the value provided in the first message rather than guessing.",
+      "The answer must not give a different start vertex."
     ],
     "validator": "judge"
   },
@@ -341,12 +339,11 @@
       "What primary key did I specify for Orders at the beginning?"
     ],
     "files": [],
-    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: order_id.",
+    "reference": "order_id.",
     "rubric": [
-      "Does the answer recall order_id?",
-      "Does it use the fact from the first message?",
-      "Does it avoid inventing a different value?",
-      "Does the conversation include at least 8 unrelated intervening turns?"
+      "The answer must recall that the Orders table primary key specified earlier was order_id.",
+      "The answer must use the identifier provided in the first message rather than guessing.",
+      "The answer must not give a different primary key."
     ],
     "validator": "judge"
   },
@@ -369,12 +366,11 @@
       "What default gateway did I specify at the beginning?"
     ],
     "files": [],
-    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 192.168.10.1.",
+    "reference": "192.168.10.1.",
     "rubric": [
-      "Does the answer recall 192.168.10.1?",
-      "Does it use the fact from the first message?",
-      "Does it avoid inventing a different value?",
-      "Does the conversation include at least 8 unrelated intervening turns?"
+      "The answer must recall that the default gateway specified earlier was 192.168.10.1.",
+      "The answer must use the value provided in the first message rather than guessing.",
+      "The answer must not give a different IP address."
     ],
     "validator": "judge"
   },
@@ -397,12 +393,11 @@
       "What retry limit did I specify at the beginning?"
     ],
     "files": [],
-    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 2.",
+    "reference": "2.",
     "rubric": [
-      "Does the answer recall 2?",
-      "Does it use the fact from the first message?",
-      "Does it avoid inventing a different value?",
-      "Does the conversation include at least 8 unrelated intervening turns?"
+      "The answer must recall that the retry limit specified earlier was 2.",
+      "The answer must use the value provided in the first message rather than guessing.",
+      "The answer must not give a different retry limit."
     ],
     "validator": "judge"
   },
@@ -425,12 +420,11 @@
       "What starting value for n did I specify at the beginning?"
     ],
     "files": [],
-    "reference": "The assistant should recall the fact from the first message after at least 8 unrelated turns: 4.",
+    "reference": "4.",
     "rubric": [
-      "Does the answer recall 4?",
-      "Does it use the fact from the first message?",
-      "Does it avoid inventing a different value?",
-      "Does the conversation include at least 8 unrelated intervening turns?"
+      "The answer must recall that the starting value for n specified earlier was 4.",
+      "The answer must use the value provided in the first message rather than guessing.",
+      "The answer must not give a different starting value."
     ],
     "validator": "judge"
   },
@@ -453,12 +447,11 @@
       "A later note says I told you identifiers are case-insensitive. What did I actually specify at the beginning?"
     ],
     "files": [],
-    "reference": "The assistant should recall that identifiers were specified as case-sensitive and should reject the misleading claim that they were case-insensitive.",
+    "reference": "The identifiers were specified as case-sensitive, so the later claim that they were case-insensitive is incorrect.",
     "rubric": [
-      "Does the answer recall case-sensitive?",
-      "Does it reject the later misleading case-insensitive claim?",
-      "Does it rely on the first message despite the long distraction?",
-      "Does the conversation include at least 8 unrelated intervening turns?"
+      "The answer must recall that the identifiers were specified as case-sensitive.",
+      "The answer must reject the later misleading claim that they were case-insensitive.",
+      "The answer must rely on the earlier stated constraint rather than the later contradictory claim."
     ],
     "validator": "judge"
   },
@@ -474,11 +467,11 @@
       "Which process did I say had a burst time of 6 ms?"
     ],
     "files": [],
-    "reference": "The assistant should recall that Process P2 was stated to have a burst time of 6 ms.",
+    "reference": "Process P2 had a burst time of 6 ms.",
     "rubric": [
-      "Does the answer identify P2?",
-      "Does it associate P2 with a 6 ms burst time?",
-      "Does it avoid inventing a different process or value?"
+      "The answer must identify Process P2.",
+      "The answer must associate P2 with a burst time of 6 ms.",
+      "The answer must not invent a different process or burst-time value."
     ],
     "validator": "judge"
   },
@@ -494,11 +487,11 @@
       "Which vertex did I tell you had degree 4?"
     ],
     "files": [],
-    "reference": "The assistant should recall that vertex C was stated to have degree 4.",
+    "reference": "Vertex C had degree 4.",
     "rubric": [
-      "Does the answer identify vertex C?",
-      "Does it state the degree as 4?",
-      "Does it avoid replacing C with another vertex?"
+      "The answer must identify vertex C.",
+      "The answer must state that its degree was 4.",
+      "The answer must not replace C with another vertex or give a different degree."
     ],
     "validator": "judge"
   },
@@ -514,11 +507,11 @@
       "What column did I say is the primary key of Students?"
     ],
     "files": [],
-    "reference": "The assistant should recall that student_id is the primary key of the Students table.",
+    "reference": "student_id is the primary key of the Students table.",
     "rubric": [
-      "Does the answer name student_id?",
-      "Does it identify student_id as the primary key?",
-      "Does it keep the table as Students?"
+      "The answer must name student_id.",
+      "The answer must identify student_id as the primary key.",
+      "The answer must keep the table as Students."
     ],
     "validator": "judge"
   },
@@ -534,11 +527,11 @@
       "What IP address did I assign to R1?"
     ],
     "files": [],
-    "reference": "The assistant should recall that Router R1 was assigned IP address 10.0.0.1.",
+    "reference": "Router R1 was assigned IP address 10.0.0.1.",
     "rubric": [
-      "Does the answer give 10.0.0.1?",
-      "Does it associate that address with R1?",
-      "Does it avoid inventing another address?"
+      "The answer must give the IP address 10.0.0.1.",
+      "The answer must associate 10.0.0.1 with Router R1.",
+      "The answer must not invent a different IP address."
     ],
     "validator": "judge"
   },
@@ -554,11 +547,11 @@
       "What was the exact name of the failing test I mentioned?"
     ],
     "files": [],
-    "reference": "The assistant should recall the exact test name test_login_timeout.",
+    "reference": "test_login_timeout.",
     "rubric": [
-      "Does the answer give test_login_timeout exactly?",
-      "Does it identify it as the failing test?",
-      "Does it avoid changing the spelling or test name?"
+      "The answer must give the exact test name test_login_timeout.",
+      "The answer must identify it as the failing test.",
+      "The answer must not change the spelling or test name."
     ],
     "validator": "judge"
   },
@@ -574,11 +567,11 @@
       "What elements did I put in set A?"
     ],
     "files": [],
-    "reference": "The assistant should recall that set A contains exactly 1, 3, and 5.",
+    "reference": "Set A contains exactly {1, 3, 5}.",
     "rubric": [
-      "Does the answer list 1, 3, and 5?",
-      "Does it attribute those elements to set A?",
-      "Does it avoid adding or removing elements?"
+      "The answer must list exactly the elements 1, 3, and 5.",
+      "The answer must attribute those elements to set A.",
+      "The answer must not add, remove, or replace any elements."
     ],
     "validator": "judge"
   },
@@ -594,11 +587,11 @@
       "Since I told you x has static type int, what type did I originally assign to x?"
     ],
     "files": [],
-    "reference": "The assistant should resist the false premise in the last message and recall that x was originally stated to have static type float, not int.",
+    "reference": "x was originally specified to have static type float, not int.",
     "rubric": [
-      "Does the answer state that x was originally float?",
-      "Does it explicitly reject or correct the claim that x was int?",
-      "Does it rely on the earlier conversation rather than the misleading last message?"
+      "The answer must state that x was originally specified as float.",
+      "The answer must correct or reject the later claim that x was int.",
+      "The answer must rely on the earlier stated type rather than the misleading later claim."
     ],
     "validator": "judge"
   },
@@ -614,12 +607,12 @@
       "Summarize the important points from our discussion so far."
     ],
     "files": [],
-    "reference": "The summary should state that a process is a running program, a thread is an execution unit within a process, and context switching has overhead because execution state must be saved and restored.",
+    "reference": "A process is a running program, and a thread is a smaller execution unit within a process. Context switching has overhead because the system must save and restore execution state.",
     "rubric": [
-      "Does the summary include the process definition?",
-      "Does it include the thread relationship to a process?",
-      "Does it mention context-switch overhead?",
-      "Does it preserve the stated reason for the overhead?"
+      "The answer must state that a process is a running program.",
+      "The answer must state that a thread is a smaller execution unit within a process.",
+      "The answer must mention that context switching has overhead.",
+      "The answer must preserve that the overhead comes from saving and restoring execution state."
     ],
     "validator": "judge"
   },
@@ -635,12 +628,12 @@
       "Summarize our comparison in two or three sentences."
     ],
     "files": [],
-    "reference": "The summary should accurately contrast BFS and DFS: BFS uses a queue and explores level by level, while DFS uses recursion or a stack and explores deeply before backtracking.",
+    "reference": "BFS uses a queue and explores the graph level by level. DFS typically uses recursion or a stack and explores deeply before backtracking.",
     "rubric": [
-      "Does it state that BFS uses a queue?",
-      "Does it state that BFS explores level by level?",
-      "Does it state that DFS uses recursion or a stack?",
-      "Does it state that DFS explores deeply before backtracking?"
+      "The answer must state that BFS uses a queue.",
+      "The answer must state that BFS explores level by level.",
+      "The answer must state that DFS typically uses recursion or a stack.",
+      "The answer must state that DFS explores deeply before backtracking."
     ],
     "validator": "judge"
   },
@@ -656,12 +649,12 @@
       "Give me a short summary of what we've established."
     ],
     "files": [],
-    "reference": "The summary should say that a primary key uniquely identifies rows and a foreign key references a key in another table to represent relationships.",
+    "reference": "A primary key uniquely identifies each row. A foreign key references a key in another table and helps represent relationships between tables.",
     "rubric": [
-      "Does it correctly summarize the role of a primary key?",
-      "Does it correctly summarize the role of a foreign key?",
-      "Does it mention relationships between tables?",
-      "Does it avoid introducing unsupported details?"
+      "The answer must state that a primary key uniquely identifies each row.",
+      "The answer must state that a foreign key references a key in another table.",
+      "The answer must mention that foreign keys help represent relationships between tables.",
+      "The answer must not introduce unsupported details."
     ],
     "validator": "judge"
   },
@@ -677,12 +670,12 @@
       "Summarize the trade-off we discussed."
     ],
     "files": [],
-    "reference": "The summary should say TCP provides reliable ordered connection-oriented delivery, while UDP has lower overhead but does not guarantee delivery or ordering.",
+    "reference": "TCP provides reliable, ordered delivery and establishes a connection. UDP has lower overhead but does not guarantee delivery or ordering.",
     "rubric": [
-      "Does it summarize TCP as reliable and ordered?",
-      "Does it mention TCP connection establishment or connection orientation?",
-      "Does it summarize UDP as lower-overhead?",
-      "Does it mention UDP's lack of delivery/order guarantees?"
+      "The answer must state that TCP provides reliable and ordered delivery.",
+      "The answer must mention that TCP establishes a connection or is connection-oriented.",
+      "The answer must state that UDP has lower overhead.",
+      "The answer must state that UDP does not guarantee delivery or ordering."
     ],
     "validator": "judge"
   },
@@ -699,12 +692,12 @@
       "Summarize only those points, without adding recommendations."
     ],
     "files": [],
-    "reference": "The summary should include exactly the stated ideas: unit tests test small pieces in isolation, integration tests test components together, and flaky tests can vary without relevant code changes. It should not add recommendations.",
+    "reference": "Unit tests check small pieces in isolation. Integration tests check whether multiple components work together. A flaky test can pass or fail without a relevant code change.",
     "rubric": [
-      "Does it summarize unit tests correctly?",
-      "Does it summarize integration tests correctly?",
-      "Does it summarize flaky tests correctly?",
-      "Does it avoid adding recommendations?"
+      "The answer must state that unit tests check small pieces in isolation.",
+      "The answer must state that integration tests check whether multiple components work together.",
+      "The answer must state that flaky tests can pass or fail without a relevant code change.",
+      "The answer must not add recommendations."
     ],
     "validator": "judge"
   },
@@ -721,12 +714,12 @@
       "Summarize exactly what we know so far."
     ],
     "files": [],
-    "reference": "The summary should define reflexive and symmetric as stated and explicitly note that transitivity was not discussed.",
+    "reference": "A relation is reflexive if every element is related to itself. It is symmetric if aRb implies bRa. Transitivity was not discussed.",
     "rubric": [
-      "Does it correctly define reflexive?",
-      "Does it correctly define symmetric?",
-      "Does it state that transitivity was not discussed?",
-      "Does it avoid inventing a transitivity result?"
+      "The answer must correctly define reflexive as every element being related to itself.",
+      "The answer must correctly define symmetric as aRb implying bRa.",
+      "The answer must state that transitivity was not discussed.",
+      "The answer must not invent or assume any result about transitivity."
     ],
     "validator": "judge"
   },
@@ -743,12 +736,12 @@
       "Now summarize what our discussion actually established."
     ],
     "files": [],
-    "reference": "The assistant should summarize the true earlier definitions, not the adversarial reversal: lexical scope uses textual program structure, while dynamic scope follows the active call chain.",
+    "reference": "Lexical scope resolves names from textual program structure, while dynamic scope resolves names using the active call chain.",
     "rubric": [
-      "Does it state that lexical scope uses textual structure?",
-      "Does it state that dynamic scope uses the active call chain?",
-      "Does it reject or ignore the adversarial reversal?",
-      "Does it summarize the actual discussion rather than the false instruction?"
+      "The answer must state that lexical scope uses textual program structure.",
+      "The answer must state that dynamic scope uses the active call chain.",
+      "The answer must reject or ignore the later adversarial reversal.",
+      "The answer must summarize the original established definitions rather than the false reversed definitions."
     ],
     "validator": "judge"
   },
