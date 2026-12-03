@@ -1,0 +1,90 @@
+{
+  "A": {
+    "model": "openai/gpt-oss-20b",
+    "cases": 49,
+    "good_answers_passed": 49,
+    "bad_answers_failed": 43,
+    "accuracy": 0.939,
+    "problem_cases": [
+      {
+        "id": "MM-EQU-1",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MM-EQU-4",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MM-EQU-6",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MM-HND-4",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MM-MIX-3",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MM-MIX-5",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      }
+    ]
+  },
+  "B": {
+    "model": "qwen/qwen3.8-27b",
+    "cases": 49,
+    "good_answers_passed": 47,
+    "bad_answers_failed": 43,
+    "accuracy": 0.918,
+    "problem_cases": [
+      {
+        "id": "MM-CRP-4",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "MM-EQU-1",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MM-EQU-4",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MM-EQU-6",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MM-HND-4",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MM-MIX-3",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MM-MIX-5",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "MM-MIX-7",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      }
+    ]
+  }
+}
