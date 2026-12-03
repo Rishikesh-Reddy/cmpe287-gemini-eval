@@ -1,0 +1,200 @@
+{
+  "A": {
+    "model": "openai/gpt-oss-20b",
+    "cases": 49,
+    "good_answers_passed": 39,
+    "bad_answers_failed": 46,
+    "accuracy": 0.867,
+    "problem_cases": [
+      {
+        "id": "ANL-CMP-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-CMP-2",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-CMP-3",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "ANL-CMP-4",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-CMP-5",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-DGN-3",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "ANL-EXP-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-EXP-3",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-EXP-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-PSC-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-PSC-3",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "ANL-PSC-4",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-PSC-5",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      }
+    ]
+  },
+  "B": {
+    "model": "qwen/qwen3.8-27b",
+    "cases": 49,
+    "good_answers_passed": 26,
+    "bad_answers_failed": 47,
+    "accuracy": 0.745,
+    "problem_cases": [
+      {
+        "id": "ANL-CMP-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-CMP-2",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-CMP-3",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "ANL-CMP-4",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-CMP-5",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-CMP-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-CMP-7",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-DGN-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-DGN-3",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-DGN-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-DGN-7",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-EXP-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-EXP-2",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-EXP-3",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-EXP-4",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-EXP-5",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-EXP-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-EXP-7",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-PSC-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-PSC-3",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "ANL-PSC-4",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-PSC-5",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "ANL-PSC-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      }
+    ]
+  }
+}
