@@ -1,0 +1,135 @@
+[
+  {
+    "id": "ANL-CRT-1",
+    "area": "analysis",
+    "type": "critical",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. A Linux log shows: `CPU cores=4`; `process A holds mutex L`; `process B waits for mutex L`; `process A is waiting for disk I/O`; no process has exited. Analyze this evidence. A student claims that four CPU cores prove the system cannot deadlock. Evaluate the claim using the log. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I-O dependency and can cause a long stall. The evidence alone does not prove a permanent deadlock because the disk operation may eventually finish. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-2",
+    "area": "analysis",
+    "type": "critical",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. This binary-search code is run on sorted `[2, 4, 6, 8]`: `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid`. Analyze it. A student says binary search is always O(log n), so this code must finish in logarithmic time. Check the claim. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat with low=1 and high=3, so the code can fail to terminate. The update should be low=mid+1. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-3",
+    "area": "analysis",
+    "type": "critical",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. A database has `orders(order_id, customer_id, amount)`. The query `SELECT customer_id, COUNT(*) FROM orders;` returns an error in a SQL mode that requires grouped columns. Analyze why. A student says COUNT(*) automatically groups by every selected column. Check the claim. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to count rows per customer, or remove customer_id if one total count is intended. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-4",
+    "area": "analysis",
+    "type": "critical",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. A packet capture shows SYN from client to server, SYN-ACK from server, then no final ACK. After a timeout, the client retransmits SYN. Analyze the likely situation. A student says the server application must be down because the final ACK is missing. Evaluate this conclusion. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. Possible causes include packet loss, a blocked return path, or the client not receiving the SYN-ACK; the capture alone cannot identify one certain cause. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-5",
+    "area": "analysis",
+    "type": "critical",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. A test report says 20 of 20 tests pass and statement coverage is 100%, but a conditional branch `if balance >= price` has only been tested with balance greater than price. Analyze the report. A student claims 100% statement coverage proves the code has no bugs. Evaluate the claim. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not imply branch coverage or adequate boundary testing. A test with balance equal to or below price is needed. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-6",
+    "area": "analysis",
+    "type": "critical",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. A recurrence is defined by `T(1)=1` and `T(n)=2T(n/2)+n` for powers of two. Analyze its asymptotic growth. A student says the factor 2 makes the recurrence Theta(2^n). Check the reasoning. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n). The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-7",
+    "area": "analysis",
+    "type": "critical",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. In Python, run: `def add(x, bucket=[]): bucket.append(x); return bucket`; then `add(1)` and `add(2)`. The results are `[1]` and `[1, 2]`. Analyze why. A student says Python creates a fresh default list for every call. Evaluate the claim. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it. Do not accept the student's claim without checking it."
+    ],
+    "files": [],
+    "reference": "The default list is created once when the function is defined and is reused across calls. The second call sees the mutation from the first call. A safe pattern is `bucket=None` followed by `bucket=[]` inside the function. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  }
+]

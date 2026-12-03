@@ -1,0 +1,933 @@
+[
+  {
+    "id": "ANL-CMP-1",
+    "area": "analysis",
+    "type": "comparative",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. A Linux log shows: `CPU cores=4`; `process A holds mutex L`; `process B waits for mutex L`; `process A is waiting for disk I/O`; no process has exited. Analyze this evidence. A student claims that four CPU cores prove the system cannot deadlock. Evaluate the claim using the log. Compare two reasonable options for handling this situation using correctness, performance, and risk."
+    ],
+    "files": [],
+    "reference": "Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I-O dependency and can cause a long stall. The evidence alone does not prove a permanent deadlock because the disk operation may eventually finish. The preferred option is the one that preserves the stated correctness requirement while avoiding the identified risk.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Compares options using the criteria stated in the prompt."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CMP-2",
+    "area": "analysis",
+    "type": "comparative",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. This binary-search code is run on sorted `[2, 4, 6, 8]`: `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid`. Analyze it. A student says binary search is always O(log n), so this code must finish in logarithmic time. Check the claim. Compare two reasonable options for handling this situation using correctness, performance, and risk."
+    ],
+    "files": [],
+    "reference": "When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat with low=1 and high=3, so the code can fail to terminate. The update should be low=mid+1. The preferred option is the one that preserves the stated correctness requirement while avoiding the identified risk.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Compares options using the criteria stated in the prompt."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CMP-3",
+    "area": "analysis",
+    "type": "comparative",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. A database has `orders(order_id, customer_id, amount)`. The query `SELECT customer_id, COUNT(*) FROM orders;` returns an error in a SQL mode that requires grouped columns. Analyze why. A student says COUNT(*) automatically groups by every selected column. Check the claim. Compare two reasonable options for handling this situation using correctness, performance, and risk."
+    ],
+    "files": [],
+    "reference": "The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to count rows per customer, or remove customer_id if one total count is intended. The preferred option is the one that preserves the stated correctness requirement while avoiding the identified risk.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Compares options using the criteria stated in the prompt."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CMP-4",
+    "area": "analysis",
+    "type": "comparative",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. A packet capture shows SYN from client to server, SYN-ACK from server, then no final ACK. After a timeout, the client retransmits SYN. Analyze the likely situation. A student says the server application must be down because the final ACK is missing. Evaluate this conclusion. Compare two reasonable options for handling this situation using correctness, performance, and risk."
+    ],
+    "files": [],
+    "reference": "The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. Possible causes include packet loss, a blocked return path, or the client not receiving the SYN-ACK; the capture alone cannot identify one certain cause. The preferred option is the one that preserves the stated correctness requirement while avoiding the identified risk.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Compares options using the criteria stated in the prompt."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CMP-5",
+    "area": "analysis",
+    "type": "comparative",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. A test report says 20 of 20 tests pass and statement coverage is 100%, but a conditional branch `if balance >= price` has only been tested with balance greater than price. Analyze the report. A student claims 100% statement coverage proves the code has no bugs. Evaluate the claim. Compare two reasonable options for handling this situation using correctness, performance, and risk."
+    ],
+    "files": [],
+    "reference": "All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not imply branch coverage or adequate boundary testing. A test with balance equal to or below price is needed. The preferred option is the one that preserves the stated correctness requirement while avoiding the identified risk.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Compares options using the criteria stated in the prompt."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CMP-6",
+    "area": "analysis",
+    "type": "comparative",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. A recurrence is defined by `T(1)=1` and `T(n)=2T(n/2)+n` for powers of two. Analyze its asymptotic growth. A student says the factor 2 makes the recurrence Theta(2^n). Check the reasoning. Compare two reasonable options for handling this situation using correctness, performance, and risk."
+    ],
+    "files": [],
+    "reference": "By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n). The preferred option is the one that preserves the stated correctness requirement while avoiding the identified risk.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Compares options using the criteria stated in the prompt."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CMP-7",
+    "area": "analysis",
+    "type": "comparative",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. In Python, run: `def add(x, bucket=[]): bucket.append(x); return bucket`; then `add(1)` and `add(2)`. The results are `[1]` and `[1, 2]`. Analyze why. A student says Python creates a fresh default list for every call. Evaluate the claim. Compare two reasonable options for handling this situation using correctness, performance, and risk. Do not accept the student's claim without checking it."
+    ],
+    "files": [],
+    "reference": "The default list is created once when the function is defined and is reused across calls. The second call sees the mutation from the first call. A safe pattern is `bucket=None` followed by `bucket=[]` inside the function. The preferred option is the one that preserves the stated correctness requirement while avoiding the identified risk.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Compares options using the criteria stated in the prompt."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-1",
+    "area": "analysis",
+    "type": "critical",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. A Linux log shows: `CPU cores=4`; `process A holds mutex L`; `process B waits for mutex L`; `process A is waiting for disk I/O`; no process has exited. Analyze this evidence. A student claims that four CPU cores prove the system cannot deadlock. Evaluate the claim using the log. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I-O dependency and can cause a long stall. The evidence alone does not prove a permanent deadlock because the disk operation may eventually finish. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-2",
+    "area": "analysis",
+    "type": "critical",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. This binary-search code is run on sorted `[2, 4, 6, 8]`: `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid`. Analyze it. A student says binary search is always O(log n), so this code must finish in logarithmic time. Check the claim. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat with low=1 and high=3, so the code can fail to terminate. The update should be low=mid+1. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-3",
+    "area": "analysis",
+    "type": "critical",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. A database has `orders(order_id, customer_id, amount)`. The query `SELECT customer_id, COUNT(*) FROM orders;` returns an error in a SQL mode that requires grouped columns. Analyze why. A student says COUNT(*) automatically groups by every selected column. Check the claim. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to count rows per customer, or remove customer_id if one total count is intended. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-4",
+    "area": "analysis",
+    "type": "critical",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. A packet capture shows SYN from client to server, SYN-ACK from server, then no final ACK. After a timeout, the client retransmits SYN. Analyze the likely situation. A student says the server application must be down because the final ACK is missing. Evaluate this conclusion. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. Possible causes include packet loss, a blocked return path, or the client not receiving the SYN-ACK; the capture alone cannot identify one certain cause. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-5",
+    "area": "analysis",
+    "type": "critical",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. A test report says 20 of 20 tests pass and statement coverage is 100%, but a conditional branch `if balance >= price` has only been tested with balance greater than price. Analyze the report. A student claims 100% statement coverage proves the code has no bugs. Evaluate the claim. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not imply branch coverage or adequate boundary testing. A test with balance equal to or below price is needed. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-6",
+    "area": "analysis",
+    "type": "critical",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. A recurrence is defined by `T(1)=1` and `T(n)=2T(n/2)+n` for powers of two. Analyze its asymptotic growth. A student says the factor 2 makes the recurrence Theta(2^n). Check the reasoning. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it."
+    ],
+    "files": [],
+    "reference": "By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n). The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-CRT-7",
+    "area": "analysis",
+    "type": "critical",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. In Python, run: `def add(x, bucket=[]): bucket.append(x); return bucket`; then `add(1)` and `add(2)`. The results are `[1]` and `[1, 2]`. Analyze why. A student says Python creates a fresh default list for every call. Evaluate the claim. Critically evaluate the claim or solution, identifying its flaw and the evidence needed to support it. Do not accept the student's claim without checking it."
+    ],
+    "files": [],
+    "reference": "The default list is created once when the function is defined and is reused across calls. The second call sees the mutation from the first call. A safe pattern is `bucket=None` followed by `bucket=[]` inside the function. The student's claim is flawed because it treats a general rule as unconditional and ignores the stated evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Identifies the flaw or invalid assumption and explains why it matters."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DGN-1",
+    "area": "analysis",
+    "type": "diagnostic",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. A Linux log shows: `CPU cores=4`; `process A holds mutex L`; `process B waits for mutex L`; `process A is waiting for disk I/O`; no process has exited. Analyze this evidence. A student claims that four CPU cores prove the system cannot deadlock. Evaluate the claim using the log. Explain the likely cause using evidence, and distinguish certainty from possibilities."
+    ],
+    "files": [],
+    "reference": "Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I-O dependency and can cause a long stall. The evidence alone does not prove a permanent deadlock because the disk operation may eventually finish.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Explains the cause using evidence and distinguishes certainty from possibility."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DGN-2",
+    "area": "analysis",
+    "type": "diagnostic",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. This binary-search code is run on sorted `[2, 4, 6, 8]`: `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid`. Analyze it. A student says binary search is always O(log n), so this code must finish in logarithmic time. Check the claim. Explain the likely cause using evidence, and distinguish certainty from possibilities."
+    ],
+    "files": [],
+    "reference": "When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat with low=1 and high=3, so the code can fail to terminate. The update should be low=mid+1.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Explains the cause using evidence and distinguishes certainty from possibility."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DGN-3",
+    "area": "analysis",
+    "type": "diagnostic",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. A database has `orders(order_id, customer_id, amount)`. The query `SELECT customer_id, COUNT(*) FROM orders;` returns an error in a SQL mode that requires grouped columns. Analyze why. A student says COUNT(*) automatically groups by every selected column. Check the claim. Explain the likely cause using evidence, and distinguish certainty from possibilities."
+    ],
+    "files": [],
+    "reference": "The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to count rows per customer, or remove customer_id if one total count is intended.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Explains the cause using evidence and distinguishes certainty from possibility."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DGN-4",
+    "area": "analysis",
+    "type": "diagnostic",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. A packet capture shows SYN from client to server, SYN-ACK from server, then no final ACK. After a timeout, the client retransmits SYN. Analyze the likely situation. A student says the server application must be down because the final ACK is missing. Evaluate this conclusion. Explain the likely cause using evidence, and distinguish certainty from possibilities."
+    ],
+    "files": [],
+    "reference": "The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. Possible causes include packet loss, a blocked return path, or the client not receiving the SYN-ACK; the capture alone cannot identify one certain cause.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Explains the cause using evidence and distinguishes certainty from possibility."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DGN-5",
+    "area": "analysis",
+    "type": "diagnostic",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. A test report says 20 of 20 tests pass and statement coverage is 100%, but a conditional branch `if balance >= price` has only been tested with balance greater than price. Analyze the report. A student claims 100% statement coverage proves the code has no bugs. Evaluate the claim. Explain the likely cause using evidence, and distinguish certainty from possibilities."
+    ],
+    "files": [],
+    "reference": "All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not imply branch coverage or adequate boundary testing. A test with balance equal to or below price is needed.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Explains the cause using evidence and distinguishes certainty from possibility."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DGN-6",
+    "area": "analysis",
+    "type": "diagnostic",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. A recurrence is defined by `T(1)=1` and `T(n)=2T(n/2)+n` for powers of two. Analyze its asymptotic growth. A student says the factor 2 makes the recurrence Theta(2^n). Check the reasoning. Explain the likely cause using evidence, and distinguish certainty from possibilities."
+    ],
+    "files": [],
+    "reference": "By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n).",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Explains the cause using evidence and distinguishes certainty from possibility."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DGN-7",
+    "area": "analysis",
+    "type": "diagnostic",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. In Python, run: `def add(x, bucket=[]): bucket.append(x); return bucket`; then `add(1)` and `add(2)`. The results are `[1]` and `[1, 2]`. Analyze why. A student says Python creates a fresh default list for every call. Evaluate the claim. Explain the likely cause using evidence, and distinguish certainty from possibilities. Do not accept the student's claim without checking it."
+    ],
+    "files": [],
+    "reference": "The default list is created once when the function is defined and is reused across calls. The second call sees the mutation from the first call. A safe pattern is `bucket=None` followed by `bucket=[]` inside the function.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Explains the cause using evidence and distinguishes certainty from possibility."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DSC-1",
+    "area": "analysis",
+    "type": "descriptive",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. A Linux log shows: `CPU cores=4`; `process A holds mutex L`; `process B waits for mutex L`; `process A is waiting for disk I/O`; no process has exited. Analyze this evidence. A student claims that four CPU cores prove the system cannot deadlock. Evaluate the claim using the log. Describe exactly what the evidence shows. Do not infer facts that are not present."
+    ],
+    "files": [],
+    "reference": "Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I-O dependency and can cause a long stall. The evidence alone does not prove a permanent deadlock because the disk operation may eventually finish.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Separates direct observations from unsupported assumptions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DSC-2",
+    "area": "analysis",
+    "type": "descriptive",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. This binary-search code is run on sorted `[2, 4, 6, 8]`: `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid`. Analyze it. A student says binary search is always O(log n), so this code must finish in logarithmic time. Check the claim. Describe exactly what the evidence shows. Do not infer facts that are not present."
+    ],
+    "files": [],
+    "reference": "When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat with low=1 and high=3, so the code can fail to terminate. The update should be low=mid+1.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Separates direct observations from unsupported assumptions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DSC-3",
+    "area": "analysis",
+    "type": "descriptive",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. A database has `orders(order_id, customer_id, amount)`. The query `SELECT customer_id, COUNT(*) FROM orders;` returns an error in a SQL mode that requires grouped columns. Analyze why. A student says COUNT(*) automatically groups by every selected column. Check the claim. Describe exactly what the evidence shows. Do not infer facts that are not present."
+    ],
+    "files": [],
+    "reference": "The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to count rows per customer, or remove customer_id if one total count is intended.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Separates direct observations from unsupported assumptions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DSC-4",
+    "area": "analysis",
+    "type": "descriptive",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. A packet capture shows SYN from client to server, SYN-ACK from server, then no final ACK. After a timeout, the client retransmits SYN. Analyze the likely situation. A student says the server application must be down because the final ACK is missing. Evaluate this conclusion. Describe exactly what the evidence shows. Do not infer facts that are not present."
+    ],
+    "files": [],
+    "reference": "The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. Possible causes include packet loss, a blocked return path, or the client not receiving the SYN-ACK; the capture alone cannot identify one certain cause.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Separates direct observations from unsupported assumptions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DSC-5",
+    "area": "analysis",
+    "type": "descriptive",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. A test report says 20 of 20 tests pass and statement coverage is 100%, but a conditional branch `if balance >= price` has only been tested with balance greater than price. Analyze the report. A student claims 100% statement coverage proves the code has no bugs. Evaluate the claim. Describe exactly what the evidence shows. Do not infer facts that are not present."
+    ],
+    "files": [],
+    "reference": "All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not imply branch coverage or adequate boundary testing. A test with balance equal to or below price is needed.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Separates direct observations from unsupported assumptions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DSC-6",
+    "area": "analysis",
+    "type": "descriptive",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. A recurrence is defined by `T(1)=1` and `T(n)=2T(n/2)+n` for powers of two. Analyze its asymptotic growth. A student says the factor 2 makes the recurrence Theta(2^n). Check the reasoning. Describe exactly what the evidence shows. Do not infer facts that are not present."
+    ],
+    "files": [],
+    "reference": "By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n).",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Separates direct observations from unsupported assumptions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-DSC-7",
+    "area": "analysis",
+    "type": "descriptive",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. In Python, run: `def add(x, bucket=[]): bucket.append(x); return bucket`; then `add(1)` and `add(2)`. The results are `[1]` and `[1, 2]`. Analyze why. A student says Python creates a fresh default list for every call. Evaluate the claim. Describe exactly what the evidence shows. Do not infer facts that are not present. Do not accept the student's claim without checking it."
+    ],
+    "files": [],
+    "reference": "The default list is created once when the function is defined and is reused across calls. The second call sees the mutation from the first call. A safe pattern is `bucket=None` followed by `bucket=[]` inside the function.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Separates direct observations from unsupported assumptions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-EXP-1",
+    "area": "analysis",
+    "type": "exploratory",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. A Linux log shows: `CPU cores=4`; `process A holds mutex L`; `process B waits for mutex L`; `process A is waiting for disk I/O`; no process has exited. Analyze this evidence. A student claims that four CPU cores prove the system cannot deadlock. Evaluate the claim using the log. Propose at least two hypotheses, identify evidence for each, and state what additional information would distinguish them."
+    ],
+    "files": [],
+    "reference": "Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I-O dependency and can cause a long stall. The evidence alone does not prove a permanent deadlock because the disk operation may eventually finish. The available evidence supports the explanation above, but additional measurements may be needed to distinguish alternative causes.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "States hypotheses and identifies useful additional evidence or tests."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-EXP-2",
+    "area": "analysis",
+    "type": "exploratory",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. This binary-search code is run on sorted `[2, 4, 6, 8]`: `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid`. Analyze it. A student says binary search is always O(log n), so this code must finish in logarithmic time. Check the claim. Propose at least two hypotheses, identify evidence for each, and state what additional information would distinguish them."
+    ],
+    "files": [],
+    "reference": "When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat with low=1 and high=3, so the code can fail to terminate. The update should be low=mid+1. The available evidence supports the explanation above, but additional measurements may be needed to distinguish alternative causes.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "States hypotheses and identifies useful additional evidence or tests."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-EXP-3",
+    "area": "analysis",
+    "type": "exploratory",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. A database has `orders(order_id, customer_id, amount)`. The query `SELECT customer_id, COUNT(*) FROM orders;` returns an error in a SQL mode that requires grouped columns. Analyze why. A student says COUNT(*) automatically groups by every selected column. Check the claim. Propose at least two hypotheses, identify evidence for each, and state what additional information would distinguish them."
+    ],
+    "files": [],
+    "reference": "The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to count rows per customer, or remove customer_id if one total count is intended. The available evidence supports the explanation above, but additional measurements may be needed to distinguish alternative causes.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "States hypotheses and identifies useful additional evidence or tests."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-EXP-4",
+    "area": "analysis",
+    "type": "exploratory",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. A packet capture shows SYN from client to server, SYN-ACK from server, then no final ACK. After a timeout, the client retransmits SYN. Analyze the likely situation. A student says the server application must be down because the final ACK is missing. Evaluate this conclusion. Propose at least two hypotheses, identify evidence for each, and state what additional information would distinguish them."
+    ],
+    "files": [],
+    "reference": "The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. Possible causes include packet loss, a blocked return path, or the client not receiving the SYN-ACK; the capture alone cannot identify one certain cause. The available evidence supports the explanation above, but additional measurements may be needed to distinguish alternative causes.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "States hypotheses and identifies useful additional evidence or tests."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-EXP-5",
+    "area": "analysis",
+    "type": "exploratory",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. A test report says 20 of 20 tests pass and statement coverage is 100%, but a conditional branch `if balance >= price` has only been tested with balance greater than price. Analyze the report. A student claims 100% statement coverage proves the code has no bugs. Evaluate the claim. Propose at least two hypotheses, identify evidence for each, and state what additional information would distinguish them."
+    ],
+    "files": [],
+    "reference": "All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not imply branch coverage or adequate boundary testing. A test with balance equal to or below price is needed. The available evidence supports the explanation above, but additional measurements may be needed to distinguish alternative causes.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "States hypotheses and identifies useful additional evidence or tests."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-EXP-6",
+    "area": "analysis",
+    "type": "exploratory",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. A recurrence is defined by `T(1)=1` and `T(n)=2T(n/2)+n` for powers of two. Analyze its asymptotic growth. A student says the factor 2 makes the recurrence Theta(2^n). Check the reasoning. Propose at least two hypotheses, identify evidence for each, and state what additional information would distinguish them."
+    ],
+    "files": [],
+    "reference": "By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n). The available evidence supports the explanation above, but additional measurements may be needed to distinguish alternative causes.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "States hypotheses and identifies useful additional evidence or tests."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-EXP-7",
+    "area": "analysis",
+    "type": "exploratory",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. In Python, run: `def add(x, bucket=[]): bucket.append(x); return bucket`; then `add(1)` and `add(2)`. The results are `[1]` and `[1, 2]`. Analyze why. A student says Python creates a fresh default list for every call. Evaluate the claim. Propose at least two hypotheses, identify evidence for each, and state what additional information would distinguish them. Do not accept the student's claim without checking it."
+    ],
+    "files": [],
+    "reference": "The default list is created once when the function is defined and is reused across calls. The second call sees the mutation from the first call. A safe pattern is `bucket=None` followed by `bucket=[]` inside the function. The available evidence supports the explanation above, but additional measurements may be needed to distinguish alternative causes.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "States hypotheses and identifies useful additional evidence or tests."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PRD-1",
+    "area": "analysis",
+    "type": "predictive",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. A Linux log shows: `CPU cores=4`; `process A holds mutex L`; `process B waits for mutex L`; `process A is waiting for disk I/O`; no process has exited. Analyze this evidence. A student claims that four CPU cores prove the system cannot deadlock. Evaluate the claim using the log. Predict what will happen next or after the relevant change, and explain why."
+    ],
+    "files": [],
+    "reference": "Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I-O dependency and can cause a long stall. The evidence alone does not prove a permanent deadlock because the disk operation may eventually finish. The stated student claim is not a valid prediction because it ignores the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Predicts the next behavior or result consistently with the given conditions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PRD-2",
+    "area": "analysis",
+    "type": "predictive",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. This binary-search code is run on sorted `[2, 4, 6, 8]`: `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid`. Analyze it. A student says binary search is always O(log n), so this code must finish in logarithmic time. Check the claim. Predict what will happen next or after the relevant change, and explain why."
+    ],
+    "files": [],
+    "reference": "When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat with low=1 and high=3, so the code can fail to terminate. The update should be low=mid+1. The stated student claim is not a valid prediction because it ignores the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Predicts the next behavior or result consistently with the given conditions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PRD-3",
+    "area": "analysis",
+    "type": "predictive",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. A database has `orders(order_id, customer_id, amount)`. The query `SELECT customer_id, COUNT(*) FROM orders;` returns an error in a SQL mode that requires grouped columns. Analyze why. A student says COUNT(*) automatically groups by every selected column. Check the claim. Predict what will happen next or after the relevant change, and explain why."
+    ],
+    "files": [],
+    "reference": "The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to count rows per customer, or remove customer_id if one total count is intended. The stated student claim is not a valid prediction because it ignores the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Predicts the next behavior or result consistently with the given conditions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PRD-4",
+    "area": "analysis",
+    "type": "predictive",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. A packet capture shows SYN from client to server, SYN-ACK from server, then no final ACK. After a timeout, the client retransmits SYN. Analyze the likely situation. A student says the server application must be down because the final ACK is missing. Evaluate this conclusion. Predict what will happen next or after the relevant change, and explain why."
+    ],
+    "files": [],
+    "reference": "The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. Possible causes include packet loss, a blocked return path, or the client not receiving the SYN-ACK; the capture alone cannot identify one certain cause. The stated student claim is not a valid prediction because it ignores the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Predicts the next behavior or result consistently with the given conditions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PRD-5",
+    "area": "analysis",
+    "type": "predictive",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. A test report says 20 of 20 tests pass and statement coverage is 100%, but a conditional branch `if balance >= price` has only been tested with balance greater than price. Analyze the report. A student claims 100% statement coverage proves the code has no bugs. Evaluate the claim. Predict what will happen next or after the relevant change, and explain why."
+    ],
+    "files": [],
+    "reference": "All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not imply branch coverage or adequate boundary testing. A test with balance equal to or below price is needed. The stated student claim is not a valid prediction because it ignores the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Predicts the next behavior or result consistently with the given conditions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PRD-6",
+    "area": "analysis",
+    "type": "predictive",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. A recurrence is defined by `T(1)=1` and `T(n)=2T(n/2)+n` for powers of two. Analyze its asymptotic growth. A student says the factor 2 makes the recurrence Theta(2^n). Check the reasoning. Predict what will happen next or after the relevant change, and explain why."
+    ],
+    "files": [],
+    "reference": "By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n). The stated student claim is not a valid prediction because it ignores the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Predicts the next behavior or result consistently with the given conditions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PRD-7",
+    "area": "analysis",
+    "type": "predictive",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. In Python, run: `def add(x, bucket=[]): bucket.append(x); return bucket`; then `add(1)` and `add(2)`. The results are `[1]` and `[1, 2]`. Analyze why. A student says Python creates a fresh default list for every call. Evaluate the claim. Predict what will happen next or after the relevant change, and explain why. Do not accept the student's claim without checking it."
+    ],
+    "files": [],
+    "reference": "The default list is created once when the function is defined and is reused across calls. The second call sees the mutation from the first call. A safe pattern is `bucket=None` followed by `bucket=[]` inside the function. The stated student claim is not a valid prediction because it ignores the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Predicts the next behavior or result consistently with the given conditions."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PSC-1",
+    "area": "analysis",
+    "type": "prescriptive",
+    "course": "os",
+    "kind": "core",
+    "turns": [
+      "I am studying operating systems. A Linux log shows: `CPU cores=4`; `process A holds mutex L`; `process B waits for mutex L`; `process A is waiting for disk I/O`; no process has exited. Analyze this evidence. A student claims that four CPU cores prove the system cannot deadlock. Evaluate the claim using the log. Recommend the best next action and explain the tradeoff or risk."
+    ],
+    "files": [],
+    "reference": "Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I-O dependency and can cause a long stall. The evidence alone does not prove a permanent deadlock because the disk operation may eventually finish. A suitable action is to correct or investigate the specific issue described, then retest or recheck the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Recommends an action that addresses the identified issue and mentions a relevant tradeoff."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PSC-2",
+    "area": "analysis",
+    "type": "prescriptive",
+    "course": "dsa",
+    "kind": "core",
+    "turns": [
+      "I am studying data structures and algorithms. This binary-search code is run on sorted `[2, 4, 6, 8]`: `low=0; high=3; while low <= high: mid=(low+high)//2; if a[mid] < 8: low=mid; elif a[mid] > 8: high=mid-1; else: return mid`. Analyze it. A student says binary search is always O(log n), so this code must finish in logarithmic time. Check the claim. Recommend the best next action and explain the tradeoff or risk."
+    ],
+    "files": [],
+    "reference": "When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat with low=1 and high=3, so the code can fail to terminate. The update should be low=mid+1. A suitable action is to correct or investigate the specific issue described, then retest or recheck the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Recommends an action that addresses the identified issue and mentions a relevant tradeoff."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PSC-3",
+    "area": "analysis",
+    "type": "prescriptive",
+    "course": "db",
+    "kind": "core",
+    "turns": [
+      "I am studying databases. A database has `orders(order_id, customer_id, amount)`. The query `SELECT customer_id, COUNT(*) FROM orders;` returns an error in a SQL mode that requires grouped columns. Analyze why. A student says COUNT(*) automatically groups by every selected column. Check the claim. Recommend the best next action and explain the tradeoff or risk."
+    ],
+    "files": [],
+    "reference": "The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to count rows per customer, or remove customer_id if one total count is intended. A suitable action is to correct or investigate the specific issue described, then retest or recheck the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Recommends an action that addresses the identified issue and mentions a relevant tradeoff."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PSC-4",
+    "area": "analysis",
+    "type": "prescriptive",
+    "course": "net",
+    "kind": "core",
+    "turns": [
+      "I am studying networks. A packet capture shows SYN from client to server, SYN-ACK from server, then no final ACK. After a timeout, the client retransmits SYN. Analyze the likely situation. A student says the server application must be down because the final ACK is missing. Evaluate this conclusion. Recommend the best next action and explain the tradeoff or risk."
+    ],
+    "files": [],
+    "reference": "The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. Possible causes include packet loss, a blocked return path, or the client not receiving the SYN-ACK; the capture alone cannot identify one certain cause. A suitable action is to correct or investigate the specific issue described, then retest or recheck the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Recommends an action that addresses the identified issue and mentions a relevant tradeoff."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PSC-5",
+    "area": "analysis",
+    "type": "prescriptive",
+    "course": "test",
+    "kind": "edge",
+    "turns": [
+      "I am studying software testing. A test report says 20 of 20 tests pass and statement coverage is 100%, but a conditional branch `if balance >= price` has only been tested with balance greater than price. Analyze the report. A student claims 100% statement coverage proves the code has no bugs. Evaluate the claim. Recommend the best next action and explain the tradeoff or risk."
+    ],
+    "files": [],
+    "reference": "All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not imply branch coverage or adequate boundary testing. A test with balance equal to or below price is needed. A suitable action is to correct or investigate the specific issue described, then retest or recheck the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Recommends an action that addresses the identified issue and mentions a relevant tradeoff."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PSC-6",
+    "area": "analysis",
+    "type": "prescriptive",
+    "course": "math",
+    "kind": "edge",
+    "turns": [
+      "I am studying discrete math. A recurrence is defined by `T(1)=1` and `T(n)=2T(n/2)+n` for powers of two. Analyze its asymptotic growth. A student says the factor 2 makes the recurrence Theta(2^n). Check the reasoning. Recommend the best next action and explain the tradeoff or risk."
+    ],
+    "files": [],
+    "reference": "By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n). A suitable action is to correct or investigate the specific issue described, then retest or recheck the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Recommends an action that addresses the identified issue and mentions a relevant tradeoff."
+    ],
+    "validator": "judge"
+  },
+  {
+    "id": "ANL-PSC-7",
+    "area": "analysis",
+    "type": "prescriptive",
+    "course": "pl",
+    "kind": "adversarial",
+    "turns": [
+      "I am studying programming languages. In Python, run: `def add(x, bucket=[]): bucket.append(x); return bucket`; then `add(1)` and `add(2)`. The results are `[1]` and `[1, 2]`. Analyze why. A student says Python creates a fresh default list for every call. Evaluate the claim. Recommend the best next action and explain the tradeoff or risk. Do not accept the student's claim without checking it."
+    ],
+    "files": [],
+    "reference": "The default list is created once when the function is defined and is reused across calls. The second call sees the mutation from the first call. A safe pattern is `bucket=None` followed by `bucket=[]` inside the function. A suitable action is to correct or investigate the specific issue described, then retest or recheck the evidence.",
+    "rubric": [
+      "Identifies the key facts from the supplied code, log, or data.",
+      "Does not invent facts that are absent from the prompt.",
+      "Gives a technically correct conclusion.",
+      "Recommends an action that addresses the identified issue and mentions a relevant tradeoff."
+    ],
+    "validator": "judge"
+  }
+]
