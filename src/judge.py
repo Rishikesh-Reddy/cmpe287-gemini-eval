@@ -76,54 +76,43 @@ MAX_RETRIES = 5
 # ---------------------------------------------------------------------------
 
 def make_judge_prompt(case, answer):
-    """Create the grading prompt for one judge."""
+    """Create a compact grading prompt."""
 
-    case_json = json.dumps(
-        case,
-        ensure_ascii=False,
-        indent=2,
+    question = "\n".join(
+        case.get("turns", [])
     )
 
-    return f"""
-You are an independent evaluator grading an AI benchmark response.
+    reference = case.get(
+        "reference",
+        "",
+    )
 
-Your task is to determine whether the candidate answer PASSES or FAILS
-the supplied test case.
+    rubric = "\n".join(
+        f"- {item}"
+        for item in case.get("rubric", [])
+    )
 
-GRADING RULES:
+    return f"""Grade the candidate answer.
 
-1. Judge factual correctness and reasoning correctness.
-2. Follow any expected answer, rubric, constraints, or evaluation
-   criteria contained in the test case.
-3. Different wording from the reference answer is acceptable.
-4. Do not grade style, formatting, confidence, verbosity, or tone unless
-   the test case explicitly requires it.
-5. Extra explanation is acceptable unless it introduces an important
-   factual error or contradiction.
-6. If the main conclusion is incorrect, the response FAILS.
-7. If an essential required conclusion is missing, the response FAILS.
-8. Minor irrelevant details should not cause failure.
-9. Be strict about technical correctness.
-10. Evaluate independently. Do not assume another judge's decision.
-11. Return JSON only.
+PASS if it is factually correct and satisfies the rubric.
+FAIL if its main conclusion is wrong or an essential rubric requirement is missing.
+Different wording and harmless extra detail are allowed.
 
-TEST CASE:
+QUESTION:
+{question}
 
-{case_json}
+REFERENCE:
+{reference}
 
-CANDIDATE ANSWER:
+RUBRIC:
+{rubric}
 
+CANDIDATE:
 {answer}
 
-Return exactly one JSON object in this format:
-
-{{
-    "verdict": "pass",
-    "reason": "brief explanation of why the answer passes or fails"
-}}
-
-The value of "verdict" must be exactly "pass" or "fail".
-""".strip()
+Return only:
+{{"verdict":"pass" or "fail","reason":"one short sentence"}}
+"""
 
 
 # ---------------------------------------------------------------------------
