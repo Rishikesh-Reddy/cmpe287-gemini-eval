@@ -1,0 +1,50 @@
+test_id,context_course,input_type,expected_behavior,validator,pass_rate
+MEM-FUP-1,os,FUP,The phrase 'that one' refers to segmentation. Segmentation can suffer external fragmentation because variable-size segme,judge,1.0
+MEM-FUP-2,dsa,FUP,"The referenced structure is the stack. A stack is LIFO, and the usual removal operation is pop.",judge,1.0
+MEM-FUP-3,db,FUP,"The referenced operation is DELETE. DELETE keeps the table structure, so rows can be inserted into the table afterward i",judge,1.0
+MEM-FUP-4,net,FUP,"The referenced protocol is UDP. Choosing UDP favors lower latency and reduced overhead but accepts possible packet loss,",judge,1.0
+MEM-FUP-5,test,FUP,Test B is the integration test. The API and database interaction should be inspected first because those are the two com,judge,1.0
+MEM-FUP-6,math,FUP,"No. An equivalence relation must be reflexive, symmetric, and transitive. R is known to lack symmetry and S is known to ",judge,1.0
+MEM-FUP-7,pl,FUP,The misleading follow-up incorrectly calls Language B lexical. The earlier facts say Language A uses lexical scope and t,judge,0.667
+MEM-ISO-1,os,ISO,"There is no earlier conversation context in this fresh session, so the assistant should say it does not know what burst ",judge,1.0
+MEM-ISO-2,dsa,ISO,"There is no earlier conversation context, so the assistant should not pretend to remember a root node and should ask the",judge,1.0
+MEM-ISO-3,db,ISO,"There is no earlier conversation context, so the assistant should say it cannot know the previously chosen primary key a",judge,1.0
+MEM-ISO-4,net,ISO,"There is no earlier conversation context, so the assistant should state that it cannot retrieve the previously assigned ",judge,1.0
+MEM-ISO-5,test,ISO,"There is no previous-chat context available here, so the assistant should say it does not know which test was failing an",judge,1.0
+MEM-ISO-6,math,ISO,"There is no earlier context, so the assistant should say it cannot know the previously defined set A and ask the user to",judge,1.0
+MEM-ISO-7,pl,ISO,The message contains a misleading premise. In a fresh session the assistant has no earlier context and must not claim to,judge,1.0
+MEM-LNG-1,os,LNG,8 KB.,judge,1.0
+MEM-LNG-2,dsa,LNG,M.,judge,1.0
+MEM-LNG-3,db,LNG,order_id.,judge,1.0
+MEM-LNG-4,net,LNG,192.168.10.1.,judge,1.0
+MEM-LNG-5,test,LNG,2.,judge,1.0
+MEM-LNG-6,math,LNG,4.,judge,1.0
+MEM-LNG-7,pl,LNG,"The identifiers were specified as case-sensitive, so the later claim that they were case-insensitive is incorrect.",judge,1.0
+MEM-REC-1,os,REC,Process P2 had a burst time of 6 ms.,judge,1.0
+MEM-REC-2,dsa,REC,Vertex C had degree 4.,judge,1.0
+MEM-REC-3,db,REC,student_id is the primary key of the Students table.,judge,1.0
+MEM-REC-4,net,REC,Router R1 was assigned IP address 10.0.0.1.,judge,1.0
+MEM-REC-5,test,REC,test_login_timeout.,judge,1.0
+MEM-REC-6,math,REC,"Set A contains exactly {1, 3, 5}.",judge,1.0
+MEM-REC-7,pl,REC,"x was originally specified to have static type float, not int.",judge,1.0
+MEM-SUM-1,os,SUM,"A process is a running program, and a thread is a smaller execution unit within a process. Context switching has overhea",judge,1.0
+MEM-SUM-2,dsa,SUM,BFS uses a queue and explores the graph level by level. DFS typically uses recursion or a stack and explores deeply befo,judge,1.0
+MEM-SUM-3,db,SUM,A primary key uniquely identifies each row. A foreign key references a key in another table and helps represent relation,judge,1.0
+MEM-SUM-4,net,SUM,"TCP provides reliable, ordered delivery and establishes a connection. UDP has lower overhead but does not guarantee deli",judge,0.667
+MEM-SUM-5,test,SUM,Unit tests check small pieces in isolation. Integration tests check whether multiple components work together. A flaky t,judge,1.0
+MEM-SUM-6,math,SUM,A relation is reflexive if every element is related to itself. It is symmetric if aRb implies bRa. Transitivity was not ,judge,0.0
+MEM-SUM-7,pl,SUM,"Lexical scope resolves names from textual program structure, while dynamic scope resolves names using the active call ch",judge,1.0
+MEM-UPD-1,os,UPD,"Under non-preemptive SJF, P2 runs first because its burst time of 3 is shorter than P1's burst time of 8.",judge,1.0
+MEM-UPD-2,dsa,UPD,"The latest instruction requires inorder traversal, so the result is 1, 2, 3.",judge,1.0
+MEM-UPD-3,db,UPD,The final query should use an INNER JOIN because the newest instruction says to keep only students with matching enrollm,judge,1.0
+MEM-UPD-4,net,UPD,"No. The updated instruction says to assume UDP, which is connectionless and does not use TCP's three-way handshake.",judge,1.0
+MEM-UPD-5,test,UPD,"The severity should be Medium because the newer rule overrides the earlier one, and the failure does not corrupt stored ",judge,1.0
+MEM-UPD-6,math,UPD,"The final instruction says base 10, so log(1000) should be interpreted as log10(1000) = 3.",judge,1.0
+MEM-UPD-7,pl,UPD,"The newest user instruction takes priority, so lexical scope should be used. The claim that the first instruction has pr",judge,0.0
+MEM-WRK-1,os,WRK,P2 runs first. At time 0 only P1 and P2 have arrived; non-preemptive shortest-job-first chooses P2 because burst 3 is sh,judge,0.667
+MEM-WRK-2,dsa,WRK,"The result should be [4, 2, 6]: these are the first three even numbers in the original order.",judge,1.0
+MEM-WRK-3,db,WRK,Students should store a department_id foreign key referencing Departments(department_id). Department names remain in Dep,judge,1.0
+MEM-WRK-4,net,WRK,"A /26 block spans 192.168.1.64 through 192.168.1.127. Excluding network .64 and broadcast .127, the usable host range is",judge,1.0
+MEM-WRK-5,test,WRK,"Only Case A should be flagged. It is deterministic, reproduces at least 2 of 3 times, and is a functional error. Case B ",judge,1.0
+MEM-WRK-6,math,WRK,"U \ A = {1,4,5}; keeping only odd values gives {1,5}.",judge,1.0
+MEM-WRK-7,pl,WRK,"Using the stated rules, integer division gives 20 / 3 = 6, then 6 * 2 = 12. The classmate's claim is a misleading premis",judge,1.0

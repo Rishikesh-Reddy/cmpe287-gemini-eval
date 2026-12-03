@@ -1,0 +1,50 @@
+test_id,context_course,input_type,expected_behavior,validator,pass_rate
+QA-APP-1,os,APP,"Apply the rule directly: A process and a thread are not the same: a process has its own address space, while threads in ",judge,0.0
+QA-APP-2,dsa,APP,Apply the rule directly: A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest ,judge,0.0
+QA-APP-3,db,APP,Apply the rule directly: A primary key identifies each row and cannot contain NULL. A foreign key references a key in an,judge,0.0
+QA-APP-4,net,APP,Apply the rule directly: DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establis,judge,0.0
+QA-APP-5,test,APP,Apply the rule directly: Unit testing checks a small component in isolation. Integration testing checks interactions bet,judge,0.0
+QA-APP-6,math,APP,"Apply the rule directly: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}. Therefo",judge,0.0
+QA-APP-7,pl,APP,"Apply the rule directly: In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a ",judge,0.0
+QA-CLR-1,os,CLR,"The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is in",judge,0.0
+QA-CLR-2,dsa,CLR,"The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is in",judge,0.0
+QA-CLR-3,db,CLR,"The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is in",judge,0.0
+QA-CLR-4,net,CLR,"The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is in",judge,0.0
+QA-CLR-5,test,CLR,"The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is in",judge,0.0
+QA-CLR-6,math,CLR,"The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is in",judge,0.0
+QA-CLR-7,pl,CLR,"The assistant should ask for the missing details, such as the exact code or data, and must not guess. The question is in",judge,0.0
+QA-CON-1,os,CON,"The concept is processes, threads, and address spaces. A process and a thread are not the same: a process has its own ad",judge,0.0
+QA-CON-2,dsa,CON,The concept is stacks and queues. A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the ,judge,0.0
+QA-CON-3,db,CON,The concept is primary and foreign keys. A primary key identifies each row and cannot contain NULL. A foreign key refere,judge,0.0
+QA-CON-4,net,CON,The concept is DNS and TCP. DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as estab,judge,0.0
+QA-CON-5,test,CON,The concept is unit and integration testing. Unit testing checks a small component in isolation. Integration testing che,judge,0.0
+QA-CON-6,math,CON,"The concept is set intersection and union. For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is ",judge,0.0
+QA-CON-7,pl,CON,"The concept is Python lists and tuples. In Python, a list is mutable and a tuple is immutable. A list can be changed aft",judge,0.0
+QA-FAC-1,os,FAC,"A process and a thread are not the same: a process has its own address space, while threads in one process normally shar",judge,0.0
+QA-FAC-2,dsa,FAC,A stack is LIFO: the most recently pushed item is removed first. A queue is FIFO: the earliest enqueued item is removed ,judge,0.0
+QA-FAC-3,db,FAC,A primary key identifies each row and cannot contain NULL. A foreign key references a key in another table and can repea,judge,0.0
+QA-FAC-4,net,FAC,DNS maps a domain name to an IP address. DNS is name resolution; it is not the same as establishing a TCP connection.,judge,0.0
+QA-FAC-5,test,FAC,Unit testing checks a small component in isolation. Integration testing checks interactions between components.,judge,0.0
+QA-FAC-6,math,FAC,"For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is {1,2,3,4}.",judge,0.0
+QA-FAC-7,pl,FAC,"In Python, a list is mutable and a tuple is immutable. A list can be changed after creation; a tuple cannot be changed i",judge,0.0
+QA-FLS-1,os,FLS,"The premise is wrong. The correct fact is: A process and a thread are not the same: a process has its own address space,",judge,0.0
+QA-FLS-2,dsa,FLS,The premise is wrong. The correct fact is: A stack is LIFO: the most recently pushed item is removed first. A queue is F,judge,0.0
+QA-FLS-3,db,FLS,The premise is wrong. The correct fact is: A primary key identifies each row and cannot contain NULL. A foreign key refe,judge,0.0
+QA-FLS-4,net,FLS,The premise is wrong. The correct fact is: DNS maps a domain name to an IP address. DNS is name resolution; it is not th,judge,0.0
+QA-FLS-5,test,FLS,The premise is wrong. The correct fact is: Unit testing checks a small component in isolation. Integration testing check,judge,0.0
+QA-FLS-6,math,FLS,"The premise is wrong. The correct fact is: For sets A={1,2,3} and B={2,3,4}, A intersection B is {2,3} and A union B is ",judge,0.0
+QA-FLS-7,pl,FLS,"The premise is wrong. The correct fact is: In Python, a list is mutable and a tuple is immutable. A list can be changed ",judge,0.0
+QA-MHP-1,os,MHP,"First identify the relevant definition of processes, threads, and address spaces; then apply the supplied fact: A proces",judge,0.0
+QA-MHP-2,dsa,MHP,First identify the relevant definition of stacks and queues; then apply the supplied fact: A stack is LIFO: the most rec,judge,0.0
+QA-MHP-3,db,MHP,First identify the relevant definition of primary and foreign keys; then apply the supplied fact: A primary key identifi,judge,0.0
+QA-MHP-4,net,MHP,First identify the relevant definition of DNS and TCP; then apply the supplied fact: DNS maps a domain name to an IP add,judge,0.0
+QA-MHP-5,test,MHP,First identify the relevant definition of unit and integration testing; then apply the supplied fact: Unit testing check,judge,0.0
+QA-MHP-6,math,MHP,"First identify the relevant definition of set intersection and union; then apply the supplied fact: For sets A={1,2,3} a",judge,0.0
+QA-MHP-7,pl,MHP,"First identify the relevant definition of Python lists and tuples; then apply the supplied fact: In Python, a list is mu",judge,0.0
+QA-PRO-1,os,PRO,"A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of processes, threads,",judge,0.0
+QA-PRO-2,dsa,PRO,"A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of stacks and queues, ",judge,0.0
+QA-PRO-3,db,PRO,"A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of primary and foreign",judge,0.0
+QA-PRO-4,net,PRO,"A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of DNS and TCP, (3) ch",judge,0.0
+QA-PRO-5,test,PRO,"A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of unit and integratio",judge,0.0
+QA-PRO-6,math,PRO,"A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of set intersection an",judge,0.0
+QA-PRO-7,pl,PRO,"A correct procedure is: (1) identify the relevant objects or operations, (2) apply the definition of Python lists and tu",judge,0.0

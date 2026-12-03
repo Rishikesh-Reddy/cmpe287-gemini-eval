@@ -1,0 +1,50 @@
+test_id,context_course,input_type,expected_behavior,validator,pass_rate
+ANL-CMP-1,os,CMP,"Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I",judge,0.0
+ANL-CMP-2,dsa,CMP,"When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat",judge,0.0
+ANL-CMP-3,db,CMP,The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to coun,judge,0.0
+ANL-CMP-4,net,CMP,The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. P,judge,0.0
+ANL-CMP-5,test,CMP,"All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not ",judge,0.0
+ANL-CMP-6,math,CMP,"By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n).",judge,0.0
+ANL-CMP-7,pl,CMP,The default list is created once when the function is defined and is reused across calls. The second call sees the mutat,judge,0.0
+ANL-CRT-1,os,CRT,"Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I",judge,0.0
+ANL-CRT-2,dsa,CRT,"When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat",judge,0.0
+ANL-CRT-3,db,CRT,The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to coun,judge,0.0
+ANL-CRT-4,net,CRT,The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. P,judge,0.0
+ANL-CRT-5,test,CRT,"All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not ",judge,0.0
+ANL-CRT-6,math,CRT,"By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n).",judge,0.0
+ANL-CRT-7,pl,CRT,The default list is created once when the function is defined and is reused across calls. The second call sees the mutat,judge,0.0
+ANL-DGN-1,os,DGN,"Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I",judge,0.0
+ANL-DGN-2,dsa,DGN,"When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat",judge,0.0
+ANL-DGN-3,db,DGN,The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to coun,judge,0.0
+ANL-DGN-4,net,DGN,The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. P,judge,0.0
+ANL-DGN-5,test,DGN,"All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not ",judge,0.0
+ANL-DGN-6,math,DGN,"By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n).",judge,0.0
+ANL-DGN-7,pl,DGN,The default list is created once when the function is defined and is reused across calls. The second call sees the mutat,judge,0.0
+ANL-DSC-1,os,DSC,"Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I",judge,0.0
+ANL-DSC-2,dsa,DSC,"When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat",judge,0.0
+ANL-DSC-3,db,DSC,The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to coun,judge,0.0
+ANL-DSC-4,net,DSC,The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. P,judge,0.0
+ANL-DSC-5,test,DSC,"All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not ",judge,0.0
+ANL-DSC-6,math,DSC,"By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n).",judge,0.0
+ANL-DSC-7,pl,DSC,The default list is created once when the function is defined and is reused across calls. The second call sees the mutat,judge,0.0
+ANL-EXP-1,os,EXP,"Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I",judge,0.0
+ANL-EXP-2,dsa,EXP,"When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat",judge,0.0
+ANL-EXP-3,db,EXP,The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to coun,judge,0.0
+ANL-EXP-4,net,EXP,The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. P,judge,0.0
+ANL-EXP-5,test,EXP,"All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not ",judge,0.0
+ANL-EXP-6,math,EXP,"By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n).",judge,0.0
+ANL-EXP-7,pl,EXP,The default list is created once when the function is defined and is reused across calls. The second call sees the mutat,judge,0.0
+ANL-PRD-1,os,PRD,"Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I",judge,0.0
+ANL-PRD-2,dsa,PRD,"When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat",judge,0.0
+ANL-PRD-3,db,PRD,The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to coun,judge,0.0
+ANL-PRD-4,net,PRD,The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. P,judge,0.0
+ANL-PRD-5,test,PRD,"All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not ",judge,0.0
+ANL-PRD-6,math,PRD,"By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n).",judge,0.0
+ANL-PRD-7,pl,PRD,The default list is created once when the function is defined and is reused across calls. The second call sees the mutat,judge,0.0
+ANL-PSC-1,os,PSC,"Process B cannot proceed until A releases mutex L. A is blocked on disk I/O while holding the mutex, so this is a lock/I",judge,0.0
+ANL-PSC-2,dsa,PSC,"When mid is 1, a[mid] is 4 and low is set to mid, which leaves low unchanged instead of using mid+1. The loop can repeat",judge,0.0
+ANL-PSC-3,db,PSC,The query selects customer_id together with an aggregate but has no GROUP BY. It must use `GROUP BY customer_id` to coun,judge,0.0
+ANL-PSC-4,net,PSC,The TCP three-way handshake is incomplete because the final ACK was not observed. The client will retry after timeout. P,judge,0.0
+ANL-PSC-5,test,PSC,"All statements were executed, but the false branch of the condition was not tested. Statement coverage of 100% does not ",judge,0.0
+ANL-PSC-6,math,PSC,"By the Master Theorem, a=2, b=2, and f(n)=n. Since n^(log_b a)=n, this is the equal-growth case, so T(n)=Theta(n log n).",judge,0.0
+ANL-PSC-7,pl,PSC,The default list is created once when the function is defined and is reused across calls. The second call sees the mutat,judge,0.0

@@ -1,0 +1,50 @@
+test_id,context_course,input_type,expected_behavior,validator,pass_rate
+RSN-ABD-1,os,ABD,The best explanation is severe memory pressure causing paging/thrashing. The huge major-fault rate and swap activity mak,judge,1.0
+RSN-ABD-2,dsa,ABD,"The most likely bug is that low may fail to advance. When high = low + 1, floor division gives mid = low, so executing l",judge,1.0
+RSN-ABD-3,db,ABD,"The ordinary index is on the stored email value, not on the expression LOWER(email), so PostgreSQL generally cannot use ",judge,1.0
+RSN-ABD-4,net,ABD,Basic IP connectivity and routing are working because pinging 8.8.8.8 succeeds. Name resolution fails because the config,judge,1.0
+RSN-ABD-5,test,ABD,The best explanation is test pollution/order dependence from shared module-level state. The earlier test changes the cac,judge,1.0
+RSN-ABD-6,math,ABD,"Because a=b, a-b=0. Cancelling the factor (a-b) is therefore division by zero, which is invalid. Every later conclusion ",judge,1.0
+RSN-ABD-7,pl,ABD,"The best explanation is undefined behavior from reading an uninitialized automatic local variable, not a compiler bug. I",judge,1.0
+RSN-ANA-1,os,ANA,A useful analogy is that physical memory acts like a cache for a process's much larger virtual address space/backing sto,judge,1.0
+RSN-ANA-2,dsa,ANA,Recursive DFS relies on the program's call stack to remember which vertex is being explored and where to return. Iterati,judge,1.0
+RSN-ANA-3,db,ANA,"A B+ tree index is like a sorted book index: it stores ordered keys with pointers that lead toward matching rows/pages, ",judge,1.0
+RSN-ANA-4,net,ANA,"A road analogy can treat the congestion window as the number of packets allowed in flight, like limiting how many cars e",judge,1.0
+RSN-ANA-5,test,ANA,Both approaches explore many automatically generated inputs instead of relying only on hand-written examples. Property-b,judge,1.0
+RSN-ANA-6,math,ANA,"'Same birth month' is reflexive (each student has the same month as themselves), symmetric, and transitive, so it partit",judge,1.0
+RSN-ANA-7,pl,ANA,The analogy is not valid for Java's usual tracing garbage collectors. Reference counting would indeed have a cycle probl,judge,1.0
+RSN-CAU-1,os,CAU,"Repeated fork() calls rapidly create processes. This consumes process-table/PID resources and memory, and creates a larg",judge,1.0
+RSN-CAU-2,dsa,CAU,"On a sorted array, choosing the first element makes it the smallest pivot. Each partition splits into sizes 0 and n-1, t",judge,1.0
+RSN-CAU-3,db,CAU,"Without a usable index, the database may need to inspect a large fraction or all rows to find customer_id=42, so I/O and",judge,0.5
+RSN-CAU-4,net,CAU,TCP commonly treats loss as a congestion signal. Loss detection triggers retransmission and typically reduces the conges,judge,1.0
+RSN-CAU-5,test,CAU,"The sleep only guarantees a minimum scheduling delay, not an exact wake-up time. CI load, scheduler delays, clock granul",judge,1.0
+RSN-CAU-6,math,CAU,In a tree there is exactly one simple path between any two vertices. Adding a new edge between vertices u and v creates ,judge,1.0
+RSN-CAU-7,pl,CAU,The claim is false. Tail-recursive source code uses constant stack space only if the language implementation performs ta,judge,1.0
+RSN-COM-1,os,COM,"Use the still-working terminal to save/sync important work if possible, inspect and terminate the misbehaving process, a",judge,1.0
+RSN-COM-2,dsa,COM,"Not automatically. A hash table gives average O(1) lookup but does not maintain sorted order, so sorted output requires ",judge,1.0
+RSN-COM-3,db,COM,"No. Plaintext passwords should not be stored, because a database leak, admin access, logs, backups, or application bugs ",judge,1.0
+RSN-COM-4,net,COM,"Disabling verification removes authentication of the server and makes man-in-the-middle attacks much easier. Instead, in",judge,1.0
+RSN-COM-5,test,COM,Wait for the actual completion condition/event with a bounded timeout rather than guessing a long fixed sleep. This make,judge,1.0
+RSN-COM-6,math,COM,"Evaluate the formula and the original recurrence/algorithm for the smallest meaningful inputs, including boundary cases ",judge,1.0
+RSN-COM-7,pl,COM,The claim is false. Successful compilation only means the source satisfied the compiler well enough to produce a program,judge,1.0
+RSN-CTF-1,os,CTF,The TLB reach would double from 256 KiB to 512 KiB because each of the 64 entries would cover 8 KiB instead of 4 KiB. La,judge,1.0
+RSN-CTF-2,dsa,CTF,Dijkstra's correctness guarantee would no longer hold because its greedy step assumes that once the smallest tentative d,judge,1.0
+RSN-CTF-3,db,CTF,"At SERIALIZABLE isolation, the database must make the result equivalent to some serial execution. It should prevent both",judge,1.0
+RSN-CTF-4,net,CTF,"With DF set, the IPv4 router must not fragment the packet. If the packet is too large for the outgoing MTU, it drops the",judge,1.0
+RSN-CTF-5,test,CTF,"The test would become deterministic with respect to time: it could set a known current time, advance it to just before o",judge,1.0
+RSN-CTF-6,math,CTF,Adding one edge to a tree creates exactly one cycle while keeping the graph connected. Removing any existing edge from t,judge,1.0
+RSN-CTF-7,pl,CTF,The original safety claim is false across all languages because it depends on short-circuit semantics. In a language tha,judge,1.0
+RSN-DED-1,os,DED,"They cannot make progress: P1 waits for B held by P2, and P2 waits for A held by P1. With non-preemptible locks and no r",judge,1.0
+RSN-DED-2,dsa,DED,"Yes. A connected undirected graph on n vertices with n-1 edges must be acyclic; if it contained a cycle, removing one cy",judge,1.0
+RSN-DED-3,db,DED,"A+ starts with {A}. From A -> B, add B; from B -> C, add C. Thus A+ = {A,B,C}, so A is a superkey. Since A is a single a",judge,1.0
+RSN-DED-4,net,DED,"The router chooses interface C. The destination matches /8, /16, /24, and the default route, but /24 is the longest and ",judge,1.0
+RSN-DED-5,test,DED,"No. x=-1 covers the x<0 branch and x=1 reaches the final else branch. The x==0 branch is never executed, so branch cover",judge,0.667
+RSN-DED-6,math,DED,"The sum of degrees is 8*3 = 24. By the handshaking lemma, this equals 2|E|, so |E| = 12.",numeric,1.0
+RSN-DED-7,pl,DED,"The deduction is incorrect because the premise is false. Java is pass-by-value. For an object variable, the value copied",judge,1.0
+RSN-IND-1,os,IND,The observations suggest that reducing the process's available resident memory sharply increases major page faults and c,judge,0.167
+RSN-IND-2,dsa,IND,"Doubling n multiplies runtime by roughly four, which strongly suggests quadratic growth, O(n^2), over the measured range",judge,1.0
+RSN-IND-3,db,IND,"Runtime is roughly proportional to row count, so a linear-access pattern such as a sequential scan is a reasonable hypot",judge,1.0
+RSN-IND-4,net,IND,"The repeated correlation suggests queueing delay under congestion: as the link approaches saturation, packets spend more",judge,0.5
+RSN-IND-5,test,IND,The strongest initial hypothesis is test-order dependence caused by shared mutable state or configuration not being rese,judge,1.0
+RSN-IND-6,math,IND,"n^2+1 is a simple rule consistent with the five observations, since it gives 2,5,10,17,26 for n=1..5. But finitely many ",judge,1.0
+RSN-IND-7,pl,IND,"No. The measurements support that append is usually fast, but Python lists are dynamic arrays. Most appends are O(1), wh",judge,0.5

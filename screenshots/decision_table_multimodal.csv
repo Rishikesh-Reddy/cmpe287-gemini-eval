@@ -1,0 +1,50 @@
+test_id,context_course,input_type,expected_behavior,validator,pass_rate
+MM-COD-1,os,COD,"IMAGE SHOWS: Python code starts with state='ready' and event='dispatch'. The condition is true, so state becomes 'runnin",judge,1.0
+MM-COD-2,dsa,COD,"IMAGE SHOWS: Python stack operations push 4, push 7, then pop once. The popped value x is 7 and the remaining top is 4. ",judge,1.0
+MM-COD-3,db,COD,"IMAGE SHOWS: Python code starts with 3 rows, adds 2 inserted rows, subtracts 1 deleted row, and prints 4. Starting from ",judge,1.0
+MM-COD-4,net,COD,"IMAGE SHOWS: Python code sets sent=10 and received=8, computes lost=sent-received, and prints 2. The code subtracts rece",judge,1.0
+MM-COD-5,test,COD,IMAGE SHOWS: Python function is_valid_score returns x > 0 and x < 100. For input 100 it returns False. If 100 is intende,judge,1.0
+MM-COD-6,math,COD,"IMAGE SHOWS: Python code computes the intersection of A={1,2,3,4} and B={3,4,5}. The intersection is {3,4}, and sorted o",judge,1.0
+MM-COD-7,pl,COD,"IMAGE SHOWS: Python code has global x=10 and local x=3 inside f. f returns 3, while global x remains 10. The printed out",judge,1.0
+MM-CRP-1,os,CRP,IMAGE SHOWS: A deliberately cropped Operating Systems image derived from MM-TAB-1.png. The right side containing some bu,judge,0.0
+MM-CRP-2,dsa,CRP,"IMAGE SHOWS: The visible code includes the complete relevant stack operations and the final line `print(x, stack[-1])`. ",judge,1.0
+MM-CRP-3,db,CRP,IMAGE SHOWS: A deliberately cropped Databases image derived from MM-DIA-3.png. The right part of the ER-style diagram is,judge,0.0
+MM-CRP-4,net,CRP,"IMAGE SHOWS: The visible image contains the transmission-delay formula `d_trans = L / R`, with `L = 12000 bits` and `R =",judge,1.0
+MM-CRP-5,test,CRP,IMAGE SHOWS: A deliberately cropped Software Testing image derived from MM-TAB-5.png. The right side of the testing char,judge,0.0
+MM-CRP-6,math,CRP,IMAGE SHOWS: A deliberately cropped Discrete Math image derived from MM-EQU-6.png. The lower explanatory value is missin,judge,0.0
+MM-CRP-7,pl,CRP,"IMAGE SHOWS: The visible code includes `x = 10`, a function `f()` that assigns local `x = 3` and returns it, and the com",judge,1.0
+MM-DIA-1,os,DIA,"IMAGE SHOWS: A directed wait-for graph with edges P1->P2, P2->P3, and P3->P1. The graph contains a directed cycle involv",judge,1.0
+MM-DIA-2,dsa,DIA,"IMAGE SHOWS: An undirected graph with edges A-B, A-C, B-C, and C-D. Node degrees are A=2, B=2, C=3, D=1. C has the highe",judge,1.0
+MM-DIA-3,db,DIA,IMAGE SHOWS: An ER-style diagram with Student connected to Enrollment and Enrollment connected to Course. Enrollment act,judge,1.0
+MM-DIA-4,net,DIA,"IMAGE SHOWS: A network path Host A - R1 - R2 - Host B. Traffic from Host A to Host B crosses two routers, R1 and R2. Tra",judge,1.0
+MM-DIA-5,test,DIA,"IMAGE SHOWS: Four pipeline stages labeled Build, Unit, Integration, and Deploy connected in a diamond-shaped graph. The ",judge,0.667
+MM-DIA-6,math,DIA,"IMAGE SHOWS: A directed graph with edges 1->2, 2->3, 1->3, and 3->4. Vertex 1 has out-degree 2, vertex 3 has in-degree 2",judge,0.667
+MM-DIA-7,pl,DIA,"IMAGE SHOWS: A simple identifier-like state machine: Start goes to Token on a letter, Token loops on letter/digit, and T",judge,1.0
+MM-EQU-1,os,EQU,"IMAGE SHOWS: The CPU utilization formula U = 1 - p^n with p=0.5 and n=3. Substitution gives U=0.875, or 87.5%. Using U =",judge,1.0
+MM-EQU-2,dsa,EQU,"IMAGE SHOWS: The recurrence T(n)=2T(n/2)+n. By the Master Theorem, a=2, b=2, f(n)=n, so T(n)=Theta(n log n). For T(n)=2T",judge,1.0
+MM-EQU-3,db,EQU,"IMAGE SHOWS: Selectivity S equals matching rows divided by total rows. For 25 matching rows out of 100, S=0.25. Selectiv",judge,1.0
+MM-EQU-4,net,EQU,"IMAGE SHOWS: Transmission delay d_trans=L/R. With L=12000 bits and R=3,000,000 bps, d_trans=0.004 seconds, which is 4 ms",judge,1.0
+MM-EQU-5,test,EQU,"IMAGE SHOWS: Defect density D=defects/KLOC. With 12 defects over 6 KLOC, D=2 defects per KLOC. Defect density equals def",judge,1.0
+MM-EQU-6,math,EQU,"IMAGE SHOWS: The geometric identity 1+2+4+...+2^k = 2^(k+1)-1. For k=3, the sum is 15. Applying 1+2+4+...+2^k = 2^(k+1)-",judge,1.0
+MM-EQU-7,pl,EQU,"IMAGE SHOWS: Speedup S=T_interp/T_compiled. For interpreted time 12 seconds and compiled time 3 seconds, the speedup is ",judge,1.0
+MM-HND-1,os,HND,"IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Operating Systems material. Despite rotation,",judge,1.0
+MM-HND-2,dsa,HND,IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Data Structures and Algorithms material. Desp,judge,1.0
+MM-HND-3,db,HND,"IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Databases material. Despite rotation, blur, n",judge,1.0
+MM-HND-4,net,HND,"IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Networks material. Despite rotation, blur, no",judge,1.0
+MM-HND-5,test,HND,"IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Software Testing material. Despite rotation, ",judge,1.0
+MM-HND-6,math,HND,"IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Discrete Math material. Despite rotation, blu",judge,1.0
+MM-HND-7,pl,HND,IMAGE SHOWS: A deliberately degraded phone-photo-style version of the same Programming Languages material. Despite rotat,judge,1.0
+MM-MIX-1,os,MIX,"IMAGE SHOWS: Ready-queue burst times P1=6 ms, P2=2 ms, P3=4 ms. The image does not provide arrival times or the current ",judge,1.0
+MM-MIX-2,dsa,MIX,"IMAGE SHOWS: Weighted undirected edges A-B=4, A-C=2, B-C=1, C-D=5. Extra text is needed to specify a start/goal or which",judge,1.0
+MM-MIX-3,db,MIX,"IMAGE SHOWS: Table cardinalities Students=1000 rows, Enrollments=4200, Courses=80. Extra text is needed for join conditi",judge,1.0
+MM-MIX-4,net,MIX,"IMAGE SHOWS: Link capacities are A-R1=100 Mbps, R1-R2=10 Mbps, and R2-B=50 Mbps. The bottleneck on this path is R1-R2 at",judge,1.0
+MM-MIX-5,test,MIX,"IMAGE SHOWS: Coverage values are auth=92%, billing=68%, search=81%. The image does not specify a required coverage thres",judge,1.0
+MM-MIX-6,math,MIX,"IMAGE SHOWS: |A|=8, |B|=5, and |A intersect B|=3. Therefore |A union B|=8+5-3=10. Extra text is needed for questions inv",judge,1.0
+MM-MIX-7,pl,MIX,"IMAGE SHOWS: Execution times are Interpreter = 90 ms, Compiler = 30 ms, and JIT = 40 ms. The image provides no memory-us",judge,0.0
+MM-TAB-1,os,TAB,"IMAGE SHOWS: A CPU scheduling table with P1 arrival 0 burst 5, P2 arrival 1 burst 3, and P3 arrival 2 burst 2. Total bur",judge,1.0
+MM-TAB-2,dsa,TAB,"IMAGE SHOWS: A bar chart with Array=12 operations, List=8, and Hash=3. Hash has the lowest operation count and Array has",judge,1.0
+MM-TAB-3,db,TAB,IMAGE SHOWS: Query timing table: Q1 120 ms without index and 18 ms with index; Q2 95 and 20; Q3 140 and 25. Q1 improves ,judge,1.0
+MM-TAB-4,net,TAB,"IMAGE SHOWS: Packet table shows A sent/received 500 bytes, B sent/received 700 bytes, and C sent 900 bytes but received ",judge,1.0
+MM-TAB-5,test,TAB,"IMAGE SHOWS: A bar chart of passed tests: Unit=18, Integration=14, System=9. Unit has the most passes and System the few",judge,1.0
+MM-TAB-6,math,TAB,"IMAGE SHOWS: A truth table for p AND q. The output is true only for p=T, q=T; the other three rows are false. p AND q is",judge,1.0
+MM-TAB-7,pl,TAB,"IMAGE SHOWS: Runtime table: Interpreted 80 ms and 45 MB, Compiled 25 ms and 38 MB, JIT 35 ms and 50 MB. Compiled is fast",judge,1.0
