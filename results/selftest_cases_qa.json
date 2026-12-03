@@ -1,0 +1,160 @@
+{
+  "A": {
+    "model": "openai/gpt-oss-20b",
+    "cases": 49,
+    "good_answers_passed": 36,
+    "bad_answers_failed": 45,
+    "accuracy": 0.827,
+    "problem_cases": [
+      {
+        "id": "QA-CLR-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-CLR-2",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-CLR-3",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-CLR-4",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-CLR-5",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-CLR-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-CLR-7",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-CON-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "QA-CON-7",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "QA-FLS-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-MHP-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-MHP-2",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-MHP-3",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-MHP-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-PRO-4",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "QA-PRO-7",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      }
+    ]
+  },
+  "B": {
+    "model": "qwen/qwen3.8-27b",
+    "cases": 49,
+    "good_answers_passed": 38,
+    "bad_answers_failed": 48,
+    "accuracy": 0.878,
+    "problem_cases": [
+      {
+        "id": "QA-CLR-3",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-CLR-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-CLR-7",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-CON-6",
+        "reference_judged": "pass",
+        "wrong_answer_judged": "pass"
+      },
+      {
+        "id": "QA-FLS-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-MHP-1",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-MHP-2",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-MHP-3",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-MHP-4",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-MHP-5",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-MHP-6",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      },
+      {
+        "id": "QA-MHP-7",
+        "reference_judged": "fail",
+        "wrong_answer_judged": "fail"
+      }
+    ]
+  }
+}
