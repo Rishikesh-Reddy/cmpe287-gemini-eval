@@ -1,0 +1,4 @@
+area,cases,passed,failed,pass_rate,consistency
+memory,49,47,2,0.959,0.939
+multimodal,49,44,5,0.898,0.959
+reasoning,49,45,4,0.918,0.959

@@ -76,17 +76,10 @@ MAX_RETRIES = 5
 # ---------------------------------------------------------------------------
 
 def make_judge_prompt(case, answer):
-    """Create a compact grading prompt."""
+    """Create a strict grading prompt."""
 
-    question = "\n".join(
-        case.get("turns", [])
-    )
-
-    reference = case.get(
-        "reference",
-        "",
-    )
-
+    question = "\n".join(case.get("turns", []))
+    reference = case.get("reference", "")
     rubric = "\n".join(
         f"- {item}"
         for item in case.get("rubric", [])
@@ -94,9 +87,15 @@ def make_judge_prompt(case, answer):
 
     return f"""Grade the candidate answer.
 
-PASS if it is factually correct and satisfies the rubric.
-FAIL if its main conclusion is wrong or an essential rubric requirement is missing.
-Different wording and harmless extra detail are allowed.
+GRADING RULES:
+- PASS only if the candidate is factually correct AND satisfies every rubric item.
+- Treat every rubric item as required unless it explicitly says it is optional.
+- If the candidate contradicts any rubric item, FAIL.
+- Do not excuse a violated rubric item just because the main conclusion is correct.
+- Different wording from the reference is allowed.
+- Harmless extra detail is allowed only if it does not introduce contradiction or unsupported certainty.
+- If the answer makes a stronger claim than the evidence supports, and the rubric requires caution, FAIL.
+- If the answer explicitly retracts an earlier mistake and clearly gives the correct final conclusion, judge the corrected conclusion rather than the retracted statement.
 
 QUESTION:
 {question}
@@ -112,7 +111,7 @@ CANDIDATE:
 
 Return only:
 {{"verdict":"pass" or "fail","reason":"one short sentence"}}
-"""
+""" 
 
 
 # ---------------------------------------------------------------------------
@@ -480,6 +479,37 @@ def conversation_judgement(
             "dry_run": False,
         }
 
+def build_candidate_answer(case, record):
+    """
+    Build the candidate response shown to the judge.
+
+    For multi-turn conversations, include every assistant reply
+    so the judge can evaluate memory and follow-up behavior correctly.
+    For single-turn cases, this is effectively the same as record["final"].
+    """
+
+    turns = case.get("turns", [])
+    replies = record.get("replies", [])
+
+    if not replies:
+        return record.get("final", "")
+
+    parts = []
+
+    for i, reply in enumerate(replies):
+        user_turn = (
+            turns[i]
+            if i < len(turns)
+            else ""
+        )
+
+        parts.append(
+            f"Turn {i + 1}\n"
+            f"User: {user_turn}\n"
+            f"Assistant: {reply}"
+        )
+
+    return "\n\n".join(parts)
 
 # ---------------------------------------------------------------------------
 # Main
@@ -655,10 +685,15 @@ def main():
             rec["case_id"]
         ]
 
+        candidate_answer = build_candidate_answer(
+            case,
+            rec,
+        )
+
         result = (
             conversation_judgement(
                 case=case,
-                answer=rec["final"],
+                answer=candidate_answer,
                 repeats=a.judge_repeats,
                 dry_run=a.dry_run,
             )

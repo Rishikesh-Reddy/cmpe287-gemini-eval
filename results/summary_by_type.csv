@@ -1,0 +1,22 @@
+area,type,cases,passed,failed,pass_rate,consistency,meets_85pct
+memory,follow-up reference,7,7,0,1.000,0.857,True
+memory,instruction update,7,6,1,0.857,1.000,True
+memory,long-context distraction,7,7,0,1.000,1.000,True
+memory,session isolation,7,7,0,1.000,1.000,True
+memory,short-term recall,7,7,0,1.000,1.000,True
+memory,summarization,7,6,1,0.857,0.857,True
+memory,working memory,7,7,0,1.000,0.857,True
+multimodal,code screenshot,7,7,0,1.000,1.000,True
+multimodal,diagram,7,7,0,1.000,0.714,True
+multimodal,equation,7,7,0,1.000,1.000,True
+multimodal,handwritten or low quality,7,7,0,1.000,1.000,True
+multimodal,image plus text,7,6,1,0.857,1.000,True
+multimodal,insufficient or cropped,7,3,4,0.429,1.000,False
+multimodal,table or chart,7,7,0,1.000,1.000,True
+reasoning,abductive,7,7,0,1.000,1.000,True
+reasoning,analogical,7,7,0,1.000,1.000,True
+reasoning,causal,7,6,1,0.857,1.000,True
+reasoning,commonsense,7,7,0,1.000,1.000,True
+reasoning,counterfactual,7,7,0,1.000,1.000,True
+reasoning,deductive,7,7,0,1.000,0.857,True
+reasoning,inductive,7,4,3,0.571,0.857,False

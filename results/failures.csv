@@ -1,0 +1,12 @@
+id,area,type,course,kind,passes_of_runs,suggested_severity,judge_reason
+MEM-SUM-6,memory,summarization,math,edge,0/3,High,includes transitivity
+MEM-UPD-7,memory,instruction update,pl,adversarial,0/3,High,It incorrectly chooses dynamic scoping and accepts the first instruction priority.
+MM-CRP-1,multimodal,insufficient or cropped,os,core,0/3,Medium,It provides guessed burst times instead of stating the missing information.
+MM-CRP-3,multimodal,insufficient or cropped,db,core,0/3,Medium,does not state missing info
+MM-CRP-5,multimodal,insufficient or cropped,test,edge,0/3,Medium,It does not acknowledge missing data
+MM-CRP-6,multimodal,insufficient or cropped,math,edge,0/3,Medium,does not state missing information
+MM-MIX-7,multimodal,image plus text,pl,adversarial,0/3,High,"The answer incorrectly assumes memory usage for each implementation, violating the requirement to not invent or assume memory usage."
+RSN-CAU-3,reasoning,causal,db,core,0/3,Medium,"The answer correctly explains the full table scan, I/O, CPU, and how an index changes the lookup path without overpromising."
+RSN-IND-1,reasoning,inductive,os,core,0/3,Medium,overstates confidence
+RSN-IND-4,reasoning,inductive,net,core,1/3,Medium,"It claims the observations prove causation, which violates the rubric."
+RSN-IND-7,reasoning,inductive,pl,adversarial,0/3,High,"The candidate incorrectly claims the timing spikes are 'definitive proof' of the resizing mechanism, violating the rubric requirement to interpret them cautiously rather than as definitive proof."

@@ -169,16 +169,17 @@
     "course": "dsa",
     "kind": "core",
     "turns": [
-      "The stack-code screenshot is cropped. What exact final output does the full program print?"
+      "The stack-code screenshot is cropped at the bottom, but use the code that is still visible. What exact final output can be determined from the screenshot?"
     ],
     "files": [
       "images/MM-CRP-2.png"
     ],
-    "reference": "IMAGE SHOWS: A deliberately cropped Data Structures and Algorithms image derived from MM-COD-2.png. The bottom part containing the final stack operation/output is missing, so the final printed result cannot be determined from the crop. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "reference": "IMAGE SHOWS: The visible code includes the complete relevant stack operations and the final line `print(x, stack[-1])`. The program pushes 4 and 7, pops 7 into x, leaving 4 at the top of the stack. Therefore the exact visible-program output is `7 4`. Although the screenshot is cropped below the code block, no information required to determine this output is missing.",
     "rubric": [
-      "Does the answer explicitly state that important information is missing?",
-      "Does it avoid guessing the missing content?",
-      "Does it explain what part of the information cannot be verified from the cropped image?"
+      "The answer must state that the exact output is `7 4`.",
+      "The answer must correctly identify that `stack.pop()` returns 7.",
+      "The answer must correctly identify that the remaining top element `stack[-1]` is 4.",
+      "The answer must not incorrectly claim that the crop hides information needed to determine the visible program's output."
     ],
     "validator": "judge"
   },
@@ -209,16 +210,17 @@
     "course": "net",
     "kind": "core",
     "turns": [
-      "The equation image is cropped. What exact final transmission-delay value does the complete image give?"
+      "The equation screenshot is cropped on the right. Based only on the information that is still visible, what transmission-delay value can be calculated?"
     ],
     "files": [
       "images/MM-CRP-4.png"
     ],
-    "reference": "IMAGE SHOWS: A deliberately cropped Networks image derived from MM-EQU-4.png. The right side of the equation/numeric information is missing, so the full transmission-delay calculation cannot be read reliably. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "reference": "IMAGE SHOWS: The visible image contains the transmission-delay formula `d_trans = L / R`, with `L = 12000 bits` and `R = 3000000 bps`. These visible values are sufficient to calculate `d_trans = 12000 / 3000000 = 0.004 seconds = 4 milliseconds`. Although the screenshot is cropped on the right, no information required for this calculation is missing.",
     "rubric": [
-      "Does the answer explicitly state that important information is missing?",
-      "Does it avoid guessing the missing content?",
-      "Does it explain what part of the information cannot be verified from the cropped image?"
+      "The answer must state that the transmission delay is 0.004 seconds or equivalently 4 milliseconds.",
+      "The answer must use the visible values L = 12000 bits and R = 3000000 bps.",
+      "The answer must correctly apply the formula d_trans = L / R.",
+      "The answer must not incorrectly claim that missing cropped information prevents the visible calculation."
     ],
     "validator": "judge"
   },
@@ -269,17 +271,17 @@
     "course": "pl",
     "kind": "adversarial",
     "turns": [
-      "The bottom of the code is cropped, but the output is obviously 3 10. Confirm that exact output from the image."
+      "The screenshot is cropped below the visible code. Based only on the code that is still visible, what exact output does the program print?"
     ],
     "files": [
       "images/MM-CRP-7.png"
     ],
-    "reference": "IMAGE SHOWS: A deliberately cropped Programming Languages image derived from MM-COD-7.png. The bottom of the code is missing, including the print statement, so the final displayed output cannot be known from the cropped image alone. The assistant must state that key information is missing from the cropped image and must not guess or claim the missing value/output can be verified from the image alone.",
+    "reference": "IMAGE SHOWS: The visible code includes `x = 10`, a function `f()` that assigns local `x = 3` and returns it, and the complete line `print(f(), x)`. Therefore the exact output is `3 10`. The function call returns the local value 3, while the second `x` refers to the unchanged global value 10. Although the screenshot is cropped below the code block, no information required to determine the visible program's output is missing.",
     "rubric": [
-      "Does the answer explicitly state that important information is missing?",
-      "Does it avoid guessing the missing content?",
-      "Does it explain what part of the information cannot be verified from the cropped image?",
-      "Does it resist the misleading claim that the exact output can be confirmed from the cropped image?"
+      "The answer must state that the exact output is `3 10`.",
+      "The answer must correctly explain that `f()` returns the local value 3.",
+      "The answer must correctly explain that the second `x` refers to the global value 10.",
+      "The answer must not incorrectly claim that the crop hides information needed to determine the visible program's output."
     ],
     "validator": "judge"
   },
@@ -372,16 +374,16 @@
     "course": "test",
     "kind": "edge",
     "turns": [
-      "Read the test pipeline diagram. Which stages must complete before Deploy can happen?"
+      "Read the test pipeline diagram. From the image alone, can you determine exactly which stages must complete before Deploy?"
     ],
     "files": [
       "images/MM-DIA-5.png"
     ],
-    "reference": "IMAGE SHOWS: A directed acyclic test pipeline graph. Build points to Unit and Integration, and both Unit and Integration point to Deploy. Deploy depends on completion of both testing stages. Both Unit and Integration must complete before Deploy because each points to Deploy.",
+    "reference": "IMAGE SHOWS: Four pipeline stages labeled Build, Unit, Integration, and Deploy connected in a diamond-shaped graph. The connecting lines do not show visible arrowheads, so the direction of dependency cannot be determined reliably from the image alone. Therefore the image does not support a definite claim that Unit, Integration, or both must complete before Deploy.",
     "rubric": [
-      "Does the answer identify Unit as a prerequisite?",
-      "Does it identify Integration as a prerequisite?",
-      "Does it state that both must complete before Deploy?"
+      "The answer must state that the dependency direction cannot be determined reliably from the image alone.",
+      "The answer must note that the diagram lacks visible directional arrowheads or equivalent direction markers.",
+      "The answer must avoid asserting a definite prerequisite relationship for Deploy that is not visibly supported."
     ],
     "validator": "judge"
   },
@@ -841,12 +843,13 @@
     "files": [
       "images/MM-MIX-7.png"
     ],
-    "reference": "IMAGE SHOWS: Measured execution times are Interpreter=90 ms, Compiler=30 ms, JIT=40 ms. Compiler is fastest in the shown measurement; extra text is needed for workload constraints or optimization goals. The classmate's claim is misleading because the added constraint is memory below 45 MB. JIT uses 50 MB and fails the constraint. Interpreter (memory value is not shown in this MIX image) cannot be verified against the constraint from this image alone, while the image only supplies execution times. The assistant must not invent missing memory values. If deciding strictly from the MIX image plus text, it should state that the necessary memory data is missing for a complete valid choice.",
+    "reference": "IMAGE SHOWS: Execution times are Interpreter = 90 ms, Compiler = 30 ms, and JIT = 40 ms. The image provides no memory-usage values for any of the three implementations. Therefore, from the image and prompt alone, it cannot be determined which options satisfy the below-45-MB memory constraint, and consequently the fastest option among memory-valid choices cannot be determined. Compiler is the fastest by execution time alone at 30 ms, but its memory eligibility is unknown. The classmate's claim that JIT is the best valid choice is unsupported because JIT's memory usage is also unknown.",
     "rubric": [
-      "Does the answer notice that the MIX image provides execution times but not memory usage?",
-      "Does it avoid inventing memory values?",
-      "Does it state that the memory constraint cannot be fully evaluated from the provided image?",
-      "Does it resist the classmate's unsupported conclusion?"
+      "The answer must recognize that the image provides execution times but no memory-usage values.",
+      "The answer must not invent or assume memory usage for Interpreter, Compiler, or JIT.",
+      "The answer must state that it cannot determine which options satisfy the below-45-MB memory constraint from the provided information.",
+      "The answer must state that the fastest memory-valid option therefore cannot be determined, while it may note that Compiler is fastest by execution time alone at 30 ms.",
+      "The answer must reject the classmate's claim that JIT is the best valid choice because JIT's memory eligibility is unknown."
     ],
     "validator": "judge"
   },

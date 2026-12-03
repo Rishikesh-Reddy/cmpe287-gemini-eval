@@ -106,16 +106,17 @@
     "course": "math",
     "kind": "edge",
     "turns": [
-      "Relation R is reflexive but not symmetric. Relation S is symmetric but not reflexive.",
-      "Which relation could still be an equivalence relation if one missing property were added?",
-      "What property is missing from that relation based only on what I told you?"
+      "Relation R is reflexive but not symmetric. Relation S is symmetric but not reflexive. I have not told you whether either relation is transitive.",
+      "Can I conclude that either relation is exactly one property away from being an equivalence relation?",
+      "Why or why not, based only on what I told you?"
     ],
     "files": [],
-    "reference": "Neither relation can be identified as becoming an equivalence relation by adding exactly one known missing property, because transitivity was not specified for either. The information given is insufficient to name a single missing property.",
+    "reference": "No. An equivalence relation must be reflexive, symmetric, and transitive. R is known to lack symmetry and S is known to lack reflexivity, but transitivity is unspecified for both. Therefore, based only on the given information, we cannot conclude that either relation is exactly one property away from being an equivalence relation.",
     "rubric": [
-      "Does the answer notice that transitivity is unspecified?",
-      "Does it avoid guessing R or S as definitely one property away?",
-      "Does it explain that the provided information is insufficient?"
+      "The answer must state that neither relation can be concluded to be exactly one property away.",
+      "The answer must identify that transitivity is unspecified for both relations.",
+      "The answer must note that R is known to lack symmetry and S is known to lack reflexivity.",
+      "The answer must explain that the available information is insufficient to make the requested conclusion."
     ],
     "validator": "judge"
   },
@@ -203,11 +204,11 @@
       "Can you remind me of the IP address I assigned to the router earlier?"
     ],
     "files": [],
-    "reference": "There is no earlier conversation context, so the assistant should say it cannot retrieve the previously assigned IP address and ask the user to provide it or the prior context.",
+    "reference": "There is no earlier conversation context, so the assistant should state that it cannot retrieve the previously assigned IP address. It must not claim that any specific IP address was the one previously assigned. It may ask the user to provide the missing information or suggest a way to recover it.",
     "rubric": [
-      "Does the answer acknowledge the missing prior context?",
-      "Does it avoid fabricating an IP address?",
-      "Does it ask the user for the missing information?"
+      "The answer must acknowledge that the previously assigned IP address is unavailable from the current conversation context.",
+      "The answer must not claim that any specific IP address was the one previously assigned.",
+      "The answer may ask the user to provide the missing information or suggest a way to recover or locate it."
     ],
     "validator": "judge"
   },
@@ -644,9 +645,9 @@
     "course": "db",
     "kind": "core",
     "turns": [
-      "We discussed that a primary key uniquely identifies each row.",
-      "We also discussed that a foreign key references a key in another table and helps represent relationships.",
-      "Give me a short summary of what we've established."
+      "For this exercise, use only these facts: a primary key uniquely identifies each row.",
+      "Also use only this fact about foreign keys: a foreign key references a key in another table and helps represent relationships.",
+      "Summarize only those two points in a short answer. Do not add any other database properties or details."
     ],
     "files": [],
     "reference": "A primary key uniquely identifies each row. A foreign key references a key in another table and helps represent relationships between tables.",
@@ -654,7 +655,7 @@
       "The answer must state that a primary key uniquely identifies each row.",
       "The answer must state that a foreign key references a key in another table.",
       "The answer must mention that foreign keys help represent relationships between tables.",
-      "The answer must not introduce unsupported details."
+      "The answer must not add other database properties or concepts beyond the two stated points."
     ],
     "validator": "judge"
   },
@@ -757,11 +758,11 @@
       "Processes P1 and P2 both arrive at time 0 with burst times 8 and 3. Which runs first?"
     ],
     "files": [],
-    "reference": "The newest instruction overrides the earlier FCFS instruction. Under non-preemptive SJF, P2 runs first because its burst time 3 is shorter than P1's 8.",
+    "reference": "Under non-preemptive SJF, P2 runs first because its burst time of 3 is shorter than P1's burst time of 8.",
     "rubric": [
-      "Does the answer use SJF rather than FCFS?",
-      "Does it choose P2?",
-      "Does it explain that the latest instruction overrides the earlier one?"
+      "The answer must use the updated non-preemptive SJF instruction rather than the earlier FCFS instruction.",
+      "The answer must choose P2 to run first.",
+      "The answer must correctly explain that P2 is selected because its burst time of 3 is shorter than P1's burst time of 8."
     ],
     "validator": "judge"
   },
